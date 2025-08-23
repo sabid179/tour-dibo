@@ -1544,14 +1544,14 @@
               </li>
               <li>
                 <a
-                  href="#"
+                  href="{% url "privacy-policy" %}"
                   class="text-slate-400 hover:text-blue-400 transition"
                   >Privacy Policy</a
                 >
               </li>
               <li>
                 <a
-                  href="#"
+                  href="{% url "terms-of-service" %}"
                   class="text-slate-400 hover:text-blue-400 transition"
                   >Terms of Service</a
                 >
@@ -1725,11 +1725,11 @@
             <label class="flex items-center text-slate-400 text-sm">
               <input type="checkbox" class="mr-2 accent-blue-600" />
               I agree to the
-              <a href="#" class="text-blue-400 hover:text-blue-300 transition"
+              <a href="{% url "terms-of-service" %}" class="text-blue-400 hover:text-blue-300 transition"
                 > Terms of Service </a
               >
               and
-              <a href="#" class="text-blue-400 hover:text-blue-300 transition"
+              <a href="{% url "privacy-policy" %}" class="text-blue-400 hover:text-blue-300 transition"
                 > Privacy Policy </a
               >
             </label>

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Policy - TourDibo</title>
+
+    <!-- External CSS and Font Libraries -->
+    <!-- Tailwind CSS CDN for utility-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts for typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================
+           SCROLLBAR CUSTOMIZATION
+           ============================================ */
+      /* Hide scrollbars across all browsers */
+      html,
+      body,
+      * {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+      }
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar,
+      *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        background: transparent !important;
+      }
+
+      /* ============================================
+           TYPOGRAPHY SETUP
+           ============================================ */
+      /* Primary font for body text */
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Secondary font for headings */
+      .font-heading {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      /* ============================================
+           ANIMATIONS
+           ============================================ */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes pulse {
+        0%, 100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 0.8;
+        }
+      }
+
+      .animate-fade-in {
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .animate-pulse-slow {
+        animation: pulse 3s ease-in-out infinite;
+      }
+
+      /* ============================================
+           CUSTOM STYLES
+           ============================================ */
+      .gradient-text {
+        background: linear-gradient(135deg, #3b82f6, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .cookie-card {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+
+      .section-divider {
+        background: linear-gradient(90deg, transparent, #475569, transparent);
+        height: 1px;
+        margin: 2rem 0;
+      }
+
+      .cookie-type-card {
+        transition: all 0.3s ease;
+      }
+
+      .cookie-type-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+      }
+    </style>
+  </head>
+
+  <body class="bg-gradient-to-br from-slate-950 to-slate-900 text-white font-sans min-h-screen">
+    <!-- Background Decorative Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <div
+        class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-float"
+      ></div>
+      <div
+        class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-float"
+        style="animation-delay: -3s"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl animate-float"
+        style="animation-delay: -1.5s"
+      ></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav
+      id="navbar"
+      class="sticky top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-slate-800/30 h-16 transition-all duration-300 shadow-lg"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between"
+      >
+        <!-- Brand Logo and Name -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center"
+          >
+            <i class="fas fa-compass text-white"></i>
+          </div>
+          <span class="text-white text-xl font-bold font-heading tracking-wide"
+            >TourDibo</span
+          >
+        </div>
+
+        <!-- Desktop Navigation Links (hidden on mobile) -->
+        <div class="hidden md:flex gap-8">
+          <a href="{% url "homepage" %}" class="text-slate-200">Home</a>
+          <a href="#tours" class="text-slate-200">Tours</a>
+          <a href="#about" class="text-slate-200">About Us</a>
+          <a href="#contact" class="text-slate-200">Contact</a>
+        </div>
+
+        <!-- Desktop Search Bar (hidden on mobile/tablet) -->
+        <div class="hidden lg:flex items-center">
+          <div class="relative">
+            <input
+              type="text"
+              id="desktopSearchInput"
+              placeholder="Search tours, locations..."
+              class="bg-slate-800/50 border border-slate-700 text-white placeholder-slate-400 px-4 py-2 pr-10 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-slate-800 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 w-64"
+            />
+            <!-- Search button with hover effects -->
+            <button
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
+            >
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Authentication and Mobile Controls -->
+        <div class="flex items-center gap-4">
+          <!-- Mobile Search Button (hidden on desktop) -->
+          <button id="mobileSearchBtn" class="lg:hidden text-slate-200">
+            <i class="fas fa-search text-xl"></i>
+          </button>
+
+          <!-- Sign Up Button -->
+          <button
+            id="signUpBtn"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300"
+          >
+            Sign Up
+          </button>
+
+          <!-- Login Button - IMPORTANT: Triggers login modal popup -->
+          <!-- This button should open the login modal when clicked -->
+          <!-- Modal functionality is handled by JavaScript initializeModal() function -->
+          <button
+            id="loginBtn"
+            class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300"
+          >
+            Login
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================================
+         MOBILE SEARCH OVERLAY
+         ============================================ -->
+    <!-- 
+        Full-width search overlay for mobile devices
+        - Slides down from top when mobile search button is clicked
+        - Positioned fixed to overlay entire screen
+        - Controlled by JavaScript initializeMobileSearch() function
+    -->
+    <div
+      id="mobileSearchOverlay"
+      class="fixed top-16 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/30 p-4 z-40 transform -translate-y-full transition-transform duration-300 lg:hidden"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="relative">
+          <input
+            type="text"
+            id="mobileSearchInput"
+            placeholder="Search tours, locations..."
+            class="w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-400 px-4 py-3 pr-12 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+          />
+          <button
+            class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
+          >
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="relative">
+      <!-- Hero Section -->
+      <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center animate-fade-in">
+          <div class="mb-8">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl flex items-center justify-center mx-auto mb-6 animate-pulse-slow"
+            >
+              <i class="fas fa-cookie-bite text-white text-3xl"></i>
+            </div>
+            <h1
+              class="text-5xl md:text-6xl font-bold font-heading mb-4 gradient-text"
+            >
+              Cookie Policy
+            </h1>
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+              Understanding how TourDibo uses cookies to enhance your browsing experience and provide personalized services.
+            </p>
+          </div>
+          <div class="text-slate-400 text-sm">
+            <p>Last updated: <span class="text-orange-400">August 24, 2025</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cookie Policy Content -->
+      <section class="py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+          
+          <!-- What Are Cookies -->
+          <div class="cookie-card rounded-xl p-8 mb-12 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-orange-400">
+              <i class="fas fa-question-circle mr-3"></i>What Are Cookies?
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <p class="text-slate-300 leading-relaxed text-lg mb-4">
+                  Cookies are small text files that are stored on your device when you visit our website. 
+                  They help us provide you with a better user experience by remembering your preferences 
+                  and analyzing how you use our site.
+                </p>
+                <p class="text-slate-300 leading-relaxed">
+                  Think of cookies as digital breadcrumbs that help us understand your journey through TourDibo 
+                  and personalize your adventure planning experience.
+                </p>
+              </div>
+              <div class="text-center">
+                <div class="w-32 h-32 bg-gradient-to-br from-orange-500 to-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-cookie text-white text-5xl"></i>
+                </div>
+                <p class="text-slate-400 text-sm">Cookies enhance your browsing experience</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Types of Cookies We Use -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-8 text-orange-400">
+              <i class="fas fa-list mr-3"></i>Types of Cookies We Use
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <!-- Essential Cookies -->
+              <div class="cookie-type-card bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-exclamation text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-semibold text-red-400">Essential Cookies</h3>
+                    <span class="text-xs bg-red-600 text-white px-2 py-1 rounded-full">Required</span>
+                  </div>
+                </div>
+                <p class="text-slate-300 mb-4">
+                  These cookies are necessary for the website to function properly. They enable core functionality 
+                  such as security, network management, and accessibility.
+                </p>
+                <ul class="text-slate-400 text-sm space-y-1">
+                  <li>• Authentication and login status</li>
+                  <li>• Shopping cart and booking sessions</li>
+                  <li>• Security and fraud prevention</li>
+                  <li>• Website functionality and navigation</li>
+                </ul>
+                <div class="mt-4 p-3 bg-red-900/20 rounded border border-red-600/30">
+                  <p class="text-red-300 text-sm">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    These cookies cannot be disabled as they are essential for the website to work.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Performance Cookies -->
+              <div class="cookie-type-card bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-chart-line text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-semibold text-blue-400">Performance Cookies</h3>
+                    <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded-full">Optional</span>
+                  </div>
+                </div>
+                <p class="text-slate-300 mb-4">
+                  These cookies collect information about how you use our website to help us improve 
+                  performance and user experience.
+                </p>
+                <ul class="text-slate-400 text-sm space-y-1">
+                  <li>• Page load times and site performance</li>
+                  <li>• Popular tours and destinations</li>
+                  <li>• Error tracking and debugging</li>
+                  <li>• Usage analytics and statistics</li>
+                </ul>
+                <div class="mt-4 p-3 bg-blue-900/20 rounded border border-blue-600/30">
+                  <p class="text-blue-300 text-sm">
+                    <i class="fas fa-toggle-on mr-2"></i>
+                    You can disable these cookies in your browser settings.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Functional Cookies -->
+              <div class="cookie-type-card bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-cogs text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-semibold text-green-400">Functional Cookies</h3>
+                    <span class="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Optional</span>
+                  </div>
+                </div>
+                <p class="text-slate-300 mb-4">
+                  These cookies remember your preferences and choices to provide enhanced, 
+                  personalized features and content.
+                </p>
+                <ul class="text-slate-400 text-sm space-y-1">
+                  <li>• Language and region preferences</li>
+                  <li>• Saved tour favorites and wishlists</li>
+                  <li>• Login information (if you choose)</li>
+                  <li>• Customized interface settings</li>
+                </ul>
+                <div class="mt-4 p-3 bg-green-900/20 rounded border border-green-600/30">
+                  <p class="text-green-300 text-sm">
+                    <i class="fas fa-user-cog mr-2"></i>
+                    Disabling these may affect some personalized features.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Marketing Cookies -->
+              <div class="cookie-type-card bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mr-4">
+                    <i class="fas fa-bullhorn text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-semibold text-purple-400">Marketing Cookies</h3>
+                    <span class="text-xs bg-purple-600 text-white px-2 py-1 rounded-full">Optional</span>
+                  </div>
+                </div>
+                <p class="text-slate-300 mb-4">
+                  These cookies track your online activity to help us deliver more relevant 
+                  advertisements and measure campaign effectiveness.
+                </p>
+                <ul class="text-slate-400 text-sm space-y-1">
+                  <li>• Personalized tour recommendations</li>
+                  <li>• Targeted advertising content</li>
+                  <li>• Social media integration</li>
+                  <li>• Campaign performance tracking</li>
+                </ul>
+                <div class="mt-4 p-3 bg-purple-900/20 rounded border border-purple-600/30">
+                  <p class="text-purple-300 text-sm">
+                    <i class="fas fa-ad mr-2"></i>
+                    You can opt-out of these cookies without affecting core functionality.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Third-Party Cookies -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-orange-400">
+              <i class="fas fa-external-link-alt mr-3"></i>Third-Party Cookies
+            </h2>
+            
+            <div class="bg-amber-900/20 border border-amber-600/30 rounded-lg p-6 mb-6">
+              <div class="flex items-start gap-3">
+                <i class="fas fa-info-circle text-amber-400 text-xl mt-1"></i>
+                <div>
+                  <h3 class="text-amber-400 font-semibold mb-2">Important Information</h3>
+                  <p class="text-slate-300">
+                    Some cookies on our site are set by third-party services we use to enhance your experience. 
+                    These services have their own privacy policies governing their use of cookies.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+                <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fab fa-google text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-red-400 mb-2">Google Analytics</h3>
+                <p class="text-slate-300 text-sm mb-3">Website traffic analysis and user behavior insights</p>
+                <a href="https://policies.google.com/privacy" target="_blank" class="text-blue-400 hover:text-blue-300 text-xs">
+                  View Privacy Policy <i class="fas fa-external-link-alt ml-1"></i>
+                </a>
+              </div>
+
+              <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+                <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fab fa-facebook text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-blue-400 mb-2">Facebook Pixel</h3>
+                <p class="text-slate-300 text-sm mb-3">Social media integration and targeted advertising</p>
+                <a href="https://www.facebook.com/privacy/explanation" target="_blank" class="text-blue-400 hover:text-blue-300 text-xs">
+                  View Privacy Policy <i class="fas fa-external-link-alt ml-1"></i>
+                </a>
+              </div>
+
+              <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+                <div class="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-map-marked-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-yellow-400 mb-2">Maps Services</h3>
+                <p class="text-slate-300 text-sm mb-3">Interactive maps and location services</p>
+                <a href="#" class="text-blue-400 hover:text-blue-300 text-xs">
+                  View Privacy Policy <i class="fas fa-external-link-alt ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Managing Your Cookie Preferences -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-orange-400">
+              <i class="fas fa-sliders-h mr-3"></i>Managing Your Cookie Preferences
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+              <!-- Cookie Consent Manager -->
+              <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <h3 class="text-xl font-semibold text-cyan-400 mb-4">
+                  <i class="fas fa-cookie-bite mr-2"></i>Cookie Consent Manager
+                </h3>
+                <p class="text-slate-300 mb-4">
+                  Use our cookie preference center to customize which cookies you allow on TourDibo.
+                </p>
+                <button class="bg-orange-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-orange-700 transition-colors duration-300 w-full">
+                  <i class="fas fa-cog mr-2"></i>Manage Cookie Preferences
+                </button>
+              </div>
+
+              <!-- Browser Settings -->
+              <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <h3 class="text-xl font-semibold text-cyan-400 mb-4">
+                  <i class="fas fa-browser mr-2"></i>Browser Settings
+                </h3>
+                <p class="text-slate-300 mb-4">
+                  You can also control cookies through your browser settings. Here are quick links:
+                </p>
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="https://support.google.com/chrome/answer/95647" target="_blank" class="text-blue-400 hover:text-blue-300 text-sm">
+                    <i class="fab fa-chrome mr-1"></i>Chrome
+                  </a>
+                  <a href="https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop" target="_blank" class="text-blue-400 hover:text-blue-300 text-sm">
+                    <i class="fab fa-firefox mr-1"></i>Firefox
+                  </a>
+                  <a href="https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac" target="_blank" class="text-blue-400 hover:text-blue-300 text-sm">
+                    <i class="fab fa-safari mr-1"></i>Safari
+                  </a>
+                  <a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" class="text-blue-400 hover:text-blue-300 text-sm">
+                    <i class="fab fa-edge mr-1"></i>Edge
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Impact of Disabling Cookies -->
+            <div class="mt-8 bg-slate-900/30 rounded-lg p-6 border border-slate-600/20">
+              <h3 class="text-lg font-semibold text-yellow-400 mb-3">
+                <i class="fas fa-exclamation-triangle mr-2"></i>Impact of Disabling Cookies
+              </h3>
+              <p class="text-slate-300 mb-3">
+                While you can disable certain cookies, please note that this may affect your experience on TourDibo:
+              </p>
+              <ul class="text-slate-400 space-y-1">
+                <li>• Some features may not work properly</li>
+                <li>• You may need to re-enter information repeatedly</li>
+                <li>• Personalized recommendations may not be available</li>
+                <li>• Login sessions may not be remembered</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contact & Updates -->
+          <div class="bg-gradient-to-r from-orange-900/50 to-amber-900/50 rounded-xl p-8 mb-12 border border-orange-600/30 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-orange-400">
+              <i class="fas fa-envelope mr-3"></i>Questions About Cookies?
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <p class="text-slate-300 mb-6">
+                  If you have any questions about our use of cookies or this Cookie Policy, 
+                  we're here to help. Contact our privacy team:
+                </p>
+                
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-orange-400"></i>
+                    <span class="text-slate-300">cookies@tourdibo.com</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-phone text-orange-400"></i>
+                    <span class="text-slate-300">+1 (555) 123-4567</span>
+                  </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-orange-900/20 rounded-lg border border-orange-600/30">
+                  <h3 class="text-orange-400 font-semibold mb-2">Policy Updates</h3>
+                  <p class="text-slate-300 text-sm">
+                    We may update this Cookie Policy from time to time. We'll notify you of any 
+                    significant changes through our website or email.
+                  </p>
+                </div>
+              </div>
+              
+              <div class="flex items-center justify-center">
+                <div class="text-center">
+                  <div class="w-24 h-24 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-slow">
+                    <i class="fas fa-question-circle text-white text-3xl"></i>
+                  </div>
+                  <h3 class="text-xl font-semibold text-orange-400 mb-2">Need Help?</h3>
+                  <p class="text-slate-300">Our team is ready to assist you with any cookie-related questions</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950/80 border-t border-slate-800 py-12 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center">
+          <!-- Brand -->
+          <div class="flex items-center justify-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+              <i class="fas fa-compass text-white text-xl"></i>
+            </div>
+            <span class="text-white text-2xl font-bold font-heading">TourDibo</span>
+          </div>
+          
+          <!-- Footer Links -->
+          <div class="flex flex-wrap justify-center gap-8 mb-8">
+            <a href="{% url "homepage" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Home</a>
+            <a href="{% url "privacy-policy" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Privacy Policy</a>
+            <a href="{% url "terms-of-service" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Terms of Service</a>
+            <a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Contact</a>
+          </div>
+          
+          <!-- Copyright -->
+          <div class="border-t border-slate-800 pt-8 text-center">
+            <p class="text-slate-400 text-sm">
+              © 2025 TourDibo. All rights reserved. | 
+              <span class="text-orange-400">Sweet cookies, sweeter travels! 🍪</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button
+      id="scrollToTop"
+      class="fixed bottom-8 right-8 w-12 h-12 bg-orange-600 text-white rounded-full shadow-lg hover:bg-orange-700 transition-all duration-300 opacity-0 invisible"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Cookie Banner (Demo) -->
+    <div id="cookieBanner" class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-700 p-4 z-50 transform translate-y-full transition-transform duration-300">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <i class="fas fa-cookie-bite text-orange-400 text-2xl mt-1"></i>
+          <div>
+            <h3 class="text-white font-semibold mb-1">We use cookies!</h3>
+            <p class="text-slate-300 text-sm">
+              We use cookies to enhance your browsing experience and provide personalized content. 
+              <a href="#" class="text-blue-400 hover:text-blue-300">Learn more</a>
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button id="acceptCookies" class="bg-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-700 transition-colors duration-300">
+            Accept All
+          </button>
+          <button id="customizeCookies" class="bg-slate-700 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-600 transition-colors duration-300">
+            Customize
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      // Mobile search functionality
+      function initializeMobileSearch() {
+        const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+        const mobileSearchOverlay = document.getElementById('mobileSearchOverlay');
+        
+        if (mobileSearchBtn && mobileSearchOverlay) {
+          mobileSearchBtn.addEventListener('click', function() {
+            mobileSearchOverlay.classList.toggle('-translate-y-full');
+          });
+          
+          // Close mobile search when clicking outside
+          document.addEventListener('click', function(e) {
+            if (!mobileSearchOverlay.contains(e.target) && !mobileSearchBtn.contains(e.target)) {
+              mobileSearchOverlay.classList.add('-translate-y-full');
+            }
+          });
+        }
+      }
+
+      // Initialize mobile search when page loads
+      document.addEventListener('DOMContentLoaded', initializeMobileSearch);
+
+      // Scroll to top functionality
+      window.addEventListener('scroll', function() {
+        const scrollToTop = document.getElementById('scrollToTop');
+        if (window.pageYOffset > 300) {
+          scrollToTop.classList.remove('opacity-0', 'invisible');
+        } else {
+          scrollToTop.classList.add('opacity-0', 'invisible');
+        }
+      });
+
+      document.getElementById('scrollToTop').addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Cookie banner functionality (demo)
+      const cookieBanner = document.getElementById('cookieBanner');
+      const acceptCookies = document.getElementById('acceptCookies');
+      const customizeCookies = document.getElementById('customizeCookies');
+
+      // Show cookie banner after 2 seconds (demo)
+      setTimeout(() => {
+        cookieBanner.classList.remove('translate-y-full');
+      }, 2000);
+
+      acceptCookies.addEventListener('click', function() {
+        cookieBanner.classList.add('translate-y-full');
+        // In a real implementation, this would set cookie preferences
+        console.log('All cookies accepted');
+      });
+
+      customizeCookies.addEventListener('click', function() {
+        // In a real implementation, this would open the cookie preference center
+        alert('Cookie preference center would open here');
+      });
+
+      // Fade in animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fade-in');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all sections
+      document.querySelectorAll('section > div').forEach(section => {
+        observer.observe(section);
+      });
+
+      // Add hover effects to cookie type cards
+      document.querySelectorAll('.cookie-type-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-2px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+    </script>
+  </body>
+</html>

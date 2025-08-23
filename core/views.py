@@ -4,3 +4,15 @@ from django.shortcuts import render
 class HomepageView(View):
     def get(self, request, *args, **kwargs):
         return render(request, "index.html")
+
+class PrivacyPolicyView(View):
+    def get(self, request, *args, **kwargs):
+        return render(request, "privacy-policy.html")
+
+class CookiePolicyView(View):
+    def get(self, request, *args, **kwargs):
+        return render(request, "cookie-policy.html")
+
+class TermsOfServiceView(View):
+    def get(self, request, *args, **kwargs):
+        return render(request, "terms-of-service.html")

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy - TourDibo</title>
+
+    <!-- External CSS and Font Libraries -->
+    <!-- Tailwind CSS CDN for utility-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts for typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================
+           SCROLLBAR CUSTOMIZATION
+           ============================================ */
+      /* Hide scrollbars across all browsers */
+      html,
+      body,
+      * {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+      }
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar,
+      *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        background: transparent !important;
+      }
+
+      /* ============================================
+           TYPOGRAPHY SETUP
+           ============================================ */
+      /* Primary font for body text */
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Secondary font for headings */
+      .font-heading {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      /* ============================================
+           ANIMATIONS
+           ============================================ */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .animate-fade-in {
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      /* ============================================
+           CUSTOM STYLES
+           ============================================ */
+      .gradient-text {
+        background: linear-gradient(135deg, #3b82f6, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .section-divider {
+        background: linear-gradient(90deg, transparent, #475569, transparent);
+        height: 1px;
+        margin: 2rem 0;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gradient-to-br from-slate-950 to-slate-900 text-white font-sans min-h-screen">
+    <!-- Background Decorative Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <div
+        class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-float"
+      ></div>
+      <div
+        class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-float"
+        style="animation-delay: -3s"
+      ></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav
+      id="navbar"
+      class="sticky top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-slate-800/30 h-16 transition-all duration-300 shadow-lg"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between"
+      >
+        <!-- Brand Logo and Name -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center"
+          >
+            <i class="fas fa-compass text-white"></i>
+          </div>
+          <span class="text-white text-xl font-bold font-heading tracking-wide"
+            >TourDibo</span
+          >
+        </div>
+
+        <!-- Desktop Navigation Links (hidden on mobile) -->
+        <div class="hidden md:flex gap-8">
+          <a href="{% url "homepage" %}" class="text-slate-200">Home</a>
+          <a href="#tours" class="text-slate-200">Tours</a>
+          <a href="#about" class="text-slate-200">About Us</a>
+          <a href="#contact" class="text-slate-200">Contact</a>
+        </div>
+
+        <!-- Desktop Search Bar (hidden on mobile/tablet) -->
+        <div class="hidden lg:flex items-center">
+          <div class="relative">
+            <input
+              type="text"
+              id="desktopSearchInput"
+              placeholder="Search tours, locations..."
+              class="bg-slate-800/50 border border-slate-700 text-white placeholder-slate-400 px-4 py-2 pr-10 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-slate-800 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 w-64"
+            />
+            <!-- Search button with hover effects -->
+            <button
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
+            >
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Authentication and Mobile Controls -->
+        <div class="flex items-center gap-4">
+          <!-- Mobile Search Button (hidden on desktop) -->
+          <button id="mobileSearchBtn" class="lg:hidden text-slate-200">
+            <i class="fas fa-search text-xl"></i>
+          </button>
+
+          <!-- Sign Up Button -->
+          <button
+            id="signUpBtn"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300"
+          >
+            Sign Up
+          </button>
+
+          <!-- Login Button - IMPORTANT: Triggers login modal popup -->
+          <!-- This button should open the login modal when clicked -->
+          <!-- Modal functionality is handled by JavaScript initializeModal() function -->
+          <button
+            id="loginBtn"
+            class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300"
+          >
+            Login
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================================
+         MOBILE SEARCH OVERLAY
+         ============================================ -->
+    <!-- 
+        Full-width search overlay for mobile devices
+        - Slides down from top when mobile search button is clicked
+        - Positioned fixed to overlay entire screen
+        - Controlled by JavaScript initializeMobileSearch() function
+    -->
+    <div
+      id="mobileSearchOverlay"
+      class="fixed top-16 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/30 p-4 z-40 transform -translate-y-full transition-transform duration-300 lg:hidden"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="relative">
+          <input
+            type="text"
+            id="mobileSearchInput"
+            placeholder="Search tours, locations..."
+            class="w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-400 px-4 py-3 pr-12 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
+          />
+          <button
+            class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
+          >
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="relative">
+      <!-- Hero Section -->
+      <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center animate-fade-in">
+          <div class="mb-8">
+            <div
+              class="w-20 h-20 bg-blue-600 rounded-xl flex items-center justify-center mx-auto mb-6"
+            >
+              <i class="fas fa-shield-alt text-white text-3xl"></i>
+            </div>
+            <h1
+              class="text-5xl md:text-6xl font-bold font-heading mb-4 gradient-text"
+            >
+              Privacy Policy
+            </h1>
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+              Your privacy is important to us. This policy explains how TourDibo collects, uses, and protects your information.
+            </p>
+          </div>
+          <div class="text-slate-400 text-sm">
+            <p>Last updated: <span class="text-blue-400">August 24, 2025</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Policy Content -->
+      <section class="py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+          
+          <!-- Introduction -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-blue-400">
+              <i class="fas fa-info-circle mr-3"></i>Introduction
+            </h2>
+            <p class="text-slate-300 leading-relaxed text-lg">
+              Welcome to TourDibo. We are committed to protecting your personal information and your right to privacy. 
+              This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit 
+              our website and use our services.
+            </p>
+          </div>
+
+          <!-- Information We Collect -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-blue-400">
+              <i class="fas fa-database mr-3"></i>Information We Collect
+            </h2>
+            
+            <div class="space-y-6">
+              <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <h3 class="text-xl font-semibold text-cyan-400 mb-3">
+                  <i class="fas fa-user mr-2"></i>Personal Information
+                </h3>
+                <ul class="text-slate-300 space-y-2">
+                  <li>• Name and contact information (email, phone number)</li>
+                  <li>• Account credentials (username, password)</li>
+                  <li>• Profile information and preferences</li>
+                  <li>• Payment and billing information</li>
+                  <li>• Travel preferences and booking history</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <h3 class="text-xl font-semibold text-cyan-400 mb-3">
+                  <i class="fas fa-chart-line mr-2"></i>Usage Information
+                </h3>
+                <ul class="text-slate-300 space-y-2">
+                  <li>• Website usage patterns and interactions</li>
+                  <li>• Device information and browser type</li>
+                  <li>• IP address and location data</li>
+                  <li>• Cookies and similar tracking technologies</li>
+                  <li>• Search queries and tour preferences</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- How We Use Your Information -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-blue-400">
+              <i class="fas fa-cogs mr-3"></i>How We Use Your Information
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <h3 class="text-lg font-semibold text-green-400 mb-3">
+                  <i class="fas fa-check-circle mr-2"></i>Service Provision
+                </h3>
+                <ul class="text-slate-300 text-sm space-y-1">
+                  <li>• Process tour bookings and reservations</li>
+                  <li>• Provide customer support</li>
+                  <li>• Personalize your experience</li>
+                  <li>• Send booking confirmations</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <h3 class="text-lg font-semibold text-green-400 mb-3">
+                  <i class="fas fa-bullhorn mr-2"></i>Communication
+                </h3>
+                <ul class="text-slate-300 text-sm space-y-1">
+                  <li>• Send promotional offers (with consent)</li>
+                  <li>• Provide travel updates and alerts</li>
+                  <li>• Share relevant tour recommendations</li>
+                  <li>• Send important service announcements</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <h3 class="text-lg font-semibold text-green-400 mb-3">
+                  <i class="fas fa-shield-alt mr-2"></i>Security & Legal
+                </h3>
+                <ul class="text-slate-300 text-sm space-y-1">
+                  <li>• Prevent fraud and abuse</li>
+                  <li>• Comply with legal obligations</li>
+                  <li>• Protect user safety</li>
+                  <li>• Resolve disputes</li>
+                </ul>
+              </div>
+
+              <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+                <h3 class="text-lg font-semibold text-green-400 mb-3">
+                  <i class="fas fa-chart-bar mr-2"></i>Analytics
+                </h3>
+                <ul class="text-slate-300 text-sm space-y-1">
+                  <li>• Improve our services</li>
+                  <li>• Analyze usage patterns</li>
+                  <li>• Develop new features</li>
+                  <li>• Monitor performance</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Information Sharing -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-blue-400">
+              <i class="fas fa-share-alt mr-3"></i>Information Sharing
+            </h2>
+            
+            <div class="bg-amber-900/20 border border-amber-600/30 rounded-lg p-6 mb-6">
+              <div class="flex items-start gap-3">
+                <i class="fas fa-exclamation-triangle text-amber-400 text-xl mt-1"></i>
+                <div>
+                  <h3 class="text-amber-400 font-semibold mb-2">Important Notice</h3>
+                  <p class="text-slate-300">
+                    We do not sell, trade, or rent your personal information to third parties. 
+                    We only share information as described below and with your consent where required.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-4 bg-slate-900/30 rounded-lg">
+                <i class="fas fa-handshake text-blue-400 text-xl mt-1"></i>
+                <div>
+                  <h3 class="text-lg font-semibold text-slate-200 mb-2">Service Partners</h3>
+                  <p class="text-slate-300">Tour operators, hotels, and transportation providers to fulfill your bookings.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 bg-slate-900/30 rounded-lg">
+                <i class="fas fa-credit-card text-blue-400 text-xl mt-1"></i>
+                <div>
+                  <h3 class="text-lg font-semibold text-slate-200 mb-2">Payment Processors</h3>
+                  <p class="text-slate-300">Secure payment processing companies to handle transactions safely.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 bg-slate-900/30 rounded-lg">
+                <i class="fas fa-gavel text-blue-400 text-xl mt-1"></i>
+                <div>
+                  <h3 class="text-lg font-semibold text-slate-200 mb-2">Legal Requirements</h3>
+                  <p class="text-slate-300">When required by law, regulation, or legal process.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Security -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-blue-400">
+              <i class="fas fa-lock mr-3"></i>Data Security
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+                <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-shield-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-green-400 mb-2">Encryption</h3>
+                <p class="text-slate-300 text-sm">All data is encrypted in transit and at rest using industry-standard protocols.</p>
+              </div>
+
+              <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+                <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-user-shield text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-blue-400 mb-2">Access Control</h3>
+                <p class="text-slate-300 text-sm">Strict access controls ensure only authorized personnel can access your data.</p>
+              </div>
+
+              <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+                <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-eye text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-purple-400 mb-2">Monitoring</h3>
+                <p class="text-slate-300 text-sm">Continuous monitoring to detect and prevent unauthorized access attempts.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Your Rights -->
+          <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-blue-400">
+              <i class="fas fa-user-check mr-3"></i>Your Privacy Rights
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 p-3 bg-slate-900/30 rounded-lg">
+                  <i class="fas fa-eye text-cyan-400"></i>
+                  <span class="text-slate-300">Access your personal data</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-slate-900/30 rounded-lg">
+                  <i class="fas fa-edit text-cyan-400"></i>
+                  <span class="text-slate-300">Correct inaccurate information</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-slate-900/30 rounded-lg">
+                  <i class="fas fa-trash text-cyan-400"></i>
+                  <span class="text-slate-300">Request data deletion</span>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 p-3 bg-slate-900/30 rounded-lg">
+                  <i class="fas fa-download text-cyan-400"></i>
+                  <span class="text-slate-300">Data portability</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-slate-900/30 rounded-lg">
+                  <i class="fas fa-ban text-cyan-400"></i>
+                  <span class="text-slate-300">Opt-out of marketing</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-slate-900/30 rounded-lg">
+                  <i class="fas fa-pause text-cyan-400"></i>
+                  <span class="text-slate-300">Restrict processing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="bg-gradient-to-r from-blue-900/50 to-cyan-900/50 rounded-xl p-8 mb-12 border border-blue-600/30 animate-fade-in">
+            <h2 class="text-3xl font-bold font-heading mb-6 text-blue-400">
+              <i class="fas fa-envelope mr-3"></i>Contact Us
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <p class="text-slate-300 mb-6">
+                  If you have any questions about this Privacy Policy or our data practices, 
+                  please don't hesitate to contact us:
+                </p>
+                
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-blue-400"></i>
+                    <span class="text-slate-300">privacy@tourdibo.com</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-phone text-blue-400"></i>
+                    <span class="text-slate-300">+1 (555) 123-4567</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-map-marker-alt text-blue-400"></i>
+                    <span class="text-slate-300">123 Travel Street, Adventure City, AC 12345</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex items-center justify-center">
+                <div class="text-center">
+                  <div class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-headset text-white text-3xl"></i>
+                  </div>
+                  <h3 class="text-xl font-semibold text-blue-400 mb-2">24/7 Support</h3>
+                  <p class="text-slate-300">We're here to help with any privacy concerns</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950/80 border-t border-slate-800 py-12 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center">
+          <!-- Brand -->
+          <div class="flex items-center justify-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+              <i class="fas fa-compass text-white text-xl"></i>
+            </div>
+            <span class="text-white text-2xl font-bold font-heading">TourDibo</span>
+          </div>
+          
+          <!-- Footer Links -->
+          <div class="flex flex-wrap justify-center gap-8 mb-8">
+            <a href="{% url "homepage" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Home</a>
+            <a href="{% url "terms-of-service" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Terms of Service</a>
+            <a href="{% url "cookie-policy" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Cookie Policy</a>
+            <a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Contact</a>
+          </div>
+          
+          <!-- Copyright -->
+          <div class="border-t border-slate-800 pt-8 text-center">
+            <p class="text-slate-400 text-sm">
+              © 2025 TourDibo. All rights reserved. | 
+              <span class="text-blue-400">Protecting your privacy since day one.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button
+      id="scrollToTop"
+      class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 opacity-0 invisible"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+      // Mobile search functionality
+      function initializeMobileSearch() {
+        const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+        const mobileSearchOverlay = document.getElementById('mobileSearchOverlay');
+        
+        if (mobileSearchBtn && mobileSearchOverlay) {
+          mobileSearchBtn.addEventListener('click', function() {
+            mobileSearchOverlay.classList.toggle('-translate-y-full');
+          });
+          
+          // Close mobile search when clicking outside
+          document.addEventListener('click', function(e) {
+            if (!mobileSearchOverlay.contains(e.target) && !mobileSearchBtn.contains(e.target)) {
+              mobileSearchOverlay.classList.add('-translate-y-full');
+            }
+          });
+        }
+      }
+
+      // Initialize mobile search when page loads
+      document.addEventListener('DOMContentLoaded', initializeMobileSearch);
+
+      // Scroll to top functionality
+      window.addEventListener('scroll', function() {
+        const scrollToTop = document.getElementById('scrollToTop');
+        if (window.pageYOffset > 300) {
+          scrollToTop.classList.remove('opacity-0', 'invisible');
+        } else {
+          scrollToTop.classList.add('opacity-0', 'invisible');
+        }
+      });
+
+      document.getElementById('scrollToTop').addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Fade in animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fade-in');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all sections
+      document.querySelectorAll('section > div').forEach(section => {
+        observer.observe(section);
+      });
+    </script>
+  </body>
+</html>
