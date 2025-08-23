@@ -1,14 +1,1361 @@
-{% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="{% static "css/output.css" %}">
-    <title>Document</title>
-  </head>
-  <body>
-    this is the landing page
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TourDibo - Discover Your Next Adventure</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html,
+        body,
+        * {
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        *::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            background: transparent !important;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Enhanced animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        /* Animation classes */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .animate-slide-in-left {
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+        
+        .animate-slide-in-right {
+            animation: slideInRight 0.6s ease-out forwards;
+        }
+        
+        .animate-scale-in {
+            animation: scaleIn 0.6s ease-out forwards;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .animate-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Hover effects */
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.25);
+        }
+        
+        .hover-glow {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.6);
+        }
+        
+        /* Tour Card Hover Effects */
+        .tour-card {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-origin: center;
+            will-change: transform, box-shadow;
+        }
+        
+        .tour-card:hover {
+            transform: scale(1.05) translateY(-6px) !important;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(59, 130, 246, 0.1) !important;
+            z-index: 10 !important;
+        }
+        
+        /* Background Animations */
+        .animated-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+            animation: float 20s linear infinite;
+        }
+
+        .particle:nth-child(odd) {
+            background: rgba(139, 92, 246, 0.2);
+        }
+
+        .particle:nth-child(3n) {
+            background: rgba(236, 72, 153, 0.2);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .wave-animation {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(180deg, transparent, rgba(59, 130, 246, 0.1));
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .wave-animation::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z' fill='rgba(59,130,246,0.1)'/%3E%3C/svg%3E");
+            animation: wave 10s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.6;
+            animation: orbFloat 20s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .glow-orb-1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent);
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .glow-orb-2 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent);
+            bottom: 20%;
+            left: 15%;
+            animation-delay: -10s;
+        }
+
+        .glow-orb-3 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.3), transparent);
+            top: 60%;
+            right: 30%;
+            animation-delay: -5s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.9); }
+            75% { transform: translate(20px, 30px) scale(1.05); }
+        }
+
+        /* Twinkling Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .star:nth-child(2n) { animation-delay: 1s; }
+        .star:nth-child(3n) { animation-delay: 2s; }
+        .star:nth-child(4n) { animation-delay: 0.5s; }
+        .star:nth-child(5n) { animation-delay: 1.5s; }
+        
+        /* Stagger animations */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+        
+        /* Page load animation */
+        .page-enter {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .page-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+        
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        
+        .modal-overlay.hidden {
+            pointer-events: none;
+        }
+        
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.2s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 to-slate-900 text-white font-sans page-enter animated-bg relative overflow-x-hidden">
+    <!-- Background Elements -->
+    <div class="floating-particles">
+        <div class="particle" style="left: 10%; width: 8px; height: 8px; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; width: 6px; height: 6px; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; width: 10px; height: 10px; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; width: 4px; height: 4px; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 50%; width: 12px; height: 12px; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 60%; width: 8px; height: 8px; animation-delay: 10s;"></div>
+        <div class="particle" style="left: 70%; width: 6px; height: 6px; animation-delay: 12s;"></div>
+        <div class="particle" style="left: 80%; width: 10px; height: 10px; animation-delay: 14s;"></div>
+        <div class="particle" style="left: 90%; width: 5px; height: 5px; animation-delay: 16s;"></div>
+    </div>
+    
+    <!-- Glow Orbs -->
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+    
+    <!-- Twinkling Stars -->
+    <div class="stars">
+        <div class="star" style="top: 10%; left: 20%; width: 2px; height: 2px;"></div>
+        <div class="star" style="top: 20%; left: 80%; width: 1px; height: 1px;"></div>
+        <div class="star" style="top: 30%; left: 60%; width: 3px; height: 3px;"></div>
+        <div class="star" style="top: 40%; left: 30%; width: 1px; height: 1px;"></div>
+        <div class="star" style="top: 60%; left: 90%; width: 2px; height: 2px;"></div>
+        <div class="star" style="top: 70%; left: 10%; width: 1px; height: 1px;"></div>
+        <div class="star" style="top: 80%; left: 70%; width: 2px; height: 2px;"></div>
+        <div class="star" style="top: 15%; left: 50%; width: 1px; height: 1px;"></div>
+        <div class="star" style="top: 85%; left: 40%; width: 3px; height: 3px;"></div>
+        <div class="star" style="top: 25%; left: 15%; width: 2px; height: 2px;"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="sticky top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-slate-800/30 h-16 transition-all duration-300 shadow-lg">
+        <div class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
+            <div class="flex items-center gap-3 animate-slide-in-left">
+                <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center animate-pulse-slow">
+                    <i class="fas fa-compass text-white"></i>
+                </div>
+                <span class="text-white text-xl font-bold font-heading tracking-wide">TourDibo</span>
+            </div>
+            
+            <div class="hidden md:flex gap-8 animate-fade-in stagger-2">
+                <a href="#home" class="text-slate-200 hover:text-blue-400 transition-all duration-300">Home</a>
+                <a href="#categories" class="text-slate-200 hover:text-blue-400 transition-all duration-300">Categories</a>
+                <a href="#tours" class="text-slate-200 hover:text-blue-400 transition-all duration-300">Tours</a>
+                <a href="#about" class="text-slate-200 hover:text-blue-400 transition-all duration-300">About Us</a>
+                <a href="#contact" class="text-slate-200 hover:text-blue-400 transition-all duration-300">Contact</a>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="hidden lg:flex items-center animate-fade-in stagger-3">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        placeholder="Search tours, locations..." 
+                        class="bg-slate-800/50 border border-slate-700 text-white placeholder-slate-400 px-4 py-2 pr-10 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-slate-800 transition-all duration-300 w-64"
+                    >
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4 animate-slide-in-right">
+                <!-- Mobile Search Button -->
+                <button id="mobileSearchBtn" class="lg:hidden text-slate-200 hover:text-blue-400 transition-all duration-300">
+                    <i class="fas fa-search text-xl"></i>
+                </button>
+                
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 hover-glow auth-btn">
+                    Sign Up
+                </button>
+                <button class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 auth-btn">
+                    Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Search Overlay -->
+    <div id="mobileSearchOverlay" class="fixed top-16 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/30 p-4 z-40 transform -translate-y-full transition-transform duration-300 lg:hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    placeholder="Search tours, locations..." 
+                    class="w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-400 px-4 py-3 pr-12 rounded-lg focus:outline-none focus:border-blue-500 transition-all duration-300"
+                >
+                <button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-purple-900/20"></div>
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl animate-float" style="animation-delay: -3s;"></div>
+        </div>
+        
+        <!-- Wave Animation -->
+        <div class="wave-animation"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold font-heading mb-6 animate-fade-in">
+                Discover Your Next
+                <span class="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                    Adventure
+                </span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-300 mb-8 max-w-3xl mx-auto animate-fade-in stagger-1">
+                Explore breathtaking destinations, create unforgettable memories, and embark on the journey of a lifetime with TourDibo.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in stagger-2">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift hover-glow">
+                    <i class="fas fa-route mr-2"></i>
+                    Explore Tours
+                </button>
+                <button class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift">
+                    <i class="fas fa-play mr-2"></i>
+                    Watch Video
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16 animate-fade-in stagger-3">
+                <div class="text-center hover-lift bg-slate-800/30 p-6 rounded-xl border border-slate-700/30 backdrop-blur-sm">
+                    <div class="w-16 h-16 bg-blue-600 rounded-xl mx-auto mb-4 flex items-center justify-center animate-pulse-slow">
+                        <i class="fas fa-globe text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">150+ Destinations</h3>
+                    <p class="text-slate-400">Explore amazing places around the country</p>
+                </div>
+                <div class="text-center hover-lift bg-slate-800/30 p-6 rounded-xl border border-slate-700/30 backdrop-blur-sm">
+                    <div class="w-16 h-16 bg-purple-600 rounded-xl mx-auto mb-4 flex items-center justify-center animate-pulse-slow stagger-1">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">50,000+ Travelers</h3>
+                    <p class="text-slate-400">Join our community of adventure seekers</p>
+                </div>
+                <div class="text-center hover-lift bg-slate-800/30 p-6 rounded-xl border border-slate-700/30 backdrop-blur-sm">
+                    <div class="w-16 h-16 bg-green-600 rounded-xl mx-auto mb-4 flex items-center justify-center animate-pulse-slow stagger-2">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">4.9/5 Rating</h3>
+                    <p class="text-slate-400">Rated by thousands of happy customers</p>
+                </div>
+                <div class="text-center hover-lift bg-slate-800/30 p-6 rounded-xl border border-slate-700/30 backdrop-blur-sm">
+                    <div class="w-16 h-16 bg-orange-600 rounded-xl mx-auto mb-4 flex items-center justify-center animate-pulse-slow stagger-3">
+                        <i class="fas fa-user-tie text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">50+ Expert Guides</h3>
+                    <p class="text-slate-400">Professional local guides for authentic experiences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-heading mb-6 animate-fade-in">
+                    Explore by <span class="text-blue-400">Categories</span>
+                </h2>
+                <p class="text-xl text-slate-300 max-w-3xl mx-auto animate-fade-in stagger-1">
+                    Discover your perfect travel style with our curated categories designed for every type of adventure.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+                <!-- Adventure Category -->
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-1 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-mountain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Adventure</h3>
+                    <p class="text-blue-100 text-sm">Thrilling & exciting tours</p>
+                </div>
+
+                <!-- Romance Category -->
+                <div class="bg-gradient-to-br from-pink-600 to-rose-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-2 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-heart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Romance</h3>
+                    <p class="text-pink-100 text-sm">Perfect for couples</p>
+                </div>
+
+                <!-- Honeymoon Category -->
+                <div class="bg-gradient-to-br from-red-600 to-red-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-3 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-ring text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Honeymoon</h3>
+                    <p class="text-red-100 text-sm">Romantic escapes</p>
+                </div>
+
+                <!-- Nature Category -->
+                <div class="bg-gradient-to-br from-green-600 to-green-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-4 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-leaf text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Nature</h3>
+                    <p class="text-green-100 text-sm">Enjoy natural beauty</p>
+                </div>
+
+                <!-- Culture Category -->
+                <div class="bg-gradient-to-br from-orange-600 to-orange-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-5 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-landmark text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Culture</h3>
+                    <p class="text-orange-100 text-sm">Cultural experiences</p>
+                </div>
+            </div>
+
+            <!-- Second Row Categories -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Solo Category -->
+                <div class="bg-gradient-to-br from-cyan-600 to-blue-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-6 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Solo</h3>
+                    <p class="text-cyan-100 text-sm">Independent adventures</p>
+                </div>
+
+                <!-- Family Category -->
+                <div class="bg-gradient-to-br from-purple-600 to-purple-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-7 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Family</h3>
+                    <p class="text-purple-100 text-sm">Fun for all ages</p>
+                </div>
+
+                <!-- Friends Category -->
+                <div class="bg-gradient-to-br from-amber-600 to-yellow-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-8 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user-friends text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Friends</h3>
+                    <p class="text-amber-100 text-sm">Group adventures</p>
+                </div>
+
+                <!-- Luxury Category -->
+                <div class="bg-gradient-to-br from-indigo-600 to-purple-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-9 cursor-pointer transition-all duration-300">
+                    <div class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-gem text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Luxury</h3>
+                    <p class="text-indigo-100 text-sm">Premium experiences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours Section -->
+    <section id="tours" class="py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-heading mb-6 animate-fade-in">
+                    Trending <span class="text-blue-400">Tours</span>
+                </h2>
+                <p class="text-xl text-slate-300 max-w-3xl mx-auto animate-fade-in stagger-1">
+                    Choose from our handpicked selection of tours designed to create lasting memories.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Tour Card 1 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg hover:scale-105 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out animate-fade-in stagger-1 max-w-sm mx-auto w-full cursor-pointer">
+                    <div class="relative h-32 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-blue-600 rounded-xl flex items-center justify-center animate-pulse-slow">
+                            <i class="fas fa-mountain text-white text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <!-- Category Tags -->
+                        <div class="flex flex-wrap gap-1 mb-2">
+                            <span class="bg-blue-600/90 text-white px-2 py-1 rounded-full text-xs font-bold">Adventure</span>
+                            <span class="bg-green-600/90 text-white px-2 py-1 rounded-full text-xs font-bold">Nature</span>
+                        </div>
+                        
+                        <!-- Tour Title -->
+                        <h3 class="text-lg font-bold text-white mb-2">Himalayan Adventure Trek</h3>
+                        
+                        <!-- Location -->
+                        <div class="flex items-center gap-2 text-slate-400 text-sm mb-2">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span>Nepal, Everest Region</span>
+                        </div>
+                        
+                        <!-- Days -->
+                        <div class="flex items-center gap-2 text-slate-400 text-sm mb-3">
+                            <i class="fas fa-calendar text-blue-400"></i>
+                            <span>14 Days</span>
+                        </div>
+                        
+                        <!-- Ratings and Reviews -->
+                        <div class="flex items-center gap-1 mb-3 pb-2 border-b border-slate-700">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white font-semibold text-sm">4.8</span>
+                            <button class="text-slate-400 text-xs hover:text-blue-400 transition-colors cursor-pointer underline">
+                                (124)
+                            </button>
+                        </div>
+                        
+                        <!-- Buttons -->
+                        <div class="space-y-2">
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 hover:shadow-md text-white py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                                Explore Details
+                            </button>
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-slate-700 text-slate-400 py-1.5 rounded-lg font-semibold cursor-not-allowed opacity-50 disabled-action text-sm" disabled data-action="register">
+                                    Register Tour
+                                </button>
+                                <button class="w-10 h-8 bg-slate-700 text-slate-400 rounded-lg flex items-center justify-center cursor-not-allowed opacity-50 disabled-action" disabled data-action="save">
+                                    <i class="fas fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Card 2 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg hover:scale-105 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out animate-fade-in stagger-2 max-w-sm mx-auto w-full cursor-pointer">
+                    <div class="relative h-32 bg-gradient-to-br from-pink-600 to-rose-800 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-pink-600 rounded-xl flex items-center justify-center animate-pulse-slow">
+                            <i class="fas fa-umbrella-beach text-white text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <!-- Category Tags -->
+                        <div class="flex flex-wrap gap-1 mb-2">
+                            <span class="bg-indigo-600/90 text-white px-2 py-1 rounded-full text-xs font-bold">Luxury</span>
+                            <span class="bg-pink-600/90 text-white px-2 py-1 rounded-full text-xs font-bold">Romance</span>
+                        </div>
+                        
+                        <!-- Tour Title -->
+                        <h3 class="text-lg font-bold text-white mb-2">Tropical Paradise Escape</h3>
+                        
+                        <!-- Location -->
+                        <div class="flex items-center gap-2 text-slate-400 text-sm mb-2">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span>Maldives</span>
+                        </div>
+                        
+                        <!-- Days -->
+                        <div class="flex items-center gap-2 text-slate-400 text-sm mb-3">
+                            <i class="fas fa-calendar text-blue-400"></i>
+                            <span>7 Days</span>
+                        </div>
+                        
+                        <!-- Ratings and Reviews -->
+                        <div class="flex items-center gap-1 mb-3 pb-2 border-b border-slate-700">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white font-semibold text-sm">4.9</span>
+                            <button class="text-slate-400 text-xs hover:text-blue-400 transition-colors cursor-pointer underline">
+                                (89)
+                            </button>
+                        </div>
+                        
+                        <!-- Buttons -->
+                        <div class="space-y-2">
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 hover:shadow-md text-white py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                                Explore Details
+                            </button>
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-slate-700 text-slate-400 py-1.5 rounded-lg font-semibold cursor-not-allowed opacity-50 disabled-action text-sm" disabled data-action="register">
+                                    Register Tour
+                                </button>
+                                <button class="w-10 h-8 bg-slate-700 text-slate-400 rounded-lg flex items-center justify-center cursor-not-allowed opacity-50 disabled-action" disabled data-action="save">
+                                    <i class="fas fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Card 3 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg hover:scale-105 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out animate-fade-in stagger-3 max-w-sm mx-auto w-full cursor-pointer">
+                    <div class="relative h-32 bg-gradient-to-br from-orange-600 to-orange-800 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-orange-600 rounded-xl flex items-center justify-center animate-pulse-slow">
+                            <i class="fas fa-city text-white text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <!-- Category Tags -->
+                        <div class="flex flex-wrap gap-1 mb-2">
+                            <span class="bg-orange-600/90 text-white px-2 py-1 rounded-full text-xs font-bold">Culture</span>
+                            <span class="bg-purple-600/90 text-white px-2 py-1 rounded-full text-xs font-bold">Family</span>
+                        </div>
+                        
+                        <!-- Tour Title -->
+                        <h3 class="text-lg font-bold text-white mb-2">European City Explorer</h3>
+                        
+                        <!-- Location -->
+                        <div class="flex items-center gap-2 text-slate-400 text-sm mb-2">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span>Paris, Rome, Barcelona</span>
+                        </div>
+                        
+                        <!-- Days -->
+                        <div class="flex items-center gap-2 text-slate-400 text-sm mb-3">
+                            <i class="fas fa-calendar text-blue-400"></i>
+                            <span>10 Days</span>
+                        </div>
+                        
+                        <!-- Ratings and Reviews -->
+                        <div class="flex items-center gap-1 mb-3 pb-2 border-b border-slate-700">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white font-semibold text-sm">4.7</span>
+                            <button class="text-slate-400 text-xs hover:text-blue-400 transition-colors cursor-pointer underline">
+                                (203)
+                            </button>
+                        </div>
+                        
+                        <!-- Buttons -->
+                        <div class="space-y-2">
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 hover:shadow-md text-white py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                                Explore Details
+                            </button>
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-slate-700 text-slate-400 py-1.5 rounded-lg font-semibold cursor-not-allowed opacity-50 disabled-action text-sm" disabled data-action="register">
+                                    Register Tour
+                                </button>
+                                <button class="w-10 h-8 bg-slate-700 text-slate-400 rounded-lg flex items-center justify-center cursor-not-allowed opacity-50 disabled-action" disabled data-action="save">
+                                    <i class="fas fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Card 4 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg hover:scale-105 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out animate-fade-in stagger-4 max-w-sm mx-auto w-full cursor-pointer">
+                    <div class="relative h-32 bg-gradient-to-br from-cyan-600 to-blue-800 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-cyan-600 rounded-xl flex items-center justify-center animate-pulse-slow">
+                            <i class="fas fa-spa text-white text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <!-- Category Tags -->
+                        <div class="flex flex-wrap gap-1 mb-2">
+                            <span class="bg-cyan-600/90 text-white px-2 py-1 rounded-full text-xs font-bold">Solo</span>
+                            <span class="bg-indigo-600/90 text-white px-2 py-1 rounded-full text-xs font-bold">Luxury</span>
+                        </div>
+                        
+                        <!-- Tour Title -->
+                        <h3 class="text-lg font-bold text-white mb-2">Wellness Retreat Journey</h3>
+                        
+                        <!-- Location -->
+                        <div class="flex items-center gap-2 text-slate-400 text-sm mb-2">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span>Bali, Indonesia</span>
+                        </div>
+                        
+                        <!-- Days -->
+                        <div class="flex items-center gap-2 text-slate-400 text-sm mb-3">
+                            <i class="fas fa-calendar text-blue-400"></i>
+                            <span>5 Days</span>
+                        </div>
+                        
+                        <!-- Ratings and Reviews -->
+                        <div class="flex items-center gap-1 mb-3 pb-2 border-b border-slate-700">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white font-semibold text-sm">4.9</span>
+                            <button class="text-slate-400 text-xs hover:text-blue-400 transition-colors cursor-pointer underline">
+                                (76)
+                            </button>
+                        </div>
+                        
+                        <!-- Buttons -->
+                        <div class="space-y-2">
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 hover:shadow-md text-white py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                                Explore Details
+                            </button>
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-slate-700 text-slate-400 py-1.5 rounded-lg font-semibold cursor-not-allowed opacity-50 disabled-action text-sm" disabled data-action="register">
+                                    Register Tour
+                                </button>
+                                <button class="w-10 h-8 bg-slate-700 text-slate-400 rounded-lg flex items-center justify-center cursor-not-allowed opacity-50 disabled-action" disabled data-action="save">
+                                    <i class="fas fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow">
+                    View All Tours
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading mb-6">
+                        Why Choose <span class="text-blue-400">TourDibo</span>?
+                    </h2>
+                    <p class="text-xl text-slate-300 mb-8">
+                        With over a decade of experience in creating unforgettable travel experiences, TourDibo has become the trusted choice for adventurers countrywide.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Safe & Secure</h3>
+                                <p class="text-slate-400">Your safety is our priority with 24/7 support and comprehensive insurance coverage.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-gem text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Premium Experience</h3>
+                                <p class="text-slate-400">Luxury accommodations and exclusive experiences that exceed expectations.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-users text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Expert Guides</h3>
+                                <p class="text-slate-400">Local experts who know every hidden gem and story behind each destination.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative animate-fade-in stagger-2">
+                    <div class="bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-8 h-96 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-globe text-white text-6xl mb-4 animate-float"></i>
+                            <h3 class="text-2xl font-bold text-white mb-2">Explore the country</h3>
+                            <p class="text-blue-100">Adventure awaits at every corner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold font-heading mb-6 animate-fade-in">
+                Ready for Your Next <span class="text-blue-400">Adventure</span>?
+            </h2>
+            <p class="text-xl text-slate-300 mb-8 animate-fade-in stagger-1">
+                Join thousands of travelers who have discovered the country with TourDibo. Your perfect adventure is just one click away.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in stagger-2">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift hover-glow">
+                    Start Your Journey
+                </button>
+                <button class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-900 border-t border-slate-800 py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                            <i class="fas fa-compass text-white"></i>
+                        </div>
+                        <span class="text-white text-xl font-bold font-heading tracking-wide">TourDibo</span>
+                    </div>
+                    <p class="text-slate-400 mb-6 max-w-md">
+                        Creating unforgettable travel experiences since 2025. Explore the country with confidence and discover your next adventure with TourDibo.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition">
+                            <i class="fab fa-facebook text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition">
+                            <i class="fab fa-twitter text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition">
+                            <i class="fab fa-youtube text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-slate-400 hover:text-blue-400 transition">Home</a></li>
+                        <li><a href="#categories" class="text-slate-400 hover:text-blue-400 transition">Categories</a></li>
+                        <li><a href="#tours" class="text-slate-400 hover:text-blue-400 transition">Tours</a></li>
+                        <li><a href="#about" class="text-slate-400 hover:text-blue-400 transition">About Us</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-blue-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Help Center</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Booking Policy</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Refunds</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-400 text-sm">© 2024 TourDibo. All rights reserved.</p>
+                <p class="text-slate-400 text-sm mt-2 md:mt-0">Made with <span class="text-red-500">♥</span> for adventurers countrywide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modal -->
+    <div id="loginModal" class="modal-overlay hidden">
+        <div class="modal-content bg-slate-800 rounded-xl p-6 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-white">Welcome to TourDibo</h3>
+                <button id="closeModal" class="text-slate-400 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Login/Signup Toggle -->
+            <div class="flex bg-slate-900 rounded-lg p-1 mb-6">
+                <button id="loginTab" class="flex-1 py-2 px-4 rounded-md bg-blue-600 text-white transition font-semibold">
+                    Login
+                </button>
+                <button id="signupTab" class="flex-1 py-2 px-4 rounded-md text-slate-400 hover:text-white transition font-semibold">
+                    Sign Up
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-slate-300 mb-2 font-medium">Email</label>
+                    <input type="email" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Enter your email">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-2 font-medium">Password</label>
+                    <input type="password" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Enter your password">
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center text-slate-400">
+                        <input type="checkbox" class="mr-2 accent-blue-600">
+                        Remember me
+                    </label>
+                    <a href="#" class="text-blue-400 hover:text-blue-300 transition">Forgot password?</a>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition hover-glow">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Signup Form (Initially Hidden) -->
+            <form id="signupForm" class="space-y-4 hidden">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 mb-2 font-medium">First Name</label>
+                        <input type="text" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="John">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-2 font-medium">Last Name</label>
+                        <input type="text" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Doe">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-2 font-medium">Email</label>
+                    <input type="email" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="john@example.com">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-2 font-medium">Password</label>
+                    <input type="password" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Create a password">
+                </div>
+                <div>
+                    <label class="flex items-center text-slate-400 text-sm">
+                        <input type="checkbox" class="mr-2 accent-blue-600">
+                        I agree to the <a href="#" class="text-blue-400 hover:text-blue-300 transition">Terms of Service</a> and <a href="#" class="text-blue-400 hover:text-blue-300 transition">Privacy Policy</a>
+                    </label>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition hover-glow">
+                    Create Account
+                </button>
+            </form>
+
+            <!-- Social Login -->
+            <div class="mt-6 pt-6 border-t border-slate-700">
+                <p class="text-center text-slate-400 mb-4">Or continue with</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-700 text-white py-2 px-4 rounded-lg transition">
+                        <i class="fab fa-google text-red-400"></i>
+                        Google
+                    </button>
+                    <button class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-700 text-white py-2 px-4 rounded-lg transition">
+                        <i class="fab fa-facebook text-blue-400"></i>
+                        Facebook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page load animations
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('page-enter-active');
+            
+            // Initialize all functionality
+            initializeNavbar();
+            initializeModal();
+            initializeSmoothScrolling();
+            initializeScrollAnimations();
+            initializeParticleSystem();
+            initializeMobileSearch();
+        });
+
+        // Mobile Search functionality
+        function initializeMobileSearch() {
+            const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+            const mobileSearchOverlay = document.getElementById('mobileSearchOverlay');
+            
+            if (!mobileSearchBtn || !mobileSearchOverlay) return;
+            
+            let isSearchOpen = false;
+            
+            mobileSearchBtn.addEventListener('click', () => {
+                isSearchOpen = !isSearchOpen;
+                
+                if (isSearchOpen) {
+                    mobileSearchOverlay.style.transform = 'translateY(0)';
+                    mobileSearchBtn.innerHTML = '<i class="fas fa-times text-xl"></i>';
+                    // Focus on search input
+                    setTimeout(() => {
+                        const searchInput = mobileSearchOverlay.querySelector('input');
+                        if (searchInput) searchInput.focus();
+                    }, 300);
+                } else {
+                    mobileSearchOverlay.style.transform = 'translateY(-100%)';
+                    mobileSearchBtn.innerHTML = '<i class="fas fa-search text-xl"></i>';
+                }
+            });
+            
+            // Close search when clicking outside
+            document.addEventListener('click', (e) => {
+                if (isSearchOpen && !mobileSearchOverlay.contains(e.target) && !mobileSearchBtn.contains(e.target)) {
+                    isSearchOpen = false;
+                    mobileSearchOverlay.style.transform = 'translateY(-100%)';
+                    mobileSearchBtn.innerHTML = '<i class="fas fa-search text-xl"></i>';
+                }
+            });
+            
+            // Close search on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isSearchOpen) {
+                    isSearchOpen = false;
+                    mobileSearchOverlay.style.transform = 'translateY(-100%)';
+                    mobileSearchBtn.innerHTML = '<i class="fas fa-search text-xl"></i>';
+                }
+            });
+        }
+
+        // Dynamic Particle System
+        function initializeParticleSystem() {
+            const particleContainer = document.querySelector('.floating-particles');
+            
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 8 + 4; // 4-12px
+                const left = Math.random() * 100; // 0-100%
+                const duration = Math.random() * 15 + 15; // 15-30s
+                const delay = Math.random() * 5; // 0-5s delay
+                
+                particle.style.left = left + '%';
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.animationDuration = duration + 's';
+                particle.style.animationDelay = delay + 's';
+                
+                // Random colors
+                const colors = [
+                    'rgba(59, 130, 246, 0.3)',
+                    'rgba(139, 92, 246, 0.2)',
+                    'rgba(236, 72, 153, 0.2)',
+                    'rgba(34, 197, 94, 0.2)',
+                    'rgba(249, 115, 22, 0.2)'
+                ];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                particleContainer.appendChild(particle);
+                
+                // Remove particle after animation
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, (duration + delay) * 1000);
+            }
+            
+            // Create initial particles
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createParticle(), i * 1000);
+            }
+            
+            // Continue creating particles
+            setInterval(createParticle, 3000);
+        }
+
+        // Navbar functionality
+        function initializeNavbar() {
+            const navbar = document.getElementById('navbar');
+            if (!navbar) return;
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.remove('bg-slate-900/50', 'backdrop-blur-md');
+                    navbar.classList.add('bg-slate-900/60', 'backdrop-blur-xl', 'shadow-xl');
+                } else {
+                    navbar.classList.remove('bg-slate-900/60', 'backdrop-blur-xl', 'shadow-xl');
+                    navbar.classList.add('bg-slate-900/50', 'backdrop-blur-md');
+                }
+            });
+        }
+
+        // Modal functionality
+        function initializeModal() {
+            const loginModal = document.getElementById('loginModal');
+            const closeModal = document.getElementById('closeModal');
+            const loginTab = document.getElementById('loginTab');
+            const signupTab = document.getElementById('signupTab');
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+
+            if (!loginModal) return;
+
+            // Show modal when auth buttons are clicked
+            const authButtons = document.querySelectorAll('.auth-btn');
+            authButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showModal();
+                });
+            });
+
+            // Show modal when disabled actions are clicked
+            const disabledActions = document.querySelectorAll('.disabled-action');
+            disabledActions.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showModal();
+                });
+            });
+
+            function showModal() {
+                loginModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                
+                setTimeout(() => {
+                    loginModal.style.opacity = '1';
+                    const modalContent = loginModal.querySelector('.modal-content');
+                    if (modalContent) {
+                        modalContent.style.transform = 'scale(1)';
+                    }
+                }, 10);
+            }
+
+            function hideModal() {
+                loginModal.style.opacity = '0';
+                const modalContent = loginModal.querySelector('.modal-content');
+                if (modalContent) {
+                    modalContent.style.transform = 'scale(0.95)';
+                }
+                
+                setTimeout(() => {
+                    loginModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 200);
+            }
+
+            // Close modal events
+            if (closeModal) {
+                closeModal.addEventListener('click', hideModal);
+            }
+            
+            loginModal.addEventListener('click', (e) => {
+                if (e.target === loginModal) hideModal();
+            });
+
+            // Escape key to close modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !loginModal.classList.contains('hidden')) {
+                    hideModal();
+                }
+            });
+
+            // Tab switching
+            if (loginTab && signupTab && loginForm && signupForm) {
+                loginTab.addEventListener('click', () => {
+                    loginTab.classList.add('bg-blue-600', 'text-white');
+                    loginTab.classList.remove('text-slate-400');
+                    signupTab.classList.remove('bg-blue-600', 'text-white');
+                    signupTab.classList.add('text-slate-400');
+                    
+                    loginForm.classList.remove('hidden');
+                    signupForm.classList.add('hidden');
+                });
+
+                signupTab.addEventListener('click', () => {
+                    signupTab.classList.add('bg-blue-600', 'text-white');
+                    signupTab.classList.remove('text-slate-400');
+                    loginTab.classList.remove('bg-blue-600', 'text-white');
+                    loginTab.classList.add('text-slate-400');
+                    
+                    signupForm.classList.remove('hidden');
+                    loginForm.classList.add('hidden');
+                });
+
+                // Form submissions
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Login functionality would be implemented here!');
+                    hideModal();
+                });
+
+                signupForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Signup functionality would be implemented here!');
+                    hideModal();
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        function initializeSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Scroll animations
+        function initializeScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated elements
+            document.querySelectorAll('[class*="animate-"]').forEach(el => {
+                observer.observe(el);
+            });
+        }
+    </script>
+</body>
 </html>
