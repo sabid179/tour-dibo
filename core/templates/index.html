@@ -444,9 +444,10 @@
         height: 100%;
         background: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
         backdrop-filter: blur(4px); /* Blur the background content */
-        display: flex; /* Flexbox for centering modal */
-        align-items: center;
+        display: flex; /* Flexbox for positioning modal */
+        align-items: flex-start; /* Align modal to top instead of center */
         justify-content: center;
+        padding-top: 5vh; /* Reduced top margin - 5% of viewport height */
         z-index: 1000; /* High z-index to appear above other elements */
         opacity: 0; /* Initially invisible */
         transition: opacity 0.2s ease; /* Smooth fade in/out animation */
@@ -1725,11 +1726,11 @@
               <input type="checkbox" class="mr-2 accent-blue-600" />
               I agree to the
               <a href="#" class="text-blue-400 hover:text-blue-300 transition"
-                >Terms of Service</a
+                > Terms of Service </a
               >
               and
               <a href="#" class="text-blue-400 hover:text-blue-300 transition"
-                >Privacy Policy</a
+                > Privacy Policy </a
               >
             </label>
           </div>
