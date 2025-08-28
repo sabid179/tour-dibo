@@ -1,0 +1,250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{% block title %}TourDibo - Discover Your Next Adventure{% endblock %}</title>
+
+		<!-- External CSS and Font Libraries -->
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+		<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="{% static 'core/css/index-css.css' %}" />
+		<script src="{% static 'core/js/index-js.js' %}"></script>
+		<style>
+			body { font-family: "Inter", sans-serif; }
+			.font-heading { font-family: "Space Grotesk", sans-serif; }
+			/* ...existing index.html styles... */
+		</style>
+	</head>
+	<body class="bg-gradient-to-br from-slate-950 to-slate-900 text-white font-sans page-enter animated-bg relative overflow-x-hidden">
+		<!-- Header/Navbar -->
+		<nav id="navbar" class="sticky top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-slate-800/30 h-16 transition-all duration-300 shadow-lg">
+			<div class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
+				<div class="flex items-center gap-3">
+					<div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+						<i class="fas fa-compass text-white"></i>
+					</div>
+					<span class="text-white text-xl font-bold font-heading tracking-wide">TourDibo</span>
+				</div>
+				<div class="hidden md:flex gap-8">
+					<a href="{% url 'homepage' %}" class="text-slate-200">Home</a>
+					<a href="{% url 'tour-page' %}" class="text-slate-200">Tour Page</a>
+					<a href="#about" class="text-slate-200">About Us</a>
+					<a href="#contact" class="text-slate-200">Contact</a>
+				</div>
+				<div class="hidden lg:flex items-center">
+					<div class="relative">
+						<input type="text" id="desktopSearchInput" placeholder="Search tours, locations..." class="bg-slate-800/50 border border-slate-700 text-white placeholder-slate-400 px-4 py-2 pr-10 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-slate-800 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 w-64" />
+						<button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300">
+							<i class="fas fa-search"></i>
+						</button>
+					</div>
+				</div>
+				<div class="flex items-center gap-4">
+					<button id="mobileSearchBtn" class="lg:hidden text-slate-200">
+						<i class="fas fa-search text-xl"></i>
+					</button>
+					<button id="signUpBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300">Sign Up</button>
+					<button id="loginBtn" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300">Login</button>
+				</div>
+			</div>
+		</nav>
+		<!-- Mobile Search Overlay -->
+		<div id="mobileSearchOverlay" class="fixed top-16 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/30 p-4 z-40 transform -translate-y-full transition-transform duration-300 lg:hidden">
+			<div class="max-w-6xl mx-auto">
+				<div class="relative">
+					<input type="text" id="mobileSearchInput" placeholder="Search tours, locations..." class="w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-400 px-4 py-3 pr-12 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300" />
+					<button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300">
+						<i class="fas fa-search"></i>
+					</button>
+				</div>
+			</div>
+		</div>
+		<!-- Main Content -->
+		{% block content %}{% endblock %}
+		<!-- Footer -->
+		<footer id="contact" class="bg-slate-900 border-t border-slate-800 py-16">
+			<div class="max-w-6xl mx-auto px-6">
+				<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+					<div class="col-span-1 md:col-span-2">
+						<div class="flex items-center gap-3 mb-4">
+							<div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+								<i class="fas fa-compass text-white"></i>
+							</div>
+							<span class="text-white text-xl font-bold font-heading tracking-wide">TourDibo</span>
+						</div>
+						<p class="text-slate-400 mb-6 max-w-md">Creating unforgettable travel experiences since 2025. Explore the country with confidence and discover your next adventure with TourDibo.</p>
+						<div class="flex gap-4">
+							<a href="#" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-facebook text-white"></i></a>
+							<a href="#" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-twitter text-white"></i></a>
+							<a href="#" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-instagram text-white"></i></a>
+							<a href="#" class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition"><i class="fab fa-youtube text-white"></i></a>
+						</div>
+					</div>
+					<div>
+						<h3 class="text-white font-semibold mb-4">Quick Links</h3>
+						<ul class="space-y-2">
+							<li><a href="{% url 'homepage' %}" class="text-slate-400 hover:text-blue-400 transition">Home</a></li>
+							<li><a href="{% url 'tour-page' %}" class="text-slate-400 hover:text-blue-400 transition">Tour Page</a></li>
+							<li><a href="#about" class="text-slate-400 hover:text-blue-400 transition">About Us</a></li>
+							<li><a href="#contact" class="text-slate-400 hover:text-blue-400 transition">Contact</a></li>
+						</ul>
+					</div>
+					<div>
+						<h3 class="text-white font-semibold mb-4">Support</h3>
+						<ul class="space-y-2">
+							<li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Help Center</a></li>
+							<li><a href="{% url 'privacy-policy' %}" class="text-slate-400 hover:text-blue-400 transition">Privacy Policy</a></li>
+							<li><a href="{% url 'terms-of-service' %}" class="text-slate-400 hover:text-blue-400 transition">Terms of Service</a></li>
+							<li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Booking Policy</a></li>
+							<li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Refunds</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+					<p class="text-slate-400 text-sm">© 2024 TourDibo. All rights reserved.</p>
+					<p class="text-slate-400 text-sm mt-2 md:mt-0">Made with <span class="text-red-500">♥</span> for adventurers countrywide</p>
+				</div>
+			</div>
+		</footer>
+		<!-- Login/Signup Modal Popup -->
+		<div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 hidden">
+			<div class="bg-slate-800 rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl relative">
+				<div class="flex justify-between items-center mb-6">
+					<h3 class="text-xl font-bold text-white">Welcome to TourDibo</h3>
+					<button id="closeModal" class="text-slate-400 hover:text-white transition"><i class="fas fa-times text-xl"></i></button>
+				</div>
+				<div class="flex bg-slate-900 rounded-lg p-1 mb-6">
+					<button id="loginTab" class="flex-1 py-2 px-4 rounded-md bg-blue-600 text-white transition font-semibold">Login</button>
+					<button id="signupTab" class="flex-1 py-2 px-4 rounded-md text-slate-400 hover:text-white transition font-semibold">Sign Up</button>
+				</div>
+				<form id="loginForm" class="space-y-4">
+					<div><label class="block text-slate-300 mb-2 font-medium">Email</label><input type="email" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Enter your email" /></div>
+					<div><label class="block text-slate-300 mb-2 font-medium">Password</label><input type="password" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Enter your password" /></div>
+					<div class="flex items-center justify-between text-sm"><label class="flex items-center text-slate-400"><input type="checkbox" class="mr-2 accent-blue-600" />Remember me</label><a href="#" class="text-blue-400 hover:text-blue-300 transition">Forgot password?</a></div>
+					<button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition hover-glow">Sign In</button>
+				</form>
+				<form id="signupForm" class="space-y-4 hidden">
+					<div class="grid grid-cols-2 gap-4">
+						<div><label class="block text-slate-300 mb-2 font-medium">First Name</label><input type="text" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="John" /></div>
+						<div><label class="block text-slate-300 mb-2 font-medium">Last Name</label><input type="text" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Doe" /></div>
+					</div>
+					<div><label class="block text-slate-300 mb-2 font-medium">Email</label><input type="email" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="john@example.com" /></div>
+					<div><label class="block text-slate-300 mb-2 font-medium">Password</label><input type="password" class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Create a password" /></div>
+					<div><label class="flex items-center text-slate-400 text-sm"><input type="checkbox" class="mr-2 accent-blue-600" />I agree to the <span class="m-[5px]"><a href="{% url 'terms-of-service' %}" class="text-blue-400 hover:text-blue-300 transition"> Terms of Service </a></span>and <span class="m-[5px]"><a href="{% url 'privacy-policy' %}" class="text-blue-400 hover:text-blue-300 transition"> Privacy Policy </a></span></label></div>
+					<button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition hover-glow">Create Account</button>
+				</form>
+				<div class="mt-6 pt-6 border-t border-slate-700"><p class="text-center text-slate-400 mb-4">Or continue with</p><div class="grid grid-cols-2 gap-3"><button class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-700 text-white py-2 px-4 rounded-lg transition"><i class="fab fa-google text-red-400"></i>Google</button><button class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-700 text-white py-2 px-4 rounded-lg transition"><i class="fab fa-facebook text-blue-400"></i>Facebook</button></div></div>
+			</div>
+		</div>
+			<script src="{% static 'core/js/index-js.js' %}"></script>
+			<script>
+			// Full login modal logic from index.html
+			document.addEventListener("DOMContentLoaded", function () {
+				function initializeModal() {
+					const loginModal = document.getElementById("loginModal");
+					const closeModal = document.getElementById("closeModal");
+					const loginBtn = document.getElementById("loginBtn");
+					const signUpBtn = document.getElementById("signUpBtn");
+					const loginTab = document.getElementById("loginTab");
+					const signupTab = document.getElementById("signupTab");
+					const loginForm = document.getElementById("loginForm");
+					const signupForm = document.getElementById("signupForm");
+
+					if (!loginModal) return;
+
+					// Login button opens modal
+					if (loginBtn) {
+						loginBtn.addEventListener("click", (e) => {
+							e.preventDefault();
+							showModal();
+						});
+					}
+					// Sign Up button opens modal and switches to signup tab
+					if (signUpBtn) {
+						signUpBtn.addEventListener("click", (e) => {
+							e.preventDefault();
+							showModal();
+							if (loginTab && signupTab && loginForm && signupForm) {
+								switchToSignup();
+							}
+						});
+					}
+					// Show modal helper
+					function showModal() {
+						loginModal.classList.remove("hidden");
+						loginModal.classList.add("show");
+						document.body.style.overflow = "hidden";
+						window.scrollTo({ top: 0, behavior: "smooth" });
+					}
+					// Hide modal helper
+					function hideModal() {
+						loginModal.classList.remove("show");
+						setTimeout(() => {
+							loginModal.classList.add("hidden");
+							document.body.style.overflow = "";
+						}, 200);
+					}
+					// Close modal events
+					if (closeModal) {
+						closeModal.addEventListener("click", hideModal);
+					}
+					loginModal.addEventListener("click", (e) => {
+						if (e.target === loginModal) hideModal();
+					});
+					document.addEventListener("keydown", (e) => {
+						if (e.key === "Escape" && !loginModal.classList.contains("hidden")) {
+							hideModal();
+						}
+					});
+					// Tab switching
+					function switchToSignup() {
+						if (signupTab && loginTab && signupForm && loginForm) {
+							signupTab.classList.add("bg-blue-600", "text-white");
+							signupTab.classList.remove("text-slate-400");
+							loginTab.classList.remove("bg-blue-600", "text-white");
+							loginTab.classList.add("text-slate-400");
+							signupForm.classList.remove("hidden");
+							loginForm.classList.add("hidden");
+						}
+					}
+					function switchToLogin() {
+						if (loginTab && signupTab && loginForm && signupForm) {
+							loginTab.classList.add("bg-blue-600", "text-white");
+							loginTab.classList.remove("text-slate-400");
+							signupTab.classList.remove("bg-blue-600", "text-white");
+							signupTab.classList.add("text-slate-400");
+							loginForm.classList.remove("hidden");
+							signupForm.classList.add("hidden");
+						}
+					}
+					if (loginTab && signupTab && loginForm && signupForm) {
+						loginTab.addEventListener("click", switchToLogin);
+						signupTab.addEventListener("click", switchToSignup);
+						loginForm.addEventListener("submit", (e) => {
+							e.preventDefault();
+							alert("Login functionality would be implemented here!");
+							hideModal();
+						});
+						signupForm.addEventListener("submit", (e) => {
+							e.preventDefault();
+							alert("Signup functionality would be implemented here!");
+							hideModal();
+						});
+					}
+					// Disabled actions open modal
+					const disabledActions = document.querySelectorAll(".disabled-action");
+					disabledActions.forEach((button) => {
+						button.addEventListener("click", (e) => {
+							e.preventDefault();
+							showModal();
+						});
+					});
+				}
+				initializeModal();
+			});
+			</script>
+	</body>
+</html>
