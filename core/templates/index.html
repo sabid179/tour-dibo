@@ -2044,9 +2044,11 @@
           // Prevent background scrolling when modal is open
           document.body.style.overflow = "hidden";
 
+          // Scroll to top so modal is always visible
+          window.scrollTo({ top: 0, behavior: "smooth" });
+
           console.log("Modal should be visible now"); // Debug log
         }
-
         /* ------------------------------------------
                HIDE MODAL FUNCTION
                ------------------------------------------ */
