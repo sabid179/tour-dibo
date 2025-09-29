@@ -1,0 +1,580 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Policy - TourDibo{% endblock %}
+
+{% block content %}
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .booking-card {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+  }
+
+  .section-divider {
+    background: linear-gradient(90deg, transparent, #475569, transparent);
+    height: 1px;
+    margin: 2rem 0;
+  }
+
+  .policy-type-card {
+    transition: all 0.3s ease;
+  }
+
+  .policy-type-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+  }
+</style>
+
+<!-- Background Decorative Elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+  <div
+    class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-float"
+  ></div>
+  <div
+    class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-float"
+    style="animation-delay: -3s"
+  ></div>
+  <div
+    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl animate-float"
+    style="animation-delay: -1.5s"
+  ></div>
+</div>
+
+<!-- Main Content Container -->
+<main class="relative">
+  <!-- Hero Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center animate-fade-in">
+      <div class="mb-8">
+        <div
+          class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center mx-auto mb-6 animate-pulse-slow"
+        >
+          <i class="fas fa-calendar-check text-white text-3xl"></i>
+        </div>
+        <h1
+          class="text-5xl md:text-6xl font-bold font-heading mb-4 gradient-text"
+        >
+          Booking Policy
+        </h1>
+        <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+          Your comprehensive guide to booking, canceling, and modifying your TourDibo adventures with confidence and clarity.
+        </p>
+      </div>
+      <div class="text-slate-400 text-sm">
+        <p>Last updated: <span class="text-emerald-400">September 30, 2025</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Policy Content -->
+  <section class="py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- How to Book -->
+      <div class="booking-card rounded-xl p-8 mb-12 animate-fade-in">
+        <h2 class="text-3xl font-bold font-heading mb-6 text-emerald-400">
+          <i class="fas fa-ticket-alt mr-3"></i>How to Book Your Adventure
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="text-slate-300 leading-relaxed text-lg mb-4">
+              Booking your dream tour with TourDibo is simple and secure. Our streamlined process 
+              ensures you can reserve your spot in just a few clicks, with full transparency on 
+              pricing, availability, and terms.
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center">
+                  <span class="text-white font-bold text-sm">1</span>
+                </div>
+                <span class="text-slate-300">Choose your tour and dates</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center">
+                  <span class="text-white font-bold text-sm">2</span>
+                </div>
+                <span class="text-slate-300">Review details and pricing</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center">
+                  <span class="text-white font-bold text-sm">3</span>
+                </div>
+                <span class="text-slate-300">Complete secure payment</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center">
+                  <span class="text-white font-bold text-sm">4</span>
+                </div>
+                <span class="text-slate-300">Receive confirmation instantly</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="w-32 h-32 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-map-marked-alt text-white text-5xl"></i>
+            </div>
+            <p class="text-slate-400 text-sm">Simple, secure, and instant booking</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Terms & Conditions -->
+      <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+        <h2 class="text-3xl font-bold font-heading mb-8 text-emerald-400">
+          <i class="fas fa-file-contract mr-3"></i>Booking Terms & Conditions
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Payment Terms -->
+          <div class="policy-type-card bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-credit-card text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-blue-400">Payment Terms</h3>
+                <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded-full">Required</span>
+              </div>
+            </div>
+            <p class="text-slate-300 mb-4">
+              Full payment is required at the time of booking to secure your reservation. 
+              We accept all major credit cards and secure payment methods.
+            </p>
+            <ul class="text-slate-400 text-sm space-y-1">
+              <li>• Payment processed immediately upon booking</li>
+              <li>• All prices include applicable taxes</li>
+              <li>• Secure SSL encryption for all transactions</li>
+              <li>• Confirmation sent within 5 minutes</li>
+            </ul>
+            <div class="mt-4 p-3 bg-blue-900/20 rounded border border-blue-600/30">
+              <p class="text-blue-300 text-sm">
+                <i class="fas fa-shield-alt mr-2"></i>
+                Your payment information is encrypted and secure.
+              </p>
+            </div>
+          </div>
+
+          <!-- Age Requirements -->
+          <div class="policy-type-card bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-users text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-purple-400">Age Requirements</h3>
+                <span class="text-xs bg-purple-600 text-white px-2 py-1 rounded-full">Important</span>
+              </div>
+            </div>
+            <p class="text-slate-300 mb-4">
+              Age restrictions may apply to certain tours for safety reasons. 
+              Please check specific tour requirements before booking.
+            </p>
+            <ul class="text-slate-400 text-sm space-y-1">
+              <li>• Minimum age varies by tour type</li>
+              <li>• Children must be accompanied by adults</li>
+              <li>• ID verification may be required</li>
+              <li>• Special rates for children and seniors</li>
+            </ul>
+            <div class="mt-4 p-3 bg-purple-900/20 rounded border border-purple-600/30">
+              <p class="text-purple-300 text-sm">
+                <i class="fas fa-info-circle mr-2"></i>
+                Contact us if you have questions about age requirements.
+              </p>
+            </div>
+          </div>
+
+          <!-- Group Bookings -->
+          <div class="policy-type-card bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-user-friends text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-green-400">Group Bookings</h3>
+                <span class="text-xs bg-green-600 text-white px-2 py-1 rounded-full">Discounts</span>
+              </div>
+            </div>
+            <p class="text-slate-300 mb-4">
+              Special rates and arrangements are available for group bookings. 
+              Contact our team for customized group packages.
+            </p>
+            <ul class="text-slate-400 text-sm space-y-1">
+              <li>• Groups of 10+ people qualify for discounts</li>
+              <li>• Custom itineraries available</li>
+              <li>• Dedicated group coordinator</li>
+              <li>• Flexible payment terms for large groups</li>
+            </ul>
+            <div class="mt-4 p-3 bg-green-900/20 rounded border border-green-600/30">
+              <p class="text-green-300 text-sm">
+                <i class="fas fa-percentage mr-2"></i>
+                Save up to 15% on group bookings of 20+ people.
+              </p>
+            </div>
+          </div>
+
+          <!-- Travel Insurance -->
+          <div class="policy-type-card bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-umbrella text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-orange-400">Travel Insurance</h3>
+                <span class="text-xs bg-orange-600 text-white px-2 py-1 rounded-full">Recommended</span>
+              </div>
+            </div>
+            <p class="text-slate-300 mb-4">
+              We strongly recommend purchasing travel insurance to protect your investment 
+              against unforeseen circumstances.
+            </p>
+            <ul class="text-slate-400 text-sm space-y-1">
+              <li>• Trip cancellation coverage</li>
+              <li>• Medical emergency protection</li>
+              <li>• Baggage and personal items coverage</li>
+              <li>• 24/7 emergency assistance</li>
+            </ul>
+            <div class="mt-4 p-3 bg-orange-900/20 rounded border border-orange-600/30">
+              <p class="text-orange-300 text-sm">
+                <i class="fas fa-heart mr-2"></i>
+                Travel with peace of mind - insurance is available at booking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cancellation Policy -->
+      <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+        <h2 class="text-3xl font-bold font-heading mb-6 text-emerald-400">
+          <i class="fas fa-times-circle mr-3"></i>Cancellation Policy
+        </h2>
+        
+        <div class="bg-amber-900/20 border border-amber-600/30 rounded-lg p-6 mb-6">
+          <div class="flex items-start gap-3">
+            <i class="fas fa-exclamation-triangle text-amber-400 text-xl mt-1"></i>
+            <div>
+              <h3 class="text-amber-400 font-semibold mb-2">Important Cancellation Information</h3>
+              <p class="text-slate-300">
+                Cancellation fees may apply depending on when you cancel your booking. 
+                Review our cancellation timeline below to understand the applicable charges.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-1 gap-6">
+          <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+            <h3 class="text-xl font-semibold text-cyan-400 mb-6">Cancellation Timeline</h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-4 bg-green-900/20 rounded-lg border border-green-600/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-check text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-green-400 font-semibold">30+ Days Before</h4>
+                    <p class="text-slate-300 text-sm">Full refund available</p>
+                  </div>
+                </div>
+                <span class="text-green-400 font-bold text-xl">100%</span>
+              </div>
+
+              <div class="flex items-center justify-between p-4 bg-yellow-900/20 rounded-lg border border-yellow-600/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-clock text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-yellow-400 font-semibold">15-29 Days Before</h4>
+                    <p class="text-slate-300 text-sm">75% refund available</p>
+                  </div>
+                </div>
+                <span class="text-yellow-400 font-bold text-xl">75%</span>
+              </div>
+
+              <div class="flex items-center justify-between p-4 bg-orange-900/20 rounded-lg border border-orange-600/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-hourglass-half text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-orange-400 font-semibold">7-14 Days Before</h4>
+                    <p class="text-slate-300 text-sm">50% refund available</p>
+                  </div>
+                </div>
+                <span class="text-orange-400 font-bold text-xl">50%</span>
+              </div>
+
+              <div class="flex items-center justify-between p-4 bg-red-900/20 rounded-lg border border-red-600/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-times text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-red-400 font-semibold">Less than 7 Days</h4>
+                    <p class="text-slate-300 text-sm">No refund available</p>
+                  </div>
+                </div>
+                <span class="text-red-400 font-bold text-xl">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modification Policy -->
+      <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+        <h2 class="text-3xl font-bold font-heading mb-6 text-emerald-400">
+          <i class="fas fa-edit mr-3"></i>Modification Policy
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Date Changes -->
+          <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+            <h3 class="text-xl font-semibold text-cyan-400 mb-4">
+              <i class="fas fa-calendar-alt mr-2"></i>Date Changes
+            </h3>
+            <p class="text-slate-300 mb-4">
+              Need to change your travel dates? We offer flexible date modification options 
+              subject to availability and applicable fees.
+            </p>
+            <ul class="text-slate-400 text-sm space-y-2">
+              <li>• Free date changes up to 30 days before departure</li>
+              <li>• $50 fee for changes 15-29 days before</li>
+              <li>• $100 fee for changes 7-14 days before</li>
+              <li>• No changes allowed less than 7 days before</li>
+            </ul>
+          </div>
+
+          <!-- Passenger Changes -->
+          <div class="bg-slate-900/50 rounded-lg p-6 border border-slate-600/30">
+            <h3 class="text-xl font-semibold text-cyan-400 mb-4">
+              <i class="fas fa-user-edit mr-2"></i>Passenger Changes
+            </h3>
+            <p class="text-slate-300 mb-4">
+              Name changes and passenger substitutions are allowed with proper notice 
+              and may be subject to additional fees.
+            </p>
+            <ul class="text-slate-400 text-sm space-y-2">
+              <li>• Minor name corrections: No fee</li>
+              <li>• Full name changes: $25 fee</li>
+              <li>• Passenger substitution: $50 fee</li>
+              <li>• Changes must be made 48 hours before departure</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weather & Force Majeure -->
+      <div class="bg-slate-800/50 rounded-xl p-8 mb-12 border border-slate-700/50 animate-fade-in">
+        <h2 class="text-3xl font-bold font-heading mb-6 text-emerald-400">
+          <i class="fas fa-cloud-rain mr-3"></i>Weather & Unforeseen Circumstances
+        </h2>
+        
+        <div class="bg-blue-900/20 border border-blue-600/30 rounded-lg p-6 mb-6">
+          <div class="flex items-start gap-3">
+            <i class="fas fa-info-circle text-blue-400 text-xl mt-1"></i>
+            <div>
+              <h3 class="text-blue-400 font-semibold mb-2">Our Commitment to You</h3>
+              <p class="text-slate-300">
+                While we can't control the weather or unexpected events, we're committed to providing 
+                you with the best possible experience and fair solutions when circumstances are beyond our control.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-cloud-sun text-white text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-blue-400 mb-2">Weather Delays</h3>
+            <p class="text-slate-300 text-sm mb-3">Tours may be postponed for safety due to severe weather conditions</p>
+            <p class="text-blue-400 text-xs">Full reschedule available</p>
+          </div>
+
+          <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+            <div class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-exclamation-triangle text-white text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-orange-400 mb-2">Force Majeure</h3>
+            <p class="text-slate-300 text-sm mb-3">Natural disasters, political events, or other circumstances beyond our control</p>
+            <p class="text-orange-400 text-xs">Full refund or credit</p>
+          </div>
+
+          <div class="text-center p-6 bg-slate-900/50 rounded-lg border border-slate-600/30">
+            <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-handshake text-white text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-green-400 mb-2">Our Guarantee</h3>
+            <p class="text-slate-300 text-sm mb-3">We'll work with you to find the best solution for any unforeseen circumstances</p>
+            <p class="text-green-400 text-xs">Customer satisfaction priority</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact & Support -->
+      <div class="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 rounded-xl p-8 mb-12 border border-emerald-600/30 animate-fade-in">
+        <h2 class="text-3xl font-bold font-heading mb-6 text-emerald-400">
+          <i class="fas fa-headset mr-3"></i>Need Help with Your Booking?
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <p class="text-slate-300 mb-6">
+              Our booking support team is here to help you with any questions about 
+              reservations, cancellations, or modifications. Contact us anytime!
+            </p>
+            
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <i class="fas fa-phone text-emerald-400"></i>
+                <span class="text-slate-300">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fas fa-envelope text-emerald-400"></i>
+                <span class="text-slate-300">bookings@tourdibo.com</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fas fa-comments text-emerald-400"></i>
+                <span class="text-slate-300">Live chat available 24/7</span>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-emerald-900/20 rounded-lg border border-emerald-600/30">
+              <h3 class="text-emerald-400 font-semibold mb-2">Quick Response Guarantee</h3>
+              <p class="text-slate-300 text-sm">
+                We respond to all booking inquiries within 2 hours during business hours, 
+                and within 24 hours on weekends and holidays.
+              </p>
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-center">
+            <div class="text-center">
+              <div class="w-24 h-24 bg-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-slow">
+                <i class="fas fa-headset text-white text-3xl"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-emerald-400 mb-2">Expert Support</h3>
+              <p class="text-slate-300">Our travel experts are ready to help make your booking experience smooth and worry-free</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- Scroll to Top Button -->
+<button
+  id="scrollToTop"
+  class="fixed bottom-8 right-8 w-12 h-12 bg-emerald-600 text-white rounded-full shadow-lg hover:bg-emerald-700 transition-all duration-300 opacity-0 invisible"
+>
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // Scroll to top functionality
+  window.addEventListener('scroll', function() {
+    const scrollToTop = document.getElementById('scrollToTop');
+    if (window.pageYOffset > 300) {
+      scrollToTop.classList.remove('opacity-0', 'invisible');
+    } else {
+      scrollToTop.classList.add('opacity-0', 'invisible');
+    }
+  });
+
+  document.getElementById('scrollToTop').addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // Fade in animation on scroll
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-fade-in');
+      }
+    });
+  }, observerOptions);
+
+  // Observe all sections
+  document.querySelectorAll('section > div').forEach(section => {
+    observer.observe(section);
+  });
+
+  // Add hover effects to policy type cards
+  document.querySelectorAll('.policy-type-card').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-2px)';
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0)';
+    });
+  });
+</script>
+
+{% endblock %}
