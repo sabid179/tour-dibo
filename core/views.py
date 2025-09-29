@@ -24,3 +24,6 @@ class TourPageView(View):
 class ContactView(View):
     def get(self, request, *args, **kwargs):
         return render(request, "contact.html")
+class BookingPolicyView(View):
+    def get(self, request, *args, **kwargs):
+        return render(request, "booking-policy.html")

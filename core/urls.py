@@ -8,4 +8,5 @@ urlpatterns = [
     path('terms-of-service/', views.TermsOfServiceView.as_view(), name='terms-of-service'),
     path('tour-page/', views.TourPageView.as_view(), name='tour-page'),
     path('contact/', views.ContactView.as_view(), name='contact'),
+    path('booking-policy/', views.BookingPolicyView.as_view(), name='booking-policy'),
 ]

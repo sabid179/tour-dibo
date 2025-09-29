@@ -62,8 +62,12 @@
 				</div>
 			</div>
 		</div>
+		
 		<!-- Main Content -->
-		{% block content %}{% endblock %}
+		{% block content %}
+		{% endblock %}
+		
+		{% block footer %}
 		<!-- Footer -->
 		<footer id="contact" class="bg-slate-900 border-t border-slate-800 py-16">
 			<div class="max-w-6xl mx-auto px-6">
@@ -98,7 +102,8 @@
 							<li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Help Center</a></li>
 							<li><a href="{% url 'privacy-policy' %}" class="text-slate-400 hover:text-blue-400 transition">Privacy Policy</a></li>
 							<li><a href="{% url 'terms-of-service' %}" class="text-slate-400 hover:text-blue-400 transition">Terms of Service</a></li>
-							<li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Booking Policy</a></li>
+							<li><a href="{% url 'cookie-policy' %}" class="text-slate-400 hover:text-blue-400 transition">Cookie Policy</a></li>
+							<li><a href="{% url "booking-policy" %}" class="text-slate-400 hover:text-blue-400 transition">Booking Policy</a></li>
 							<li><a href="#" class="text-slate-400 hover:text-blue-400 transition">Refunds</a></li>
 						</ul>
 					</div>
@@ -109,6 +114,7 @@
 				</div>
 			</div>
 		</footer>
+		{% endblock %}
 		<!-- Login/Signup Modal Popup -->
 		<div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 hidden">
 			<div class="bg-slate-800 rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl relative">

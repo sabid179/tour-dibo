@@ -1,255 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cookie Policy - TourDibo</title>
+{% extends 'base.html' %}
 
-    <!-- External CSS and Font Libraries -->
-    <!-- Tailwind CSS CDN for utility-first styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <!-- Google Fonts for typography -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+{% block title %}Cookie Policy - TourDibo{% endblock %}
 
-    <style>
-      /* ============================================
-           SCROLLBAR CUSTOMIZATION
-           ============================================ */
-      /* Hide scrollbars across all browsers */
-      html,
-      body,
-      * {
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-      }
-      html::-webkit-scrollbar,
-      body::-webkit-scrollbar,
-      *::-webkit-scrollbar {
-        display: none !important;
-        width: 0 !important;
-        background: transparent !important;
-      }
+{% block content %}
+<style>
 
-      /* ============================================
-           TYPOGRAPHY SETUP
-           ============================================ */
-      /* Primary font for body text */
-      body {
-        font-family: "Inter", sans-serif;
-      }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
-      /* Secondary font for headings */
-      .font-heading {
-        font-family: "Space Grotesk", sans-serif;
-      }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
 
-      /* ============================================
-           ANIMATIONS
-           ============================================ */
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+  }
 
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
 
-      @keyframes pulse {
-        0%, 100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.05);
-          opacity: 0.8;
-        }
-      }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
 
-      .animate-fade-in {
-        animation: fadeIn 0.6s ease-out;
-      }
+  .animate-pulse-slow {
+    animation: pulse 3s ease-in-out infinite;
+  }
 
-      .animate-float {
-        animation: float 6s ease-in-out infinite;
-      }
+  .gradient-text {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
-      .animate-pulse-slow {
-        animation: pulse 3s ease-in-out infinite;
-      }
+  .cookie-card {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+  }
 
-      /* ============================================
-           CUSTOM STYLES
-           ============================================ */
-      .gradient-text {
-        background: linear-gradient(135deg, #3b82f6, #06b6d4);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
+  .section-divider {
+    background: linear-gradient(90deg, transparent, #475569, transparent);
+    height: 1px;
+    margin: 2rem 0;
+  }
 
-      .cookie-card {
-        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(59, 130, 246, 0.3);
-      }
+  .cookie-type-card {
+    transition: all 0.3s ease;
+  }
 
-      .section-divider {
-        background: linear-gradient(90deg, transparent, #475569, transparent);
-        height: 1px;
-        margin: 2rem 0;
-      }
+  .cookie-type-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+  }
+</style>
 
-      .cookie-type-card {
-        transition: all 0.3s ease;
-      }
-
-      .cookie-type-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
-      }
-    </style>
-  </head>
-
-  <body class="bg-gradient-to-br from-slate-950 to-slate-900 text-white font-sans min-h-screen">
-    <!-- Background Decorative Elements -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
-      <div
-        class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-float"
-      ></div>
-      <div
-        class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-float"
-        style="animation-delay: -3s"
-      ></div>
-      <div
-        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl animate-float"
-        style="animation-delay: -1.5s"
-      ></div>
-    </div>
-
-    <!-- Navigation Header -->
-    <nav
-      id="navbar"
-      class="sticky top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-slate-800/30 h-16 transition-all duration-300 shadow-lg"
-    >
-      <div
-        class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between"
-      >
-        <!-- Brand Logo and Name -->
-        <div class="flex items-center gap-3">
-          <div
-            class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center"
-          >
-            <i class="fas fa-compass text-white"></i>
-          </div>
-          <span class="text-white text-xl font-bold font-heading tracking-wide"
-            >TourDibo</span
-          >
-        </div>
-
-        <!-- Desktop Navigation Links (hidden on mobile) -->
-        <div class="hidden md:flex gap-8">
-          <a href="{% url "homepage" %}" class="text-slate-200">Home</a>
-          <a href="#tours" class="text-slate-200">Tours</a>
-          <a href="#about" class="text-slate-200">About Us</a>
-          <a href="#contact" class="text-slate-200">Contact</a>
-        </div>
-
-        <!-- Desktop Search Bar (hidden on mobile/tablet) -->
-        <div class="hidden lg:flex items-center">
-          <div class="relative">
-            <input
-              type="text"
-              id="desktopSearchInput"
-              placeholder="Search tours, locations..."
-              class="bg-slate-800/50 border border-slate-700 text-white placeholder-slate-400 px-4 py-2 pr-10 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-slate-800 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 w-64"
-            />
-            <!-- Search button with hover effects -->
-            <button
-              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
-            >
-              <i class="fas fa-search"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Authentication and Mobile Controls -->
-        <div class="flex items-center gap-4">
-          <!-- Mobile Search Button (hidden on desktop) -->
-          <button id="mobileSearchBtn" class="lg:hidden text-slate-200">
-            <i class="fas fa-search text-xl"></i>
-          </button>
-
-          <!-- Sign Up Button -->
-          <button
-            id="signUpBtn"
-            class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300"
-          >
-            Sign Up
-          </button>
-
-          <!-- Login Button - IMPORTANT: Triggers login modal popup -->
-          <!-- This button should open the login modal when clicked -->
-          <!-- Modal functionality is handled by JavaScript initializeModal() function -->
-          <button
-            id="loginBtn"
-            class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300"
-          >
-            Login
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <!-- ============================================
-         MOBILE SEARCH OVERLAY
-         ============================================ -->
-    <!-- 
-        Full-width search overlay for mobile devices
-        - Slides down from top when mobile search button is clicked
-        - Positioned fixed to overlay entire screen
-        - Controlled by JavaScript initializeMobileSearch() function
-    -->
-    <div
-      id="mobileSearchOverlay"
-      class="fixed top-16 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/30 p-4 z-40 transform -translate-y-full transition-transform duration-300 lg:hidden"
-    >
-      <div class="max-w-6xl mx-auto">
-        <div class="relative">
-          <input
-            type="text"
-            id="mobileSearchInput"
-            placeholder="Search tours, locations..."
-            class="w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-400 px-4 py-3 pr-12 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
-          />
-          <button
-            class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
-          >
-            <i class="fas fa-search"></i>
-          </button>
-        </div>
-      </div>
-    </div>
+<!-- Background Decorative Elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+  <div
+    class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-float"
+  ></div>
+  <div
+    class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-float"
+    style="animation-delay: -3s"
+  ></div>
+  <div
+    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl animate-float"
+    style="animation-delay: -1.5s"
+  ></div>
+</div>
 
     <!-- Main Content Container -->
     <main class="relative">
@@ -272,7 +114,7 @@
             </p>
           </div>
           <div class="text-slate-400 text-sm">
-            <p>Last updated: <span class="text-orange-400">August 24, 2025</span></p>
+            <p>Last updated: <span class="text-orange-400">September 30, 2025</span></p>
           </div>
         </div>
       </section>
@@ -598,160 +440,106 @@
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950/80 border-t border-slate-800 py-12 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center">
-          <!-- Brand -->
-          <div class="flex items-center justify-center gap-3 mb-6">
-            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
-              <i class="fas fa-compass text-white text-xl"></i>
-            </div>
-            <span class="text-white text-2xl font-bold font-heading">TourDibo</span>
-          </div>
-          
-          <!-- Footer Links -->
-          <div class="flex flex-wrap justify-center gap-8 mb-8">
-            <a href="{% url "homepage" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Home</a>
-            <a href="{% url "privacy-policy" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Privacy Policy</a>
-            <a href="{% url "terms-of-service" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Terms of Service</a>
-            <a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Contact</a>
-          </div>
-          
-          <!-- Copyright -->
-          <div class="border-t border-slate-800 pt-8 text-center">
-            <p class="text-slate-400 text-sm">
-              © 2025 TourDibo. All rights reserved. | 
-              <span class="text-orange-400">Sweet cookies, sweeter travels! 🍪</span>
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
+<!-- Scroll to Top Button -->
+<button
+  id="scrollToTop"
+  class="fixed bottom-8 right-8 w-12 h-12 bg-orange-600 text-white rounded-full shadow-lg hover:bg-orange-700 transition-all duration-300 opacity-0 invisible"
+>
+  <i class="fas fa-arrow-up"></i>
+</button>
 
-    <!-- Scroll to Top Button -->
-    <button
-      id="scrollToTop"
-      class="fixed bottom-8 right-8 w-12 h-12 bg-orange-600 text-white rounded-full shadow-lg hover:bg-orange-700 transition-all duration-300 opacity-0 invisible"
-    >
-      <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- Cookie Banner (Demo) -->
-    <div id="cookieBanner" class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-700 p-4 z-50 transform translate-y-full transition-transform duration-300">
-      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="flex items-start gap-3">
-          <i class="fas fa-cookie-bite text-orange-400 text-2xl mt-1"></i>
-          <div>
-            <h3 class="text-white font-semibold mb-1">We use cookies!</h3>
-            <p class="text-slate-300 text-sm">
-              We use cookies to enhance your browsing experience and provide personalized content. 
-              <a href="#" class="text-blue-400 hover:text-blue-300">Learn more</a>
-            </p>
-          </div>
-        </div>
-        <div class="flex gap-3">
-          <button id="acceptCookies" class="bg-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-700 transition-colors duration-300">
-            Accept All
-          </button>
-          <button id="customizeCookies" class="bg-slate-700 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-600 transition-colors duration-300">
-            Customize
-          </button>
-        </div>
+<!-- Cookie Banner (Demo) -->
+<div id="cookieBanner" class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-t border-slate-700 p-4 z-50 transform translate-y-full transition-transform duration-300">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-start gap-3">
+      <i class="fas fa-cookie-bite text-orange-400 text-2xl mt-1"></i>
+      <div>
+        <h3 class="text-white font-semibold mb-1">We use cookies!</h3>
+        <p class="text-slate-300 text-sm">
+          We use cookies to enhance your browsing experience and provide personalized content. 
+          <a href="#" class="text-blue-400 hover:text-blue-300">Learn more</a>
+        </p>
       </div>
     </div>
+    <div class="flex gap-3">
+      <button id="acceptCookies" class="bg-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-700 transition-colors duration-300">
+        Accept All
+      </button>
+      <button id="customizeCookies" class="bg-slate-700 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-600 transition-colors duration-300">
+        Customize
+      </button>
+    </div>
+  </div>
+</div>
 
-    <!-- JavaScript -->
-    <script>
-      // Mobile search functionality
-      function initializeMobileSearch() {
-        const mobileSearchBtn = document.getElementById('mobileSearchBtn');
-        const mobileSearchOverlay = document.getElementById('mobileSearchOverlay');
-        
-        if (mobileSearchBtn && mobileSearchOverlay) {
-          mobileSearchBtn.addEventListener('click', function() {
-            mobileSearchOverlay.classList.toggle('-translate-y-full');
-          });
-          
-          // Close mobile search when clicking outside
-          document.addEventListener('click', function(e) {
-            if (!mobileSearchOverlay.contains(e.target) && !mobileSearchBtn.contains(e.target)) {
-              mobileSearchOverlay.classList.add('-translate-y-full');
-            }
-          });
-        }
+<script>
+  // Scroll to top functionality
+  window.addEventListener('scroll', function() {
+    const scrollToTop = document.getElementById('scrollToTop');
+    if (window.pageYOffset > 300) {
+      scrollToTop.classList.remove('opacity-0', 'invisible');
+    } else {
+      scrollToTop.classList.add('opacity-0', 'invisible');
+    }
+  });
+
+  document.getElementById('scrollToTop').addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // Cookie banner functionality (demo)
+  const cookieBanner = document.getElementById('cookieBanner');
+  const acceptCookies = document.getElementById('acceptCookies');
+  const customizeCookies = document.getElementById('customizeCookies');
+
+  // Show cookie banner after 2 seconds (demo)
+  setTimeout(() => {
+    cookieBanner.classList.remove('translate-y-full');
+  }, 2000);
+
+  acceptCookies.addEventListener('click', function() {
+    cookieBanner.classList.add('translate-y-full');
+    // In a real implementation, this would set cookie preferences
+    console.log('All cookies accepted');
+  });
+
+  customizeCookies.addEventListener('click', function() {
+    // In a real implementation, this would open the cookie preference center
+    alert('Cookie preference center would open here');
+  });
+
+  // Fade in animation on scroll
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-fade-in');
       }
+    });
+  }, observerOptions);
 
-      // Initialize mobile search when page loads
-      document.addEventListener('DOMContentLoaded', initializeMobileSearch);
+  // Observe all sections
+  document.querySelectorAll('section > div').forEach(section => {
+    observer.observe(section);
+  });
 
-      // Scroll to top functionality
-      window.addEventListener('scroll', function() {
-        const scrollToTop = document.getElementById('scrollToTop');
-        if (window.pageYOffset > 300) {
-          scrollToTop.classList.remove('opacity-0', 'invisible');
-        } else {
-          scrollToTop.classList.add('opacity-0', 'invisible');
-        }
-      });
+  // Add hover effects to cookie type cards
+  document.querySelectorAll('.cookie-type-card').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-2px)';
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0)';
+    });
+  });
+</script>
 
-      document.getElementById('scrollToTop').addEventListener('click', function() {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
-      });
-
-      // Cookie banner functionality (demo)
-      const cookieBanner = document.getElementById('cookieBanner');
-      const acceptCookies = document.getElementById('acceptCookies');
-      const customizeCookies = document.getElementById('customizeCookies');
-
-      // Show cookie banner after 2 seconds (demo)
-      setTimeout(() => {
-        cookieBanner.classList.remove('translate-y-full');
-      }, 2000);
-
-      acceptCookies.addEventListener('click', function() {
-        cookieBanner.classList.add('translate-y-full');
-        // In a real implementation, this would set cookie preferences
-        console.log('All cookies accepted');
-      });
-
-      customizeCookies.addEventListener('click', function() {
-        // In a real implementation, this would open the cookie preference center
-        alert('Cookie preference center would open here');
-      });
-
-      // Fade in animation on scroll
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      };
-
-      const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fade-in');
-          }
-        });
-      }, observerOptions);
-
-      // Observe all sections
-      document.querySelectorAll('section > div').forEach(section => {
-        observer.observe(section);
-      });
-
-      // Add hover effects to cookie type cards
-      document.querySelectorAll('.cookie-type-card').forEach(card => {
-        card.addEventListener('mouseenter', function() {
-          this.style.transform = 'translateY(-2px)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-          this.style.transform = 'translateY(0)';
-        });
-      });
-    </script>
-  </body>
-</html>
+{% endblock %}

@@ -1,194 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privacy Policy - TourDibo</title>
+{% extends 'base.html' %}
 
-    <!-- External CSS and Font Libraries -->
-    <!-- Tailwind CSS CDN for utility-first styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <!-- Google Fonts for typography -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+{% block title %}
+  Privacy Policy - TourDibo
+{% endblock %}
 
-    <style>
-      /* ============================================
-           SCROLLBAR CUSTOMIZATION
-           ============================================ */
-      /* Hide scrollbars across all browsers */
-      html,
-      body,
-      * {
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-      }
-      html::-webkit-scrollbar,
-      body::-webkit-scrollbar,
-      *::-webkit-scrollbar {
-        display: none !important;
-        {% extends 'base.html' %}
-        {% block content %}
-        <main class="flex-grow">
-          <section class="py-16">
-            <div class="max-w-6xl mx-auto px-6">
-              <h1 class="text-4xl font-bold mb-8 text-center">Privacy Policy</h1>
-              <div class="bg-slate-900 rounded-2xl shadow-lg p-8">
-                <!-- Privacy content here -->
-                <h2 class="text-2xl font-semibold mb-4">1. Information We Collect</h2>
-                <p class="mb-6">We collect information you provide directly to us, such as when you create an account, book a tour, or contact us.</p>
-                <h2 class="text-2xl font-semibold mb-4">2. How We Use Information</h2>
-                <p class="mb-6">We use your information to provide, maintain, and improve our services, process bookings, and communicate with you.</p>
-                <h2 class="text-2xl font-semibold mb-4">3. Sharing of Information</h2>
-                <p class="mb-6">We may share your information with service providers, business partners, or as required by law. We do not sell your personal information.</p>
-                <h2 class="text-2xl font-semibold mb-4">4. Data Security</h2>
-                <p class="mb-6">We implement reasonable security measures to protect your information. However, no method of transmission over the Internet is 100% secure.</p>
-                <h2 class="text-2xl font-semibold mb-4">5. Your Choices</h2>
-                <p class="mb-6">You may update or delete your account information at any time. You may also opt out of receiving promotional communications.</p>
-                <h2 class="text-2xl font-semibold mb-4">6. Children's Privacy</h2>
-                <p class="mb-6">Our services are not directed to children under 13. We do not knowingly collect personal information from children under 13.</p>
-                <h2 class="text-2xl font-semibold mb-4">7. Changes to This Policy</h2>
-                <p class="mb-6">We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>
-                <h2 class="text-2xl font-semibold mb-4">8. Contact Us</h2>
-                <p>If you have any questions about this Privacy Policy, please contact us at info@tourdibo.com.</p>
-              </div>
-            </div>
-          </section>
-        </main>
-        {% endblock %}
-        background-clip: text;
-      }
+{% block content %}
+<style>
 
-      .section-divider {
-        background: linear-gradient(90deg, transparent, #475569, transparent);
-        height: 1px;
-        margin: 2rem 0;
-      }
-    </style>
-  </head>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
-  <body class="bg-gradient-to-br from-slate-950 to-slate-900 text-white font-sans min-h-screen">
-    <!-- Background Decorative Elements -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
-      <div
-        class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-float"
-      ></div>
-      <div
-        class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-float"
-        style="animation-delay: -3s"
-      ></div>
-    </div>
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
 
-    <!-- Navigation Header -->
-    <nav
-      id="navbar"
-      class="sticky top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-slate-800/30 h-16 transition-all duration-300 shadow-lg"
-    >
-      <div
-        class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between"
-      >
-        <!-- Brand Logo and Name -->
-        <div class="flex items-center gap-3">
-          <div
-            class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center"
-          >
-            <i class="fas fa-compass text-white"></i>
-          </div>
-          <span class="text-white text-xl font-bold font-heading tracking-wide"
-            >TourDibo</span
-          >
-        </div>
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
 
-        <!-- Desktop Navigation Links (hidden on mobile) -->
-        <div class="hidden md:flex gap-8">
-          <a href="{% url "homepage" %}" class="text-slate-200">Home</a>
-          <a href="#tours" class="text-slate-200">Tours</a>
-          <a href="#about" class="text-slate-200">About Us</a>
-          <a href="#contact" class="text-slate-200">Contact</a>
-        </div>
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
 
-        <!-- Desktop Search Bar (hidden on mobile/tablet) -->
-        <div class="hidden lg:flex items-center">
-          <div class="relative">
-            <input
-              type="text"
-              id="desktopSearchInput"
-              placeholder="Search tours, locations..."
-              class="bg-slate-800/50 border border-slate-700 text-white placeholder-slate-400 px-4 py-2 pr-10 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-slate-800 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 w-64"
-            />
-            <!-- Search button with hover effects -->
-            <button
-              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
-            >
-              <i class="fas fa-search"></i>
-            </button>
-          </div>
-        </div>
+  /* ============================================
+       CUSTOM STYLES
+       ============================================ */
+  .gradient-text {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
-        <!-- Authentication and Mobile Controls -->
-        <div class="flex items-center gap-4">
-          <!-- Mobile Search Button (hidden on desktop) -->
-          <button id="mobileSearchBtn" class="lg:hidden text-slate-200">
-            <i class="fas fa-search text-xl"></i>
-          </button>
-
-          <!-- Sign Up Button -->
-          <button
-            id="signUpBtn"
-            class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300"
-          >
-            Sign Up
-          </button>
-
-          <!-- Login Button - IMPORTANT: Triggers login modal popup -->
-          <!-- This button should open the login modal when clicked -->
-          <!-- Modal functionality is handled by JavaScript initializeModal() function -->
-          <button
-            id="loginBtn"
-            class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300"
-          >
-            Login
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <!-- ============================================
-         MOBILE SEARCH OVERLAY
-         ============================================ -->
-    <!-- 
-        Full-width search overlay for mobile devices
-        - Slides down from top when mobile search button is clicked
-        - Positioned fixed to overlay entire screen
-        - Controlled by JavaScript initializeMobileSearch() function
-    -->
-    <div
-      id="mobileSearchOverlay"
-      class="fixed top-16 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/30 p-4 z-40 transform -translate-y-full transition-transform duration-300 lg:hidden"
-    >
-      <div class="max-w-6xl mx-auto">
-        <div class="relative">
-          <input
-            type="text"
-            id="mobileSearchInput"
-            placeholder="Search tours, locations..."
-            class="w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-400 px-4 py-3 pr-12 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300"
-          />
-          <button
-            class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
-          >
-            <i class="fas fa-search"></i>
-          </button>
-        </div>
-      </div>
-    </div>
+  .section-divider {
+    background: linear-gradient(90deg, transparent, #475569, transparent);
+    height: 1px;
+    margin: 2rem 0;
+  }
+</style>
+  <!-- Background Decorative Elements -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-float" style="animation-delay: -3s"></div>
+  </div>
 
     <!-- Main Content Container -->
     <main class="relative">
@@ -210,9 +77,11 @@
               Your privacy is important to us. This policy explains how TourDibo collects, uses, and protects your information.
             </p>
           </div>
-          <div class="text-slate-400 text-sm">
-            <p>Last updated: <span class="text-blue-400">August 24, 2025</span></p>
-          </div>
+        <div class="text-slate-400 text-sm">
+          <p>
+            Last updated: <span class="text-blue-400">September 30, 2025</span>
+          </p>
+        </div>
         </div>
       </section>
 
@@ -486,36 +355,7 @@
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950/80 border-t border-slate-800 py-12 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center">
-          <!-- Brand -->
-          <div class="flex items-center justify-center gap-3 mb-6">
-            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
-              <i class="fas fa-compass text-white text-xl"></i>
-            </div>
-            <span class="text-white text-2xl font-bold font-heading">TourDibo</span>
-          </div>
-          
-          <!-- Footer Links -->
-          <div class="flex flex-wrap justify-center gap-8 mb-8">
-            <a href="{% url "homepage" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Home</a>
-            <a href="{% url "terms-of-service" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Terms of Service</a>
-            <a href="{% url "cookie-policy" %}" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Cookie Policy</a>
-            <a href="#" class="text-slate-400 hover:text-blue-400 transition-colors duration-300">Contact</a>
-          </div>
-          
-          <!-- Copyright -->
-          <div class="border-t border-slate-800 pt-8 text-center">
-            <p class="text-slate-400 text-sm">
-              © 2025 TourDibo. All rights reserved. | 
-              <span class="text-blue-400">Protecting your privacy since day one.</span>
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
+
 
     <!-- Scroll to Top Button -->
     <button
@@ -525,65 +365,41 @@
       <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- JavaScript -->
-    <script>
-      // Mobile search functionality
-      function initializeMobileSearch() {
-        const mobileSearchBtn = document.getElementById('mobileSearchBtn');
-        const mobileSearchOverlay = document.getElementById('mobileSearchOverlay');
-        
-        if (mobileSearchBtn && mobileSearchOverlay) {
-          mobileSearchBtn.addEventListener('click', function() {
-            mobileSearchOverlay.classList.toggle('-translate-y-full');
-          });
-          
-          // Close mobile search when clicking outside
-          document.addEventListener('click', function(e) {
-            if (!mobileSearchOverlay.contains(e.target) && !mobileSearchBtn.contains(e.target)) {
-              mobileSearchOverlay.classList.add('-translate-y-full');
-            }
-          });
-        }
+  <script>
+  // Scroll to top functionality
+  window.addEventListener('scroll', function() {
+    const scrollToTop = document.getElementById('scrollToTop');
+    if (window.pageYOffset > 300) {
+      scrollToTop.classList.remove('opacity-0', 'invisible');
+    } else {
+      scrollToTop.classList.add('opacity-0', 'invisible');
+    }
+  });
+
+  document.getElementById('scrollToTop').addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // Fade in animation on scroll
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-fade-in');
       }
+    });
+  }, observerOptions);
 
-      // Initialize mobile search when page loads
-      document.addEventListener('DOMContentLoaded', initializeMobileSearch);
-
-      // Scroll to top functionality
-      window.addEventListener('scroll', function() {
-        const scrollToTop = document.getElementById('scrollToTop');
-        if (window.pageYOffset > 300) {
-          scrollToTop.classList.remove('opacity-0', 'invisible');
-        } else {
-          scrollToTop.classList.add('opacity-0', 'invisible');
-        }
-      });
-
-      document.getElementById('scrollToTop').addEventListener('click', function() {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
-      });
-
-      // Fade in animation on scroll
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      };
-
-      const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fade-in');
-          }
-        });
-      }, observerOptions);
-
-      // Observe all sections
-      document.querySelectorAll('section > div').forEach(section => {
-        observer.observe(section);
-      });
-    </script>
-  </body>
-</html>
+  // Observe all sections
+  document.querySelectorAll('section > div').forEach(section => {
+    observer.observe(section);
+  });
+</script>
+{% endblock %}
