@@ -20,6 +20,7 @@ class TermsOfServiceView(View):
 class TourPageView(View):
     def get(self, request, *args, **kwargs):
         return render(request, "tour-page.html")
+    
 class ContactView(View):
     def get(self, request, *args, **kwargs):
         return render(request, "contact.html")

@@ -34,62 +34,35 @@
       body::-webkit-scrollbar,
       *::-webkit-scrollbar {
         display: none !important;
-        width: 0 !important;
-        background: transparent !important;
-      }
-
-      /* ============================================
-           TYPOGRAPHY SETUP
-           ============================================ */
-      /* Primary font for body text */
-      body {
-        font-family: "Inter", sans-serif;
-      }
-
-      /* Secondary font for headings */
-      .font-heading {
-        font-family: "Space Grotesk", sans-serif;
-      }
-
-      /* ============================================
-           ANIMATIONS
-           ============================================ */
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      .animate-fade-in {
-        animation: fadeIn 0.6s ease-out;
-      }
-
-      .animate-float {
-        animation: float 6s ease-in-out infinite;
-      }
-
-      /* ============================================
-           CUSTOM STYLES
-           ============================================ */
-      .gradient-text {
-        background: linear-gradient(135deg, #3b82f6, #06b6d4);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        {% extends 'base.html' %}
+        {% block content %}
+        <main class="flex-grow">
+          <section class="py-16">
+            <div class="max-w-6xl mx-auto px-6">
+              <h1 class="text-4xl font-bold mb-8 text-center">Privacy Policy</h1>
+              <div class="bg-slate-900 rounded-2xl shadow-lg p-8">
+                <!-- Privacy content here -->
+                <h2 class="text-2xl font-semibold mb-4">1. Information We Collect</h2>
+                <p class="mb-6">We collect information you provide directly to us, such as when you create an account, book a tour, or contact us.</p>
+                <h2 class="text-2xl font-semibold mb-4">2. How We Use Information</h2>
+                <p class="mb-6">We use your information to provide, maintain, and improve our services, process bookings, and communicate with you.</p>
+                <h2 class="text-2xl font-semibold mb-4">3. Sharing of Information</h2>
+                <p class="mb-6">We may share your information with service providers, business partners, or as required by law. We do not sell your personal information.</p>
+                <h2 class="text-2xl font-semibold mb-4">4. Data Security</h2>
+                <p class="mb-6">We implement reasonable security measures to protect your information. However, no method of transmission over the Internet is 100% secure.</p>
+                <h2 class="text-2xl font-semibold mb-4">5. Your Choices</h2>
+                <p class="mb-6">You may update or delete your account information at any time. You may also opt out of receiving promotional communications.</p>
+                <h2 class="text-2xl font-semibold mb-4">6. Children's Privacy</h2>
+                <p class="mb-6">Our services are not directed to children under 13. We do not knowingly collect personal information from children under 13.</p>
+                <h2 class="text-2xl font-semibold mb-4">7. Changes to This Policy</h2>
+                <p class="mb-6">We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>
+                <h2 class="text-2xl font-semibold mb-4">8. Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, please contact us at info@tourdibo.com.</p>
+              </div>
+            </div>
+          </section>
+        </main>
+        {% endblock %}
         background-clip: text;
       }
 

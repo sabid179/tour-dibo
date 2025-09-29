@@ -34,62 +34,35 @@
       body::-webkit-scrollbar,
       *::-webkit-scrollbar {
         display: none !important;
-        width: 0 !important;
-        background: transparent !important;
-      }
-
-      /* ============================================
-           TYPOGRAPHY SETUP
-           ============================================ */
-      /* Primary font for body text */
-      body {
-        font-family: "Inter", sans-serif;
-      }
-
-      /* Secondary font for headings */
-      .font-heading {
-        font-family: "Space Grotesk", sans-serif;
-      }
-
-      /* ============================================
-           ANIMATIONS
-           ============================================ */
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      @keyframes pulse {
-        0%, 100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.05);
-          opacity: 0.8;
-        }
-      }
-
-      @keyframes slideInRight {
-        from {
-          opacity: 0;
-          transform: translateX(30px);
+        {% extends 'base.html' %}
+        {% block content %}
+        <main class="flex-grow">
+          <section class="py-16">
+            <div class="max-w-6xl mx-auto px-6">
+              <h1 class="text-4xl font-bold mb-8 text-center">Terms of Service</h1>
+              <div class="bg-slate-900 rounded-2xl shadow-lg p-8">
+                <!-- Terms content here -->
+                <h2 class="text-2xl font-semibold mb-4">1. Acceptance of Terms</h2>
+                <p class="mb-6">By accessing or using TourDibo, you agree to be bound by these Terms of Service and all applicable laws and regulations.</p>
+                <h2 class="text-2xl font-semibold mb-4">2. Use of the Service</h2>
+                <p class="mb-6">You agree to use TourDibo only for lawful purposes and in accordance with these Terms. You are responsible for your use of the service and any content you provide.</p>
+                <h2 class="text-2xl font-semibold mb-4">3. User Accounts</h2>
+                <p class="mb-6">You may be required to create an account to access certain features. You are responsible for maintaining the confidentiality of your account information.</p>
+                <h2 class="text-2xl font-semibold mb-4">4. Booking and Payments</h2>
+                <p class="mb-6">All bookings are subject to availability. Payment information must be accurate and complete. We reserve the right to cancel bookings for any reason.</p>
+                <h2 class="text-2xl font-semibold mb-4">5. Intellectual Property</h2>
+                <p class="mb-6">All content on TourDibo, including text, graphics, logos, and images, is the property of TourDibo or its licensors and is protected by copyright laws.</p>
+                <h2 class="text-2xl font-semibold mb-4">6. Limitation of Liability</h2>
+                <p class="mb-6">TourDibo is provided "as is" without warranties of any kind. We are not liable for any damages arising from your use of the service.</p>
+                <h2 class="text-2xl font-semibold mb-4">7. Changes to Terms</h2>
+                <p class="mb-6">We reserve the right to update these Terms at any time. Continued use of the service constitutes acceptance of the revised Terms.</p>
+                <h2 class="text-2xl font-semibold mb-4">8. Contact Us</h2>
+                <p>If you have any questions about these Terms, please contact us at info@tourdibo.com.</p>
+              </div>
+            </div>
+          </section>
+        </main>
+        {% endblock %}
         }
         to {
           opacity: 1;
