@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sign In - TourDibo{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-6 py-16">
+  <h1 class="text-3xl font-heading font-bold mb-6 text-blue-400">Sign In</h1>
+
+  <form method="post" class="space-y-5">
+    {% csrf_token %}
+    <div>
+      <label class="block text-slate-300 mb-2">Email</label>
+      <input type="email" name="username" placeholder="you@example.com"
+        class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500" required>
+    </div>
+    <div>
+      <label class="block text-slate-300 mb-2">Password</label>
+      <input type="password" name="password" placeholder="********"
+        class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500" required>
+    </div>
+    <div class="flex items-center justify-between text-sm">
+      <label class="flex items-center text-slate-400">
+        <input type="checkbox" class="mr-2 accent-blue-600"> Remember me
+      </label>
+      <a href="{% url 'password_reset' %}" class="text-blue-400 hover:text-blue-300">Forgot password?</a>
+    </div>
+    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition">
+      Sign In
+    </button>
+  </form>
+
+  <p class="mt-6 text-slate-400 text-center">
+    Don’t have an account? 
+    <a href="{% url 'signup' %}" class="text-blue-400 hover:text-blue-300">Sign Up</a>
+  </p>
+</section>
+{% endblock %}
