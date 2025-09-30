@@ -1,204 +1,30 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% block title %}Edit Profile - TourDibo{% endblock %}
+
 {% block content %}
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="{% static 'core/css/index-css.css' %}" />
-    <script src="{% static 'core/js/index-js.js' %}"></script>
-    <style>
-      html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
-      html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; background: transparent !important; }
-      body { font-family: "Inter", sans-serif; }
-      .font-heading { font-family: "Space Grotesk", sans-serif; }
-      @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-      .animate-fade-in { animation: fadeIn 0.6s ease-out; }
-      .gradient-text { background: linear-gradient(135deg, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    </style>
-  </head>
-  <body class="bg-gradient-to-br from-slate-950 to-slate-900 text-white font-sans min-h-screen">
-    <!-- Background Decorative Elements -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-fade-in"></div>
-      <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl animate-fade-in" style="animation-delay: -3s"></div>
+<section class="max-w-2xl mx-auto px-6 py-16">
+  <h1 class="text-3xl font-heading font-bold mb-6 text-blue-400">Edit Profile</h1>
+
+  <form method="post" class="space-y-5">
+    {% csrf_token %}
+    <div>
+      <label class="block text-slate-300 mb-2">First Name</label>
+      <input type="text" name="first_name" value="{{ user.first_name }}"
+        class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
     </div>
-    <!-- Mobile Search Overlay -->
-    <div id="mobileSearchOverlay" class="fixed top-16 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/30 p-4 z-40 transform -translate-y-full transition-transform duration-300 lg:hidden">
-      <div class="max-w-6xl mx-auto">
-        <div class="relative">
-          <input type="text" id="mobileSearchInput" placeholder="Search tours, locations..." class="w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-400 px-4 py-3 pr-12 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300" />
-          <button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300">
-            <i class="fas fa-search"></i>
-          </button>
-        </div>
-      </div>
+    <div>
+      <label class="block text-slate-300 mb-2">Last Name</label>
+      <input type="text" name="last_name" value="{{ user.last_name }}"
+        class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
     </div>
-    <!-- Main Content Container -->
-    <main class="relative">
-      <section class="py-20 px-4">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 animate-fade-in">
-          <!-- Sidebar Profile Info -->
-          <aside class="md:w-1/4 w-full flex-shrink-0 mb-10 md:mb-0">
-            <div class="rounded-2xl border border-slate-700 shadow-lg overflow-hidden bg-slate-800/70 backdrop-blur-md">
-              <div class="relative flex flex-col items-center p-8 pb-4 bg-gradient-to-br from-blue-800/60 to-cyan-700/40">
-                <div class="w-28 h-28 rounded-full bg-blue-600 flex items-center justify-center mb-3 shadow-lg overflow-hidden border-4 border-white">
-                  <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="w-full h-full object-cover" />
-                </div>
-                <h2 class="text-3xl font-extrabold font-heading mb-1 text-white drop-shadow-lg tracking-wide">John Doe</h2>
-                <p class="text-cyan-100 mb-2 text-base italic">Adventurer &amp; Explorer</p>
-              </div>
-              <div class="p-6 pt-4">
-                <h3 class="text-lg font-bold font-heading text-blue-400 mb-4 flex items-center gap-2"><i class="fas fa-id-card"></i>Personal Information</h3>
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div class="flex items-center gap-3 bg-slate-900/70 rounded-xl p-3 hover:bg-blue-900/40 transition">
-                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-cyan-600/20"><i class="fas fa-envelope text-cyan-400 text-lg"></i></span>
-                    <div>
-                      <div class="text-xs text-slate-400">Email</div>
-                      <div class="text-base text-slate-100 font-semibold break-all">johndoe@email.com</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3 bg-slate-900/70 rounded-xl p-3 hover:bg-blue-900/40 transition">
-                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-cyan-600/20"><i class="fas fa-phone text-cyan-400 text-lg"></i></span>
-                    <div>
-                      <div class="text-xs text-slate-400">Phone</div>
-                      <div class="text-base text-slate-100 font-semibold">+880 1234-567890</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3 bg-slate-900/70 rounded-xl p-3 hover:bg-blue-900/40 transition">
-                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-cyan-600/20"><i class="fas fa-map-marker-alt text-cyan-400 text-lg"></i></span>
-                    <div>
-                      <div class="text-xs text-slate-400">Location</div>
-                      <div class="text-base text-slate-100 font-semibold">Dhaka, Bangladesh</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3 bg-slate-900/70 rounded-xl p-3 hover:bg-blue-900/40 transition">
-                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-red-600/20"><i class="fas fa-tint text-red-400 text-lg"></i></span>
-                    <div>
-                      <div class="text-xs text-slate-400">Blood Group</div>
-                      <div class="text-base text-slate-100 font-semibold">O+</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3 bg-slate-900/70 rounded-xl p-3 hover:bg-blue-900/40 transition">
-                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-pink-600/20"><i class="fas fa-birthday-cake text-pink-400 text-lg"></i></span>
-                    <div>
-                      <div class="text-xs text-slate-400">Date of Birth</div>
-                      <div class="text-base text-slate-100 font-semibold">15 Feb 1998</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3 bg-slate-900/70 rounded-xl p-3 hover:bg-blue-900/40 transition">
-                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600/20"><i class="fas fa-calendar-alt text-blue-400 text-lg"></i></span>
-                    <div>
-                      <div class="text-xs text-slate-400">Member Since</div>
-                      <div class="text-base text-slate-100 font-semibold">Jan 2024</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3 bg-slate-900/70 rounded-xl p-3 hover:bg-blue-900/40 transition sm:col-span-2">
-                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-green-600/20"><i class="fas fa-user-friends text-green-400 text-lg"></i></span>
-                    <div>
-                      <div class="text-xs text-slate-400">Emergency Contact</div>
-                      <div class="text-base text-slate-100 font-semibold">+880 1987-654321</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="mt-6 flex flex-col gap-2">
-                  <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold transition">Edit Profile</button>
-                  <button class="w-full bg-slate-700 hover:bg-blue-600 text-white py-2 rounded-lg font-semibold transition">Logout</button>
-                </div>
-              </div>
-            </div>
-          </aside>
-          <!-- Main Content -->
-          <div class="flex-1 flex flex-col gap-10">
-            <!-- Preferences -->
-            <div class="bg-slate-800/60 rounded-xl p-6 border border-slate-700">
-              <h3 class="text-lg font-bold font-heading mb-4 text-blue-400 flex items-center"><i class="fas fa-cog mr-2"></i>Preferences</h3>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-blue-700/30 text-blue-300 px-3 py-1 rounded-full">Adventure</span>
-                <span class="bg-blue-700/30 text-blue-300 px-3 py-1 rounded-full">Nature</span>
-                <span class="bg-blue-700/30 text-blue-300 px-3 py-1 rounded-full">Culture</span>
-                <span class="bg-blue-700/30 text-blue-300 px-3 py-1 rounded-full">Beach</span>
-                <span class="bg-blue-700/30 text-blue-300 px-3 py-1 rounded-full">Wildlife</span>
-              </div>
-            </div>
-            <!-- Previous Tours Timeline -->
-            <div class="bg-slate-800/60 rounded-xl p-6 border border-slate-700">
-              <h3 class="text-lg font-bold font-heading mb-4 text-blue-400 flex items-center"><i class="fas fa-route mr-2"></i>Previous Tours</h3>
-              <ol class="relative border-l-2 border-blue-700 ml-4">
-                <li class="mb-10 ml-6">
-                  <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-700 rounded-full -left-4 ring-4 ring-slate-900">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=80&q=80" alt="Bandarban Adventure" class="w-7 h-7 rounded-full object-cover" />
-                  </span>
-                  <div class="bg-slate-900/80 rounded-lg p-4 shadow flex flex-col md:flex-row md:items-center md:gap-6">
-                    <div class="flex-1">
-                      <h4 class="text-base font-bold text-blue-300 mb-1">Bandarban Adventure</h4>
-                      <p class="text-slate-400 text-xs mb-1">12 Aug 2025</p>
-                      <p class="text-slate-300 text-sm">Explored the hills and waterfalls of Bandarban. Guide: Mr. Rahim.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-3 text-xs text-slate-400 mt-2 md:mt-0">
-                      <span><i class="fas fa-users mr-1"></i>10 people</span>
-                      <span><i class="fas fa-clock mr-1"></i>3 days</span>
-                      <span><i class="fas fa-map-marker-alt mr-1"></i>Bandarban</span>
-                    </div>
-                  </div>
-                </li>
-                <li class="mb-10 ml-6">
-                  <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-700 rounded-full -left-4 ring-4 ring-slate-900">
-                    <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=80&q=80" alt="Cox's Bazar Beach Tour" class="w-7 h-7 rounded-full object-cover" />
-                  </span>
-                  <div class="bg-slate-900/80 rounded-lg p-4 shadow flex flex-col md:flex-row md:items-center md:gap-6">
-                    <div class="flex-1">
-                      <h4 class="text-base font-bold text-blue-300 mb-1">Cox's Bazar Beach Tour</h4>
-                      <p class="text-slate-400 text-xs mb-1">28 Jul 2025</p>
-                      <p class="text-slate-300 text-sm">Relaxed at the world's longest sea beach. Stayed at Ocean Paradise Hotel.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-3 text-xs text-slate-400 mt-2 md:mt-0">
-                      <span><i class="fas fa-users mr-1"></i>6 people</span>
-                      <span><i class="fas fa-clock mr-1"></i>2 days</span>
-                      <span><i class="fas fa-map-marker-alt mr-1"></i>Cox's Bazar</span>
-                    </div>
-                  </div>
-                </li>
-                <li class="ml-6">
-                  <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-700 rounded-full -left-4 ring-4 ring-slate-900">
-                    <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=80&q=80" alt="Sundarbans Wildlife" class="w-7 h-7 rounded-full object-cover" />
-                  </span>
-                  <div class="bg-slate-900/80 rounded-lg p-4 shadow flex flex-col md:flex-row md:items-center md:gap-6">
-                    <div class="flex-1">
-                      <h4 class="text-base font-bold text-blue-300 mb-1">Sundarbans Wildlife</h4>
-                      <p class="text-slate-400 text-xs mb-1">10 Jun 2025</p>
-                      <p class="text-slate-300 text-sm">Boat safari through the mangroves. Spotted deer, monkeys, and crocodiles.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-3 text-xs text-slate-400 mt-2 md:mt-0">
-                      <span><i class="fas fa-users mr-1"></i>8 people</span>
-                      <span><i class="fas fa-clock mr-1"></i>4 days</span>
-                      <span><i class="fas fa-map-marker-alt mr-1"></i>Sundarbans</span>
-                    </div>
-                  </div>
-                </li>
-              </ol>
-            <div class="flex justify-center mt-6">
-              <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-full shadow-lg transition-all duration-200 text-base">
-                <i class="fas fa-arrow-right mr-2"></i>See All
-              </a>
-            </div>
-          </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <div>
+      <label class="block text-slate-300 mb-2">Email</label>
+      <input type="email" name="email" value="{{ user.email }}"
+        class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+    </div>
+    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+      Save Changes
+    </button>
+  </form>
+</section>
 {% endblock %}
-    <script>
-      // Animate fade-in for sections
-      const observerOptions = { threshold: 0.1 };
-      const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fade-in');
-          }
-        });
-      }, observerOptions);
-      document.querySelectorAll('section > div').forEach(section => {
-        observer.observe(section);
-      });
-    </script>
-  </body>
-</html>

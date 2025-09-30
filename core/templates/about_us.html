@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}About Us - TourDibo{% endblock %}
+
+{% block content %}
+<main class="flex-grow">
+  <!-- Hero Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center animate-fade-in">
+      <div class="mb-8">
+        <div class="w-20 h-20 bg-blue-600 rounded-xl flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-users text-white text-3xl"></i>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-bold font-heading mb-4 gradient-text">About Us</h1>
+        <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+          Learn more about who we are, what we do, and why travelers trust TourDibo for their journeys.
+        </p>
+      </div>
+      <div class="text-slate-400 text-sm">
+        <p>Last updated: <span class="text-blue-400">September 30, 2025</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+      <!-- Left Side -->
+      <div class="bg-slate-900 rounded-2xl shadow-lg p-8">
+        <h2 class="text-2xl font-semibold mb-6">Who We Are</h2>
+        <p class="text-slate-300 mb-4">
+          TourDibo is a modern travel management platform designed to simplify your journey.
+          Whether you're planning a family vacation, a corporate trip, or an adventurous getaway,
+          we provide curated tours, transparent pricing, and dedicated support.
+        </p>
+        <p class="text-slate-300">
+          Founded in Bangladesh, our mission is to make travel accessible, enjoyable, and stress-free
+          by combining technology with personalized human support.
+        </p>
+      </div>
+
+      <!-- Right Side -->
+      <div class="bg-slate-900 rounded-2xl shadow-lg p-8">
+        <h2 class="text-2xl font-semibold mb-6">Our Values</h2>
+        <ul class="space-y-4 text-slate-300">
+          <li class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-blue-500 mt-1"></i>
+            <span><strong>Customer First:</strong> Your happiness is our success.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-blue-500 mt-1"></i>
+            <span><strong>Transparency:</strong> No hidden costs. No surprises.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-blue-500 mt-1"></i>
+            <span><strong>Innovation:</strong> Technology-driven solutions for hassle-free travel.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-blue-500 mt-1"></i>
+            <span><strong>Trust:</strong> Thousands of happy travelers rely on us every year.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl font-semibold mb-8">Meet Our Team</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div class="bg-slate-900 rounded-xl shadow p-6">
+          <img src="https://via.placeholder.com/150" alt="Team Member" class="w-24 h-24 mx-auto rounded-full mb-4">
+          <h3 class="text-lg font-bold">Nafiul Balade</h3>
+          <p class="text-slate-400">Developer &.......</p>
+        </div>
+        <div class="bg-slate-900 rounded-xl shadow p-6">
+          <img src="https://via.placeholder.com/150" alt="Team Member" class="w-24 h-24 mx-auto rounded-full mb-4">
+          <h3 class="text-lg font-bold">Sarah Ahmed</h3>
+          <p class="text-slate-400">Developer &........r</p>
+        </div>
+        <div class="bg-slate-900 rounded-xl shadow p-6">
+          <img src="https://via.placeholder.com/150" alt="Team Member" class="w-24 h-24 mx-auto rounded-full mb-4">
+          <h3 class="text-lg font-bold">Rafiul Karim</h3>
+          <p class="text-slate-400">Developer &.........</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
