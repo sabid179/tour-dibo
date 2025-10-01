@@ -1,0 +1,478 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Emergencies - Guide Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .emergency-critical { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-left: 4px solid #dc2626; }
+    .emergency-high { background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); border-left: 4px solid #ea580c; }
+    .emergency-medium { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left: 4px solid #d97706; }
+    .emergency-low { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); border-left: 4px solid #16a34a; }
+    .emergency-resolved { background: #1e293b; opacity: 0.7; }
+    .status-active { background: #dc2626; }
+    .status-in-progress { background: #ea580c; }
+    .status-resolved { background: #16a34a; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-slate-900/95 backdrop-blur-md border-r border-slate-700/50 fixed h-full">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-map-marked-alt text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-white font-bold">TourDibo</h2>
+                        <p class="text-slate-400 text-sm">Guide Panel</p>
+                    </div>
+                </div>
+
+                <nav class="space-y-2">
+                    <a href="{% url 'guide-dashboard' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{% url 'guide-tours' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>My Tours</span>
+                    </a>
+                    <a href="{% url 'guide-messages' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                        <i class="fas fa-comments"></i>
+                        <span>Messages</span>
+                    </a>
+                    <a href="{% url 'guide-emergencies' %}" class="flex items-center gap-3 px-4 py-3 bg-red-600/20 text-red-400 rounded-lg">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Emergencies</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 ml-64 p-6">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-white mb-2">Emergency Management</h1>
+                    <p class="text-slate-400">Monitor and respond to emergency situations</p>
+                </div>
+                <div class="flex gap-4">
+                    <select id="severityFilter" class="bg-slate-800 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                        <option value="">All Severities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <select id="statusFilter" class="bg-slate-800 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                    <button id="reportEmergencyBtn" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>Report Emergency
+                    </button>
+                </div>
+            </div>
+
+            <!-- Emergency Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl p-6 border border-slate-700/50">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Active Emergencies</p>
+                            <p class="text-2xl font-bold text-white">{{ active_emergencies }}</p>
+                        </div>
+                        <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-red-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl p-6 border border-slate-700/50">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Critical Alerts</p>
+                            <p class="text-2xl font-bold text-white">{{ critical_emergencies }}</p>
+                        </div>
+                        <div class="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-bell text-red-500 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl p-6 border border-slate-700/50">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Response Time</p>
+                            <p class="text-2xl font-bold text-white">{{ avg_response_time }}m</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-blue-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl p-6 border border-slate-700/50">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Resolved Today</p>
+                            <p class="text-2xl font-bold text-white">{{ resolved_today }}</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency List -->
+            <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl border border-slate-700/50 overflow-hidden">
+                <div class="p-6 border-b border-slate-700/50">
+                    <h2 class="text-xl font-bold text-white">Emergency Reports</h2>
+                </div>
+                
+                {% if emergencies %}
+                <div class="divide-y divide-slate-700/50">
+                    {% for emergency in emergencies %}
+                    <div class="emergency-item p-6 emergency-{{ emergency.severity|lower }}" data-severity="{{ emergency.severity|lower }}" data-status="{{ emergency.status|lower }}">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    {% if emergency.emergency_type == 'medical' %}
+                                        <i class="fas fa-heartbeat text-red-400 text-lg"></i>
+                                    {% elif emergency.emergency_type == 'weather' %}
+                                        <i class="fas fa-cloud-rain text-blue-400 text-lg"></i>
+                                    {% elif emergency.emergency_type == 'transportation' %}
+                                        <i class="fas fa-car-crash text-yellow-400 text-lg"></i>
+                                    {% elif emergency.emergency_type == 'safety' %}
+                                        <i class="fas fa-shield-alt text-orange-400 text-lg"></i>
+                                    {% else %}
+                                        <i class="fas fa-exclamation-triangle text-red-400 text-lg"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-slate-900 font-bold text-lg">{{ emergency.get_emergency_type_display }} Emergency</h3>
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold text-white status-{{ emergency.status|lower }}">
+                                            {{ emergency.get_status_display }}
+                                        </span>
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-700 text-slate-200">
+                                            {{ emergency.get_severity_display }} Priority
+                                        </span>
+                                    </div>
+                                    <p class="text-slate-700 mb-3">{{ emergency.description }}</p>
+                                    <div class="flex items-center gap-4 text-sm text-slate-600">
+                                        <span><i class="fas fa-map-marker-alt mr-1"></i>{{ emergency.location|default:"Location not specified" }}</span>
+                                        <span><i class="fas fa-clock mr-1"></i>{{ emergency.created_at|timesince }} ago</span>
+                                        {% if emergency.reporter %}
+                                        <span><i class="fas fa-user mr-1"></i>Reported by {{ emergency.reporter.get_full_name|default:emergency.reporter.username }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                {% if emergency.status != 'resolved' %}
+                                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition" onclick="updateEmergencyStatus('{{ emergency.id }}', 'in_progress')">
+                                    <i class="fas fa-play mr-1"></i>Respond
+                                </button>
+                                <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition" onclick="updateEmergencyStatus('{{ emergency.id }}', 'resolved')">
+                                    <i class="fas fa-check mr-1"></i>Resolve
+                                </button>
+                                {% endif %}
+                                <button class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm transition" onclick="viewEmergencyDetails('{{ emergency.id }}')">
+                                    <i class="fas fa-eye mr-1"></i>Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        {% if emergency.status == 'in_progress' %}
+                        <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4 mt-4">
+                            <div class="flex items-center gap-2 text-blue-400 mb-2">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="font-semibold">Response in Progress</span>
+                            </div>
+                            <p class="text-slate-300 text-sm">Emergency response team has been notified and action is being taken.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="p-12 text-center">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-green-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-white font-semibold mb-2">All Clear</h3>
+                    <p class="text-slate-400">No emergency reports at this time. Stay safe!</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Emergency Response Protocol -->
+            <div class="mt-8 bg-slate-800/50 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                <h3 class="text-xl font-bold text-white mb-4">Emergency Response Protocol</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-red-400 font-bold">1</span>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Assess</h4>
+                        <p class="text-slate-400 text-sm">Quickly evaluate the situation and determine severity level</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-orange-400 font-bold">2</span>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Alert</h4>
+                        <p class="text-slate-400 text-sm">Notify emergency services and relevant authorities immediately</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-blue-400 font-bold">3</span>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Act</h4>
+                        <p class="text-slate-400 text-sm">Take immediate action to ensure safety of all participants</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-green-400 font-bold">4</span>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Follow-up</h4>
+                        <p class="text-slate-400 text-sm">Document incident and conduct post-emergency review</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Report Emergency Modal -->
+<div id="emergencyModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
+    <div class="bg-slate-800 rounded-xl p-6 w-full max-w-lg mx-4">
+        <h3 class="text-xl font-bold text-white mb-6">Report Emergency</h3>
+        <form id="emergencyForm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-slate-300 text-sm font-medium mb-2">Emergency Type</label>
+                    <select id="emergencyType" class="w-full bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                        <option value="medical">Medical Emergency</option>
+                        <option value="weather">Weather Related</option>
+                        <option value="transportation">Transportation Issue</option>
+                        <option value="safety">Safety Concern</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-300 text-sm font-medium mb-2">Severity</label>
+                    <select id="emergencySeverity" class="w-full bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="block text-slate-300 text-sm font-medium mb-2">Location</label>
+                <input type="text" id="emergencyLocation" class="w-full bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg" placeholder="Specific location or landmark">
+            </div>
+            <div class="mb-6">
+                <label class="block text-slate-300 text-sm font-medium mb-2">Description</label>
+                <textarea id="emergencyDescription" rows="4" class="w-full bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg" placeholder="Provide details about the emergency situation..."></textarea>
+            </div>
+            <div class="flex gap-3">
+                <button type="button" id="cancelEmergency" class="flex-1 bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>Report Emergency
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Emergency Details Modal -->
+<div id="emergencyDetailsModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
+    <div class="bg-slate-800 rounded-xl p-6 w-full max-w-2xl mx-4">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold text-white">Emergency Details</h3>
+            <button id="closeDetailsModal" class="text-slate-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div id="emergencyDetailsContent">
+            <!-- Content will be loaded dynamically -->
+        </div>
+    </div>
+</div>
+
+<script>
+// Filter functionality
+document.getElementById('severityFilter').addEventListener('change', filterEmergencies);
+document.getElementById('statusFilter').addEventListener('change', filterEmergencies);
+
+function filterEmergencies() {
+    const severityFilter = document.getElementById('severityFilter').value;
+    const statusFilter = document.getElementById('statusFilter').value;
+    
+    document.querySelectorAll('.emergency-item').forEach(item => {
+        const severity = item.dataset.severity;
+        const status = item.dataset.status;
+        
+        const severityMatch = !severityFilter || severity === severityFilter;
+        const statusMatch = !statusFilter || status === statusFilter;
+        
+        if (severityMatch && statusMatch) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+// Emergency modal functionality
+document.getElementById('reportEmergencyBtn').addEventListener('click', function() {
+    document.getElementById('emergencyModal').classList.remove('hidden');
+    document.getElementById('emergencyModal').classList.add('flex');
+});
+
+document.getElementById('cancelEmergency').addEventListener('click', function() {
+    document.getElementById('emergencyModal').classList.add('hidden');
+    document.getElementById('emergencyModal').classList.remove('flex');
+});
+
+document.getElementById('emergencyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        emergency_type: document.getElementById('emergencyType').value,
+        severity: document.getElementById('emergencySeverity').value,
+        location: document.getElementById('emergencyLocation').value,
+        description: document.getElementById('emergencyDescription').value
+    };
+    
+    // AJAX call to report emergency
+    fetch('{% url "report-emergency" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Emergency reported successfully!');
+            location.reload();
+        } else {
+            alert('Error reporting emergency: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error reporting emergency');
+    });
+    
+    document.getElementById('emergencyModal').classList.add('hidden');
+    document.getElementById('emergencyModal').classList.remove('flex');
+});
+
+// Update emergency status
+function updateEmergencyStatus(emergencyId, status) {
+    fetch('{% url "update-emergency-status" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify({
+            emergency_id: emergencyId,
+            status: status
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            alert('Error updating emergency status: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error updating emergency status');
+    });
+}
+
+// View emergency details
+function viewEmergencyDetails(emergencyId) {
+    fetch(`{% url "emergency-details" 0 %}`.replace('0', emergencyId))
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('emergencyDetailsContent').innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-slate-700/50 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Emergency Information</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-slate-400">Type:</span>
+                                <span class="text-white ml-2">${data.emergency.emergency_type}</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-400">Severity:</span>
+                                <span class="text-white ml-2">${data.emergency.severity}</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-400">Status:</span>
+                                <span class="text-white ml-2">${data.emergency.status}</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-400">Location:</span>
+                                <span class="text-white ml-2">${data.emergency.location || 'Not specified'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-700/50 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Description</h4>
+                        <p class="text-slate-300">${data.emergency.description}</p>
+                    </div>
+                    <div class="bg-slate-700/50 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Timeline</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-clock text-slate-400"></i>
+                                <span class="text-slate-300">Reported: ${data.emergency.created_at}</span>
+                            </div>
+                            ${data.emergency.resolved_at ? `
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-400"></i>
+                                <span class="text-slate-300">Resolved: ${data.emergency.resolved_at}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('emergencyDetailsModal').classList.remove('hidden');
+            document.getElementById('emergencyDetailsModal').classList.add('flex');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error loading emergency details');
+    });
+}
+
+// Close details modal
+document.getElementById('closeDetailsModal').addEventListener('click', function() {
+    document.getElementById('emergencyDetailsModal').classList.add('hidden');
+    document.getElementById('emergencyDetailsModal').classList.remove('flex');
+});
+</script>
+{% endblock %}

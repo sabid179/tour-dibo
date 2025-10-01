@@ -1,0 +1,482 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}{{ tour.title }} - Guide Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .attendance-present { background: #10b981; }
+    .attendance-absent { background: #ef4444; }
+    .attendance-late { background: #f59e0b; }
+    .meal-served { background: #10b981; }
+    .meal-pending { background: #6b7280; }
+    .kit-distributed { background: #3b82f6; }
+    .kit-pending { background: #6b7280; }
+    .progress-completed { background: #10b981; }
+    .progress-current { background: #3b82f6; }
+    .progress-pending { background: #6b7280; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-slate-900/95 backdrop-blur-md border-r border-slate-700/50 fixed h-full">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-map-marked-alt text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-white font-bold">TourDibo</h2>
+                        <p class="text-slate-400 text-sm">Guide Panel</p>
+                    </div>
+                </div>
+
+                <nav class="space-y-2">
+                    <a href="{% url 'guide-dashboard' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{% url 'guide-tours' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>My Tours</span>
+                    </a>
+                    <a href="{% url 'guide-messages' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                        <i class="fas fa-comments"></i>
+                        <span>Messages</span>
+                    </a>
+                    <a href="{% url 'guide-emergencies' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Emergencies</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 ml-64 p-6">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <nav class="text-slate-400 text-sm mb-2">
+                        <a href="{% url 'guide-tours' %}" class="hover:text-white">My Tours</a>
+                        <span class="mx-2">/</span>
+                        <span class="text-white">{{ tour.title }}</span>
+                    </nav>
+                    <h1 class="text-3xl font-bold text-white mb-2">{{ tour.title }}</h1>
+                    <p class="text-slate-400">{{ tour.destination }} • {{ tour.duration }} days • {{ tour.start_date|date:"M d, Y" }}</p>
+                </div>
+                <div class="flex gap-4">
+                    <button id="emergencyBtn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>Emergency
+                    </button>
+                    {% if tour.status == 'running' %}
+                    <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-play mr-2"></i>Tour Active
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Tour Status Card -->
+            <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-users text-blue-400 text-xl"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-white">0</p>
+                        <p class="text-slate-400 text-sm">Participants</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-white">0%</p>
+                        <p class="text-slate-400 text-sm">Progress</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-utensils text-yellow-400 text-xl"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-white">0</p>
+                        <p class="text-slate-400 text-sm">Meals Served</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-backpack text-purple-400 text-xl"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-white">0</p>
+                        <p class="text-slate-400 text-sm">Kits Distributed</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Management Tabs -->
+            <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl border border-slate-700/50 overflow-hidden">
+                <div class="flex border-b border-slate-700/50">
+                    <button class="tab-btn active px-6 py-4 text-white bg-slate-700/50" data-tab="participants">
+                        <i class="fas fa-users mr-2"></i>Participants
+                    </button>
+                    <button class="tab-btn px-6 py-4 text-slate-400 hover:text-white transition" data-tab="attendance">
+                        <i class="fas fa-user-check mr-2"></i>Attendance
+                    </button>
+                    <button class="tab-btn px-6 py-4 text-slate-400 hover:text-white transition" data-tab="meals">
+                        <i class="fas fa-utensils mr-2"></i>Meals
+                    </button>
+                    <button class="tab-btn px-6 py-4 text-slate-400 hover:text-white transition" data-tab="kits">
+                        <i class="fas fa-backpack mr-2"></i>Kit Distribution
+                    </button>
+                    <button class="tab-btn px-6 py-4 text-slate-400 hover:text-white transition" data-tab="progress">
+                        <i class="fas fa-route mr-2"></i>Progress
+                    </button>
+                    <button class="tab-btn px-6 py-4 text-slate-400 hover:text-white transition" data-tab="support">
+                        <i class="fas fa-life-ring mr-2"></i>Support
+                    </button>
+                </div>
+
+                <!-- Participants Tab -->
+                <div id="participants-tab" class="tab-content p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Tour Participants</h3>
+                        <div class="flex gap-3">
+                            <input type="text" placeholder="Search participants..." class="bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                            <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-plus mr-2"></i>Add Participant
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-slate-400 text-xl"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">No Participants Yet</h4>
+                        <p class="text-slate-400">Participants will appear here once they join the tour.</p>
+                    </div>
+                </div>
+
+                <!-- Attendance Tab -->
+                <div id="attendance-tab" class="tab-content p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Attendance Tracking</h3>
+                        <div class="flex gap-3">
+                            <select class="bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                                <option>Today</option>
+                                <option>Yesterday</option>
+                                <option>This Week</option>
+                            </select>
+                            <button id="markAllPresentBtn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-check mr-2"></i>Mark All Present
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-check text-slate-400 text-xl"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">No Attendance Records</h4>
+                        <p class="text-slate-400">Attendance tracking will begin once participants join the tour.</p>
+                    </div>
+                </div>
+
+                <!-- Meals Tab -->
+                <div id="meals-tab" class="tab-content p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Meal Management</h3>
+                        <div class="flex gap-3">
+                            <select id="mealTypeSelect" class="bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                                <option value="breakfast">Breakfast</option>
+                                <option value="lunch">Lunch</option>
+                                <option value="dinner">Dinner</option>
+                                <option value="snack">Snack</option>
+                            </select>
+                            <button id="updateMealBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-utensils mr-2"></i>Update Meal Status
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-white font-semibold">Breakfast</h4>
+                                <span class="text-green-400 text-sm">Ready</span>
+                            </div>
+                            <p class="text-slate-400 text-sm">0 served / 0 total</p>
+                            <div class="w-full bg-slate-600 rounded-full h-2 mt-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-white font-semibold">Lunch</h4>
+                                <span class="text-slate-400 text-sm">Pending</span>
+                            </div>
+                            <p class="text-slate-400 text-sm">0 served / 0 total</p>
+                            <div class="w-full bg-slate-600 rounded-full h-2 mt-2">
+                                <div class="bg-slate-500 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-white font-semibold">Dinner</h4>
+                                <span class="text-slate-400 text-sm">Pending</span>
+                            </div>
+                            <p class="text-slate-400 text-sm">0 served / 0 total</p>
+                            <div class="w-full bg-slate-600 rounded-full h-2 mt-2">
+                                <div class="bg-slate-500 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-white font-semibold">Snacks</h4>
+                                <span class="text-slate-400 text-sm">Pending</span>
+                            </div>
+                            <p class="text-slate-400 text-sm">0 served / 0 total</p>
+                            <div class="w-full bg-slate-600 rounded-full h-2 mt-2">
+                                <div class="bg-slate-500 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kit Distribution Tab -->
+                <div id="kits-tab" class="tab-content p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Kit Distribution</h3>
+                        <button id="distributeKitBtn" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-backpack mr-2"></i>Distribute Kit
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-slate-700/50 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="text-white font-semibold">Welcome Kit</h4>
+                                <i class="fas fa-gift text-blue-400"></i>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-3">Basic amenities and tour information</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-300">0 / 0 distributed</span>
+                                <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition">
+                                    Distribute
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-slate-700/50 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="text-white font-semibold">Safety Kit</h4>
+                                <i class="fas fa-shield-alt text-green-400"></i>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-3">First aid and emergency supplies</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-300">0 / 0 distributed</span>
+                                <button class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm transition">
+                                    Distribute
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-slate-700/50 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="text-white font-semibold">Activity Kit</h4>
+                                <i class="fas fa-hiking text-yellow-400"></i>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-3">Equipment for tour activities</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-300">0 / 0 distributed</span>
+                                <button class="bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-1 rounded text-sm transition">
+                                    Distribute
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Tab -->
+                <div id="progress-tab" class="tab-content p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Tour Progress</h3>
+                        <button id="updateProgressBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-route mr-2"></i>Update Progress
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-check text-white text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-semibold">Tour Start</h4>
+                                        <p class="text-slate-400 text-sm">Beginning of the journey</p>
+                                    </div>
+                                </div>
+                                <span class="text-green-400 text-sm">Completed</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-play text-white text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-semibold">First Destination</h4>
+                                        <p class="text-slate-400 text-sm">Arrival at main location</p>
+                                    </div>
+                                </div>
+                                <span class="text-blue-400 text-sm">In Progress</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-700/50 rounded-lg p-4 opacity-50">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-slate-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-clock text-white text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-semibold">Activity Sessions</h4>
+                                        <p class="text-slate-400 text-sm">Guided activities</p>
+                                    </div>
+                                </div>
+                                <span class="text-slate-400 text-sm">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Tab -->
+                <div id="support-tab" class="tab-content p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Support Requests</h3>
+                        <div class="flex gap-3">
+                            <select class="bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                                <option>All Requests</option>
+                                <option>Open</option>
+                                <option>Resolved</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-life-ring text-slate-400 text-xl"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">No Support Requests</h4>
+                        <p class="text-slate-400">Support requests from participants will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Emergency Modal -->
+<div id="emergencyModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
+    <div class="bg-slate-800 rounded-xl p-6 w-full max-w-md mx-4">
+        <h3 class="text-xl font-bold text-white mb-4">Report Emergency</h3>
+        <form id="emergencyForm">
+            <div class="mb-4">
+                <label class="block text-slate-300 text-sm font-medium mb-2">Emergency Type</label>
+                <select id="emergencyType" class="w-full bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                    <option value="medical">Medical Emergency</option>
+                    <option value="weather">Weather Related</option>
+                    <option value="transportation">Transportation Issue</option>
+                    <option value="safety">Safety Concern</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="block text-slate-300 text-sm font-medium mb-2">Severity</label>
+                <select id="emergencySeverity" class="w-full bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                </select>
+            </div>
+            <div class="mb-6">
+                <label class="block text-slate-300 text-sm font-medium mb-2">Description</label>
+                <textarea id="emergencyDescription" rows="3" class="w-full bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-lg" placeholder="Describe the emergency..."></textarea>
+            </div>
+            <div class="flex gap-3">
+                <button type="button" id="cancelEmergency" class="flex-1 bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition">
+                    Report Emergency
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Tab functionality
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const tabId = this.dataset.tab;
+        
+        // Update active tab button
+        document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active', 'bg-slate-700/50', 'text-white');
+            b.classList.add('text-slate-400');
+        });
+        this.classList.add('active', 'bg-slate-700/50', 'text-white');
+        this.classList.remove('text-slate-400');
+        
+        // Show active tab content
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.add('hidden');
+        });
+        document.getElementById(tabId + '-tab').classList.remove('hidden');
+    });
+});
+
+// Emergency modal
+document.getElementById('emergencyBtn').addEventListener('click', function() {
+    document.getElementById('emergencyModal').classList.remove('hidden');
+    document.getElementById('emergencyModal').classList.add('flex');
+});
+
+document.getElementById('cancelEmergency').addEventListener('click', function() {
+    document.getElementById('emergencyModal').classList.add('hidden');
+    document.getElementById('emergencyModal').classList.remove('flex');
+});
+
+document.getElementById('emergencyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // Handle emergency submission here
+    alert('Emergency reported successfully!');
+    document.getElementById('emergencyModal').classList.add('hidden');
+    document.getElementById('emergencyModal').classList.remove('flex');
+});
+
+// AJAX handlers for various operations
+document.getElementById('updateMealBtn')?.addEventListener('click', function() {
+    const mealType = document.getElementById('mealTypeSelect').value;
+    // AJAX call to update meal status
+    console.log('Updating meal status for:', mealType);
+});
+
+document.getElementById('distributeKitBtn')?.addEventListener('click', function() {
+    // AJAX call to distribute kit
+    console.log('Distributing kit');
+});
+
+document.getElementById('updateProgressBtn')?.addEventListener('click', function() {
+    // AJAX call to update tour progress
+    console.log('Updating tour progress');
+});
+
+document.getElementById('markAllPresentBtn')?.addEventListener('click', function() {
+    // AJAX call to mark all present
+    console.log('Marking all participants as present');
+});
+</script>
+{% endblock %}

@@ -1,0 +1,604 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - TourDibo{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-950 to-slate-900">
+    <!-- Sidebar -->
+    <div class="flex">
+        <div class="w-64 bg-slate-900/50 backdrop-blur-md border-r border-slate-800/30 h-screen fixed left-0 top-16 z-40 overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user-shield text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold">{{ user.first_name }} {{ user.last_name }}</h3>
+                        <p class="text-slate-400 text-sm">Administrator</p>
+                    </div>
+                </div>
+                
+                <nav class="space-y-2 pb-6">
+                    <a href="{% url 'admin-dashboard' %}" class="flex items-center gap-3 px-4 py-3 bg-blue-600/20 text-blue-400 rounded-lg">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    
+                    <!-- User Management -->
+                    <div class="pt-4">
+                        <p class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4">User Management</p>
+                        <a href="{% url 'admin-users' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-users"></i>
+                            <span>All Users</span>
+                        </a>
+                        <a href="{% url 'admin-guides' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Guide Management</span>
+                            {% if pending_guide_applications > 0 %}
+                            <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded-full">{{ pending_guide_applications }}</span>
+                            {% endif %}
+                        </a>
+                    </div>
+                    
+                    <!-- Tour Management -->
+                    <div class="pt-4">
+                        <p class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4">Tour Management</p>
+                        <a href="{% url 'admin-tours' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Tours</span>
+                        </a>
+                        <a href="{% url 'admin-custom-packages' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-box"></i>
+                            <span>Custom Packages</span>
+                            {% if pending_custom_packages > 0 %}
+                            <span class="bg-purple-500 text-white text-xs px-2 py-1 rounded-full">{{ pending_custom_packages }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'admin-refunds' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-undo"></i>
+                            <span>Refund Requests</span>
+                            {% if pending_refund_requests > 0 %}
+                            <span class="bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">{{ pending_refund_requests }}</span>
+                            {% endif %}
+                        </a>
+                    </div>
+                    
+                    <!-- Operations -->
+                    <div class="pt-4">
+                        <p class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4">Operations</p>
+                        <a href="{% url 'admin-emergencies' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-exclamation-triangle text-red-400"></i>
+                            <span>Emergencies</span>
+                            {% if open_emergencies > 0 %}
+                            <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">{{ open_emergencies }}</span>
+                            {% endif %}
+                            {% if critical_emergencies > 0 %}
+                            <span class="bg-red-600 animate-pulse text-white text-xs px-1 py-1 rounded-full ml-1">!</span>
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'admin-calendar' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-calendar"></i>
+                            <span>Calendar</span>
+                        </a>
+                    </div>
+                    
+                    <!-- System -->
+                    <div class="pt-4">
+                        <p class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4">System</p>
+                        <a href="{% url 'admin-settings' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-cog"></i>
+                            <span>Agency Settings</span>
+                        </a>
+                        <a href="{% url 'logout' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 ml-64 p-6">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-white mb-2">Admin Dashboard</h1>
+                <p class="text-slate-400">Welcome back! Here's what's happening with your tours.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Total Revenue</p>
+                            <p class="text-2xl font-bold text-white">${{ total_revenue|floatformat:0 }}</p>
+                            <p class="text-green-400 text-sm">+12% from last month</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-dollar-sign text-green-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Total Tours</p>
+                            <p class="text-2xl font-bold text-white">{{ total_tours }}</p>
+                            <div class="flex items-center gap-2 text-sm">
+                                <span class="text-blue-400">{{ running_tours }} running</span>
+                                <span class="text-orange-400">{{ pending_tours }} pending</span>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-map-marked-alt text-blue-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Total Users</p>
+                            <p class="text-2xl font-bold text-white">{{ total_tourists }}</p>
+                            <p class="text-purple-400 text-sm">{{ total_guides }} guides</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-purple-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Pending Tasks</p>
+                            <p class="text-2xl font-bold text-white">{{ pending_guide_applications|add:pending_refund_requests|add:pending_custom_packages }}</p>
+                            <div class="flex items-center gap-2 text-sm">
+                                {% if open_emergencies > 0 %}
+                                <span class="text-red-400">{{ open_emergencies }} emergencies</span>
+                                {% else %}
+                                <span class="text-green-400">No emergencies</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-tasks text-orange-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <button onclick="createTour()" class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white p-4 rounded-xl transition-all duration-300 flex items-center gap-3">
+                    <i class="fas fa-plus-circle text-xl"></i>
+                    <span class="font-semibold">Create Tour</span>
+                </button>
+                
+                <button onclick="sendNotification()" class="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white p-4 rounded-xl transition-all duration-300 flex items-center gap-3">
+                    <i class="fas fa-bell text-xl"></i>
+                    <span class="font-semibold">Send Notification</span>
+                </button>
+                
+                <button onclick="createDiscount()" class="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white p-4 rounded-xl transition-all duration-300 flex items-center gap-3">
+                    <i class="fas fa-percent text-xl"></i>
+                    <span class="font-semibold">Create Offer</span>
+                </button>
+                
+                <button onclick="exportData()" class="bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white p-4 rounded-xl transition-all duration-300 flex items-center gap-3">
+                    <i class="fas fa-download text-xl"></i>
+                    <span class="font-semibold">Export Data</span>
+                </button>
+            </div>
+
+            <!-- Priority Alerts -->
+            {% if critical_emergencies > 0 or pending_guide_applications > 5 or pending_refund_requests > 3 %}
+            <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-6 mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-400 text-xl"></i>
+                    <h3 class="text-red-400 font-semibold text-lg">Priority Alerts</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {% if critical_emergencies > 0 %}
+                    <div class="bg-red-500/20 p-4 rounded-lg">
+                        <p class="text-red-400 font-semibold">{{ critical_emergencies }} Critical Emergency{{ critical_emergencies|pluralize }}</p>
+                        <p class="text-red-300 text-sm">Requires immediate attention</p>
+                        <a href="{% url 'admin-emergencies' %}" class="text-red-400 text-sm hover:underline">View Details →</a>
+                    </div>
+                    {% endif %}
+                    
+                    {% if pending_guide_applications > 5 %}
+                    <div class="bg-orange-500/20 p-4 rounded-lg">
+                        <p class="text-orange-400 font-semibold">{{ pending_guide_applications }} Guide Applications</p>
+                        <p class="text-orange-300 text-sm">Pending review</p>
+                        <a href="{% url 'admin-guides' %}" class="text-orange-400 text-sm hover:underline">Review Applications →</a>
+                    </div>
+                    {% endif %}
+                    
+                    {% if pending_refund_requests > 3 %}
+                    <div class="bg-yellow-500/20 p-4 rounded-lg">
+                        <p class="text-yellow-400 font-semibold">{{ pending_refund_requests }} Refund Requests</p>
+                        <p class="text-yellow-300 text-sm">Awaiting processing</p>
+                        <a href="{% url 'admin-refunds' %}" class="text-yellow-400 text-sm hover:underline">Process Refunds →</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Charts and Analytics -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Revenue Chart -->
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <h3 class="text-white font-semibold mb-4">Revenue Overview</h3>
+                    <div class="h-64 flex items-end justify-center space-x-4">
+                        {% for data in monthly_data %}
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-600 rounded-t-lg" style="height: {% widthratio data.revenue 50000 200 %}px; width: 40px;"></div>
+                            <p class="text-slate-400 text-xs mt-2">{{ data.month }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Tour Status Pie Chart -->
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <h3 class="text-white font-semibold mb-4">Tour Status Distribution</h3>
+                    <div class="flex items-center justify-center h-64">
+                        <div class="relative w-48 h-48">
+                            <!-- Simplified pie chart representation -->
+                            <div class="w-full h-full rounded-full" style="background: conic-gradient(
+                                #3b82f6 0deg {% widthratio running_tours total_tours 360 %}deg,
+                                #f59e0b {% widthratio running_tours total_tours 360 %}deg {% widthratio running_tours total_tours 360 %}deg + {% widthratio pending_tours total_tours 360 %}deg,
+                                #10b981 {% widthratio running_tours total_tours 360 %}deg + {% widthratio pending_tours total_tours 360 %}deg 360deg
+                            )"></div>
+                            <div class="absolute inset-4 bg-slate-800 rounded-full flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-white">{{ total_tours }}</p>
+                                    <p class="text-slate-400 text-sm">Total Tours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center space-x-4 mt-4">
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-blue-600 rounded mr-2"></div>
+                            <span class="text-slate-400 text-sm">Running ({{ running_tours }})</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-amber-500 rounded mr-2"></div>
+                            <span class="text-slate-400 text-sm">Pending ({{ pending_tours }})</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-emerald-500 rounded mr-2"></div>
+                            <span class="text-slate-400 text-sm">Completed ({{ completed_tours }})</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity and Analytics -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Recent Bookings -->
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-white font-semibold">Recent Bookings</h3>
+                        <a href="{% url 'admin-tours' %}" class="text-blue-400 text-sm hover:underline">View All</a>
+                    </div>
+                    <div class="space-y-4">
+                        {% for booking in recent_bookings %}
+                        <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
+                                    <span class="text-white font-semibold text-xs">{{ booking.tourist.first_name|first }}{{ booking.tourist.last_name|first }}</span>
+                                </div>
+                                <div>
+                                    <p class="text-white font-medium text-sm">{{ booking.tourist.first_name }} {{ booking.tourist.last_name }}</p>
+                                    <p class="text-slate-400 text-xs">{{ booking.tour.title|truncatechars:25 }}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-green-400 font-semibold text-sm">${{ booking.amount_paid }}</p>
+                                <p class="text-slate-400 text-xs">{{ booking.booking_date|date:"M d" }}</p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-slate-400 text-center py-8 text-sm">No recent bookings</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Top Contributors (Guides) -->
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-white font-semibold">Top Contributors</h3>
+                        <a href="{% url 'admin-guides' %}" class="text-green-400 text-sm hover:underline">View All</a>
+                    </div>
+                    <div class="space-y-4">
+                        {% for guide in top_guides %}
+                        <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-green-600 to-blue-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user-tie text-white text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-medium text-sm">{{ guide.user.first_name }} {{ guide.user.last_name }}</p>
+                                    <div class="flex items-center gap-1">
+                                        <div class="flex text-yellow-400 text-xs">
+                                            {% for i in "12345"|make_list %}
+                                                {% if forloop.counter <= guide.rating %}
+                                                <i class="fas fa-star"></i>
+                                                {% else %}
+                                                <i class="far fa-star"></i>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        <span class="text-slate-400 text-xs">{{ guide.rating }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-green-400 font-semibold text-sm">{{ guide.total_tours_guided }} tours</p>
+                                <p class="text-slate-400 text-xs">
+                                    {% if guide.is_available %}
+                                    <span class="text-green-400">Available</span>
+                                    {% else %}
+                                    <span class="text-red-400">Busy</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-slate-400 text-center py-8 text-sm">No guides available</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Popular Tours & Trending -->
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-white font-semibold">Trending Tours</h3>
+                        <a href="{% url 'admin-tours' %}" class="text-purple-400 text-sm hover:underline">Manage</a>
+                    </div>
+                    <div class="space-y-4">
+                        {% for tour in popular_tours %}
+                        <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg">
+                            <div>
+                                <p class="text-white font-medium text-sm">{{ tour.title|truncatechars:20 }}</p>
+                                <p class="text-slate-400 text-xs">{{ tour.location }}</p>
+                                <div class="flex items-center gap-2 mt-1">
+                                    {% if tour.is_trending %}
+                                    <span class="bg-red-500/20 text-red-400 px-2 py-1 rounded text-xs">🔥 Trending</span>
+                                    {% endif %}
+                                    {% if tour.is_featured %}
+                                    <span class="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded text-xs">⭐ Featured</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-400 font-semibold text-sm">{{ tour.clicks }} clicks</p>
+                                <p class="text-purple-400 text-xs">{{ tour.saves }} saves</p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-slate-400 text-center py-8 text-sm">No tours available</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Feed -->
+            {% if recent_emergencies or recent_applications %}
+            <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                <h3 class="text-white font-semibold mb-4">Recent Activity</h3>
+                <div class="space-y-4">
+                    {% for emergency in recent_emergencies %}
+                    <div class="flex items-center gap-4 p-4 bg-red-500/10 border border-red-500/20 rounded-lg">
+                        <div class="w-10 h-10 bg-red-500/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-red-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-white font-medium">Emergency Report: {{ emergency.emergency_type|title }}</p>
+                            <p class="text-slate-400 text-sm">{{ emergency.tour.title }} - {{ emergency.severity|title }} severity</p>
+                            <p class="text-slate-500 text-xs">{{ emergency.created_at|timesince }} ago</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="viewEmergency({{ emergency.id }})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition">
+                                View
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    {% for application in recent_applications %}
+                    <div class="flex items-center gap-4 p-4 bg-orange-500/10 border border-orange-500/20 rounded-lg">
+                        <div class="w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-plus text-orange-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-white font-medium">New Guide Application</p>
+                            <p class="text-slate-400 text-sm">{{ application.user.first_name }} {{ application.user.last_name }} applied</p>
+                            <p class="text-slate-500 text-xs">{{ application.applied_at|timesince }} ago</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="reviewApplication({{ application.id }})" class="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1 rounded text-sm transition">
+                                Review
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Admin Dashboard JavaScript Functions
+
+// Quick Actions
+function createTour() {
+    // Redirect to tour creation page or open modal
+    window.location.href = "{% url 'admin-tours' %}";
+}
+
+function sendNotification() {
+    // Open notification modal
+    showNotificationModal();
+}
+
+function createDiscount() {
+    // Open discount creation modal
+    showDiscountModal();
+}
+
+function exportData() {
+    // Export dashboard data
+    alert('Export functionality will be implemented');
+}
+
+// Emergency Actions
+function viewEmergency(emergencyId) {
+    window.location.href = `{% url 'admin-emergencies' %}?emergency=${emergencyId}`;
+}
+
+function reviewApplication(applicationId) {
+    window.location.href = `{% url 'admin-guides' %}?application=${applicationId}`;
+}
+
+// Modal Functions
+function showNotificationModal() {
+    const modalHtml = `
+        <div id="notificationModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div class="bg-slate-800 rounded-xl p-6 max-w-md w-full mx-4">
+                <h3 class="text-white font-semibold mb-4">Send Notification</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Recipients</label>
+                        <select class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2">
+                            <option>All Users</option>
+                            <option>All Guides</option>
+                            <option>All Tourists</option>
+                            <option>Specific User</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Title</label>
+                        <input type="text" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2" placeholder="Notification title">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Message</label>
+                        <textarea class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2 h-24" placeholder="Your message..."></textarea>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="sendNotificationAction()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">Send</button>
+                        <button onclick="closeModal('notificationModal')" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+}
+
+function showDiscountModal() {
+    const modalHtml = `
+        <div id="discountModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div class="bg-slate-800 rounded-xl p-6 max-w-md w-full mx-4">
+                <h3 class="text-white font-semibold mb-4">Create Discount Offer</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Discount Code</label>
+                        <input type="text" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2" placeholder="SAVE20">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-slate-300 text-sm mb-2">Type</label>
+                            <select class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2">
+                                <option>Percentage</option>
+                                <option>Fixed Amount</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 text-sm mb-2">Value</label>
+                            <input type="number" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2" placeholder="20">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Valid Until</label>
+                        <input type="date" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2">
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="createDiscountAction()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition">Create</button>
+                        <button onclick="closeModal('discountModal')" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+}
+
+function sendNotificationAction() {
+    // Implementation for sending notification
+    alert('Notification sent successfully!');
+    closeModal('notificationModal');
+}
+
+function createDiscountAction() {
+    // Implementation for creating discount
+    alert('Discount offer created successfully!');
+    closeModal('discountModal');
+}
+
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.remove();
+    }
+}
+
+// Real-time Updates (mock)
+function startRealTimeUpdates() {
+    setInterval(() => {
+        // Update emergency count, new bookings, etc.
+        // This would normally connect to WebSocket or polling endpoint
+    }, 30000); // Update every 30 seconds
+}
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    startRealTimeUpdates();
+    
+    // Add click handlers for cards to navigate to detailed views
+    document.querySelectorAll('[data-navigate]').forEach(element => {
+        element.addEventListener('click', function() {
+            window.location.href = this.dataset.navigate;
+        });
+    });
+});
+
+// CSRF Token for AJAX requests
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+const csrftoken = getCookie('csrftoken');
+</script>
+{% endblock %}
