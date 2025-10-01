@@ -1,0 +1,282 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Guide Dashboard - TourDibo{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-950 to-slate-900">
+    <!-- Sidebar -->
+    <div class="flex">
+        <div class="w-64 bg-slate-900/50 backdrop-blur-md border-r border-slate-800/30 h-screen fixed left-0 top-16 z-40 overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-12 h-12 bg-gradient-to-r from-green-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user-tie text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold">{{ user.first_name }} {{ user.last_name }}</h3>
+                        <p class="text-slate-400 text-sm">Tour Guide</p>
+                    </div>
+                </div>
+                
+                <nav class="space-y-2 pb-6">
+                    <a href="{% url 'guide-dashboard' %}" class="flex items-center gap-3 px-4 py-3 bg-green-600/20 text-green-400 rounded-lg">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    
+                    <!-- Tour Management -->
+                    <div class="pt-4">
+                        <p class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4">Tour Management</p>
+                        <a href="{% url 'guide-tours' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>My Tours</span>
+                            <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">{{ total_tours }}</span>
+                        </a>
+                        <a href="{% url 'guide-tours' %}?status=running" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-play"></i>
+                            <span>Active Tours</span>
+                            {% if running_tours > 0 %}
+                            <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full">{{ running_tours }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'guide-tours' %}?explore=true" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-search"></i>
+                            <span>Explore Tours</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Communication -->
+                    <div class="pt-4">
+                        <p class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4">Communication</p>
+                        <a href="{% url 'guide-messages' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-comments"></i>
+                            <span>Messages</span>
+                            {% if unread_messages > 0 %}
+                            <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">{{ unread_messages }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'guide-messages' %}?type=support" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-life-ring"></i>
+                            <span>Support Requests</span>
+                            {% if pending_support > 0 %}
+                            <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded-full">{{ pending_support }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'guide-messages' %}?type=group" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-users"></i>
+                            <span>Group Chat</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Operations -->
+                    <div class="pt-4">
+                        <p class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4">Operations</p>
+                        <a href="{% url 'guide-emergencies' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-exclamation-triangle text-red-400"></i>
+                            <span>Emergencies</span>
+                            {% if my_emergencies.count > 0 %}
+                            <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">{{ my_emergencies.count }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'guide-calendar' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-calendar"></i>
+                            <span>Calendar</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Account -->
+                    <div class="pt-4">
+                        <p class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4">Account</p>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Profile</span>
+                        </a>
+                        <a href="{% url 'logout' %}" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-slate-800/50 rounded-lg transition">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 ml-64 p-6">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-white mb-2">Guide Dashboard</h1>
+                <p class="text-slate-400">Manage your tours and connect with travelers.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Total Tours</p>
+                            <p class="text-2xl font-bold text-white">{{ total_tours }}</p>
+                            <p class="text-green-400 text-sm">{{ running_tours }} active</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-map-marked-alt text-green-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Participants Served</p>
+                            <p class="text-2xl font-bold text-white">{{ total_participants }}</p>
+                            <p class="text-blue-400 text-sm">All time</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-blue-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Completed Tours</p>
+                            <p class="text-2xl font-bold text-white">{{ completed_tours }}</p>
+                            <p class="text-purple-400 text-sm">Success rate: 98%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check-circle text-purple-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Rating</p>
+                            <p class="text-2xl font-bold text-white">4.8</p>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-star text-yellow-400 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-r from-green-600 to-green-700 rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold">Quick Actions</h3>
+                        <i class="fas fa-bolt text-2xl opacity-50"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <button class="w-full bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg transition text-sm">
+                            <i class="fas fa-plus mr-2"></i>Create New Tour
+                        </button>
+                        <button class="w-full bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg transition text-sm">
+                            <i class="fas fa-calendar-check mr-2"></i>Update Attendance
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold">Messages</h3>
+                        <i class="fas fa-envelope text-2xl opacity-50"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-sm opacity-90">3 new messages from tourists</p>
+                        <p class="text-sm opacity-90">1 support request pending</p>
+                        <button class="w-full bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg transition text-sm mt-3">
+                            <i class="fas fa-comments mr-2"></i>View All Messages
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold">Today's Schedule</h3>
+                        <i class="fas fa-clock text-2xl opacity-50"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-sm opacity-90">Morning: Dhaka City Tour</p>
+                        <p class="text-sm opacity-90">Evening: Team meeting</p>
+                        <button class="w-full bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg transition text-sm mt-3">
+                            <i class="fas fa-calendar mr-2"></i>View Full Calendar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Tours and Recent Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Upcoming Tours -->
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <h3 class="text-white font-semibold mb-4">Upcoming Tours</h3>
+                    <div class="space-y-4">
+                        {% for tour in upcoming_tours %}
+                        <div class="flex items-center justify-between p-4 bg-slate-900/50 rounded-lg">
+                            <div>
+                                <p class="text-white font-medium">{{ tour.title }}</p>
+                                <p class="text-slate-400 text-sm">{{ tour.location }}</p>
+                                <p class="text-green-400 text-sm">{{ tour.current_participants }}/{{ tour.max_participants }} participants</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-blue-400 font-semibold">{{ tour.start_date|date:"M d" }}</p>
+                                <p class="text-slate-400 text-sm">{{ tour.start_date|time:"H:i" }}</p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-slate-400 text-center py-8">No upcoming tours</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Recent Tours -->
+                <div class="bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-xl p-6">
+                    <h3 class="text-white font-semibold mb-4">Recent Tours</h3>
+                    <div class="space-y-4">
+                        {% for tour in recent_tours %}
+                        <div class="flex items-center justify-between p-4 bg-slate-900/50 rounded-lg">
+                            <div>
+                                <p class="text-white font-medium">{{ tour.title }}</p>
+                                <p class="text-slate-400 text-sm">{{ tour.location }}</p>
+                                <div class="flex items-center mt-1">
+                                    {% if tour.status == 'completed' %}
+                                    <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs">Completed</span>
+                                    {% elif tour.status == 'running' %}
+                                    <span class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs">Running</span>
+                                    {% elif tour.status == 'pending' %}
+                                    <span class="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded text-xs">Pending</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-slate-400 text-sm">{{ tour.start_date|date:"M d, Y" }}</p>
+                                <div class="flex text-yellow-400 text-xs mt-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-slate-400 text-center py-8">No recent tours</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

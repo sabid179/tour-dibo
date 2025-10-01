@@ -1653,13 +1653,16 @@
         </div>
 
         <!-- Login Form (Visible by default) -->
-        <form id="loginForm" class="space-y-4">
+        <form id="loginForm" class="space-y-4" method="post" action="{% url 'dashboard-login' %}">
+          {% csrf_token %}
           <div>
-            <label class="block text-slate-300 mb-2 font-medium">Email</label>
+            <label class="block text-slate-300 mb-2 font-medium">Username</label>
             <input
-              type="email"
+              type="text"
+              name="username"
+              required
               class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition"
-              placeholder="Enter your email"
+              placeholder="Enter your username"
             />
           </div>
           <div>
@@ -1668,6 +1671,8 @@
             >
             <input
               type="password"
+              name="password"
+              required
               class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition"
               placeholder="Enter your password"
             />
@@ -1685,7 +1690,7 @@
             type="submit"
             class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition hover-glow"
           >
-            Sign In
+            <i class="fas fa-sign-in-alt mr-2"></i>Sign In
           </button>
         </form>
 
@@ -1792,6 +1797,22 @@
         initializeScrollAnimations(); // Scroll-triggered animations
         initializeParticleSystem(); // Background particle effects
         initializeMobileSearch(); // Mobile search overlay
+
+        // Check for login parameter in URL and auto-open modal
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('login') === 'true') {
+          // Small delay to ensure modal is initialized
+          setTimeout(() => {
+            const loginModal = document.getElementById("loginModal");
+            if (loginModal) {
+              loginModal.classList.remove("hidden");
+              loginModal.classList.add("show");
+              document.body.style.overflow = "hidden";
+              // Clean up URL without page reload
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }
+          }, 100);
+        }
       });
 
       /* ==========================================
@@ -2134,13 +2155,9 @@
             switchToSignup();
           });
 
-          // Form submissions
-          loginForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            alert("Login functionality would be implemented here!");
-            hideModal();
-          });
-
+          // Form submissions - Login form now submits to Django
+          // No preventDefault needed - let the form submit naturally to Django login endpoint
+          
           signupForm.addEventListener("submit", (e) => {
             e.preventDefault();
             alert("Signup functionality would be implemented here!");
