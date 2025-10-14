@@ -1,16 +1,12 @@
-# from django.contrib import admin
-
+from django.contrib import admin
 from django.urls import path, include
-from django.conf.urls import handler404
-from django.shortcuts import render
-
-def custom_404(request, exception=None):
-    return render(request, '404.html', status=404)
-
-handler404 = 'tourdibo.urls.custom_404'
 
 urlpatterns = [
-    # path('admin/', admin.site.urls),
-    path('', include('core.urls')),
+    # path('admin/', admin.site.urls),  # Django's built-in admin
+    path('admin/', include('admin.urls')),  # Your custom admin
+    path('authentication/', include('authentication.urls')),
+    path('guide/', include('guide.urls')),
+    path('tourist/', include('tourist.urls')),
     path('tours/', include('tours.urls')),
+    path('', include('core.urls')),
 ]

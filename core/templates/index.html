@@ -1,23 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TourDibo - Discover Your Next Adventure</title>
+{% extends "base.html" %} {% load static %}
 
-    <!-- External CSS and Font Libraries -->
-    <!-- Tailwind CSS CDN for utility-first styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <!-- Google Fonts for typography -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+{% block title %}TourDibo - Discover Your Next Adventure{% endblock %}
+    
+{% block extra_css %}
 
     <style>
       /* ============================================
@@ -294,12 +279,18 @@
       }
 
       @keyframes simple-float {
-        0%   { transform: translateY(0); }
-        50%  { transform: translateY(-20px); }
-        100% { transform: translateY(0); }
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0);
+        }
       }
 
-      .animate-float-explore{
+      .animate-float-explore {
         animation: simple-float 4s ease-in-out infinite;
       }
       .glow-orb {
@@ -489,24 +480,9 @@
         transform: scale(1); /* Full size when modal is visible */
       }
     </style>
-  </head>
-  <!-- 
-    BODY CLASSES EXPLAINED:
-    - bg-gradient-to-br: Gradient background from top-left to bottom-right
-    - from-slate-950 to-slate-900: Dark gradient colors
-    - text-white: Default white text
-    - font-sans: Sans-serif font family
-    - page-enter: Custom class for page load animations
-    - animated-bg: Custom background animation class
-    - relative: Relative positioning for absolute children
-    - overflow-x-hidden: Hide horizontal scrollbar
--->
-  <body
-    class="bg-gradient-to-br from-slate-950 to-slate-900 text-white font-sans page-enter animated-bg relative overflow-x-hidden"
-  >
-    <!-- ============================================
-         ANIMATED BACKGROUND ELEMENTS
-         ============================================ -->
+    {% endblock %}
+
+    {% block content %}
     <!-- Floating particles for dynamic background effect -->
     <div class="floating-particles">
       <div
@@ -607,79 +583,6 @@
         - Search functionality
         - Login/signup buttons
     -->
-    <nav
-      id="navbar"
-      class="sticky top-0 left-0 right-0 z-50 bg-slate-900/50 backdrop-blur-md border-b border-slate-800/30 h-16 transition-all duration-300 shadow-lg"
-    >
-      <div
-        class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between"
-      >
-        <!-- Brand Logo and Name -->
-        <div class="flex items-center gap-3">
-          <div
-            class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center"
-          >
-            <i class="fas fa-compass text-white"></i>
-          </div>
-          <span class="text-white text-xl font-bold font-heading tracking-wide"
-            >TourDibo</span
-          >
-        </div>
-
-        <!-- Desktop Navigation Links (hidden on mobile) -->
-        <div class="hidden md:flex gap-8">
-          <a href="#home" class="text-slate-200">Home</a>
-          <a href="#tours" class="text-slate-200">Tours</a>
-          <a href="{% url 'tour-page' %}" class="text-slate-200">Tour Page</a>
-          <a href="#about" class="text-slate-200">About Us</a>
-          <a href="#contact" class="text-slate-200">Contact</a>
-        </div>
-
-        <!-- Desktop Search Bar (hidden on mobile/tablet) -->
-        <div class="hidden lg:flex items-center">
-          <div class="relative">
-            <input
-              type="text"
-              id="desktopSearchInput"
-              placeholder="Search tours, locations..."
-              class="bg-slate-800/50 border border-slate-700 text-white placeholder-slate-400 px-4 py-2 pr-10 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-slate-800 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 w-64"
-            />
-            <!-- Search button with hover effects -->
-            <button
-              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors duration-300"
-            >
-              <i class="fas fa-search"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Authentication and Mobile Controls -->
-        <div class="flex items-center gap-4">
-          <!-- Mobile Search Button (hidden on desktop) -->
-          <button id="mobileSearchBtn" class="lg:hidden text-slate-200">
-            <i class="fas fa-search text-xl"></i>
-          </button>
-
-          <!-- Sign Up Button -->
-          <button
-            id="signUpBtn"
-            class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300"
-          >
-            Sign Up
-          </button>
-
-          <!-- Login Button - IMPORTANT: Triggers login modal popup -->
-          <!-- This button should open the login modal when clicked -->
-          <!-- Modal functionality is handled by JavaScript initializeModal() function -->
-          <button
-            id="loginBtn"
-            class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300"
-          >
-            Login
-          </button>
-        </div>
-      </div>
-    </nav>
 
     <!-- ============================================
          MOBILE SEARCH OVERLAY
@@ -1208,148 +1111,130 @@
       </div>
     </section>
 
-    <!-- Categories Section (Second) -->
-    <section id="categories" class="py-20">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="text-center mb-16">
-          <h2
-            class="text-4xl md:text-5xl font-bold font-heading mb-6 animate-fade-in"
-          >
-            Explore by <span class="text-blue-400">Categories</span>
-          </h2>
-          <p
-            class="text-xl text-slate-300 max-w-3xl mx-auto animate-fade-in stagger-1"
-          >
-            Discover your perfect travel style with our curated categories
-            designed for every type of adventure.
-          </p>
+<!-- Tour Categories Section -->
+<section id="categories" class="py-20 bg-slate-800/30">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold font-heading mb-6 animate-fade-in">
+        Tour <span class="text-blue-400">Categories</span>
+      </h2>
+      <p class="text-xl text-slate-300 animate-fade-in stagger-1">
+        Choose tours based on your travel style and preferences
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Adventure Category -->
+      <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg p-6 text-center hover-lift hover-glow animate-fade-in stagger-1 cursor-pointer transition-all duration-300">
+        <div class="w-16 h-16 bg-white/20 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-mountain text-white text-2xl"></i>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
-          <!-- Adventure Category -->
-          <div
-            class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-1 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-mountain text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Adventure</h3>
-            <p class="text-blue-100 text-sm">Thrilling & exciting tours</p>
-          </div>
-
-          <!-- Romance Category -->
-          <div
-            class="bg-gradient-to-br from-pink-600 to-rose-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-2 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-heart text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Romance</h3>
-            <p class="text-pink-100 text-sm">Perfect for couples</p>
-          </div>
-
-          <!-- Honeymoon Category -->
-          <div
-            class="bg-gradient-to-br from-red-600 to-red-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-3 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-ring text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Honeymoon</h3>
-            <p class="text-red-100 text-sm">Romantic escapes</p>
-          </div>
-
-          <!-- Nature Category -->
-          <div
-            class="bg-gradient-to-br from-green-600 to-green-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-4 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-leaf text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Nature</h3>
-            <p class="text-green-100 text-sm">Enjoy natural beauty</p>
-          </div>
-
-          <!-- Culture Category -->
-          <div
-            class="bg-gradient-to-br from-orange-600 to-orange-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-5 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-landmark text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Culture</h3>
-            <p class="text-orange-100 text-sm">Cultural experiences</p>
-          </div>
-        </div>
-
-        <!-- Second Row Categories -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Solo Category -->
-          <div
-            class="bg-gradient-to-br from-cyan-600 to-blue-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-6 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-user text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Solo</h3>
-            <p class="text-cyan-100 text-sm">Independent adventures</p>
-          </div>
-
-          <!-- Family Category -->
-          <div
-            class="bg-gradient-to-br from-purple-600 to-purple-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-7 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-users text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Family</h3>
-            <p class="text-purple-100 text-sm">Fun for all ages</p>
-          </div>
-
-          <!-- Friends Category -->
-          <div
-            class="bg-gradient-to-br from-amber-600 to-yellow-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-8 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-user-friends text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Friends</h3>
-            <p class="text-amber-100 text-sm">Group adventures</p>
-          </div>
-
-          <!-- Luxury Category -->
-          <div
-            class="bg-gradient-to-br from-indigo-600 to-purple-800 rounded-xl p-6 text-center hover-lift hover-glow animate-fade-in stagger-9 cursor-pointer transition-all duration-300"
-          >
-            <div
-              class="w-16 h-16 bg-white/20 rounded-xl mx-auto mb-4 flex items-center justify-center"
-            >
-              <i class="fas fa-gem text-white text-2xl"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Luxury</h3>
-            <p class="text-indigo-100 text-sm">Premium experiences</p>
-          </div>
-        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Adventure</h3>
+        <p class="text-blue-100 text-sm">Thrilling outdoor experiences</p>
       </div>
-    </section>
 
-    <!-- About Section -->
+      <!-- Cultural Category -->
+      <div class="bg-gradient-to-br from-orange-600 to-orange-800 rounded-lg p-6 text-center hover-lift hover-glow animate-fade-in stagger-2 cursor-pointer transition-all duration-300">
+        <div class="w-16 h-16 bg-white/20 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-landmark text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Cultural</h3>
+        <p class="text-orange-100 text-sm">Explore local traditions</p>
+      </div>
+
+      <!-- Nature Category -->
+      <div class="bg-gradient-to-br from-green-600 to-green-800 rounded-lg p-6 text-center hover-lift hover-glow animate-fade-in stagger-3 cursor-pointer transition-all duration-300">
+        <div class="w-16 h-16 bg-white/20 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-leaf text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Nature</h3>
+        <p class="text-green-100 text-sm">Pristine landscapes & wildlife</p>
+      </div>
+
+      <!-- Luxury Category -->
+      <div class="bg-gradient-to-br from-purple-600 to-purple-800 rounded-lg p-6 text-center hover-lift hover-glow animate-fade-in stagger-4 cursor-pointer transition-all duration-300">
+        <div class="w-16 h-16 bg-white/20 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-gem text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Luxury</h3>
+        <p class="text-purple-100 text-sm">Premium experiences</p>
+      </div>
+    </div>
+    
+    <div class="text-center mt-12">
+      <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow">
+        View All Categories
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Tour Types Section -->
+<section id="tour-types" class="py-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold font-heading mb-6 animate-fade-in">
+        Tour <span class="text-blue-400">Types</span>
+      </h2>
+      <p class="text-xl text-slate-300 animate-fade-in stagger-1">
+        Perfect tour type for your travel group
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+      <!-- Solo Tours -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-lg p-6 text-center hover-lift animate-fade-in stagger-1 cursor-pointer border border-slate-700/30 transition-all duration-300">
+        <div class="w-16 h-16 bg-cyan-600 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-user text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Solo Tours</h3>
+        <p class="text-slate-300 text-sm">Independent travel experiences</p>
+      </div>
+
+      <!-- Couple Tours -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-lg p-6 text-center hover-lift animate-fade-in stagger-2 cursor-pointer border border-slate-700/30 transition-all duration-300">
+        <div class="w-16 h-16 bg-pink-600 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-heart text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Couple Tours</h3>
+        <p class="text-slate-300 text-sm">Romantic getaways for two</p>
+      </div>
+
+      <!-- Family Tours -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-lg p-6 text-center hover-lift animate-fade-in stagger-3 cursor-pointer border border-slate-700/30 transition-all duration-300">
+        <div class="w-16 h-16 bg-green-600 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-users text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Family Tours</h3>
+        <p class="text-slate-300 text-sm">Fun adventures for all ages</p>
+      </div>
+
+      <!-- Group Tours -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-lg p-6 text-center hover-lift animate-fade-in stagger-4 cursor-pointer border border-slate-700/30 transition-all duration-300">
+        <div class="w-16 h-16 bg-amber-600 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-user-friends text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Group Tours</h3>
+        <p class="text-slate-300 text-sm">Perfect for friends & colleagues</p>
+      </div>
+
+      <!-- Corporate Tours -->
+      <div class="bg-slate-800/50 backdrop-blur-sm rounded-lg p-6 text-center hover-lift animate-fade-in stagger-5 cursor-pointer border border-slate-700/30 transition-all duration-300">
+        <div class="w-16 h-16 bg-indigo-600 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <i class="fas fa-building text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Corporate Tours</h3>
+        <p class="text-slate-300 text-sm">Team building & retreats</p>
+      </div>
+    </div>
+    
+    <div class="text-center mt-12">
+      <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow">
+        View All Types
+      </button>
+    </div>
+  </div>
+</section>    <!-- About Section -->
     <section id="about" class="py-20 bg-slate-900/50">
       <div class="max-w-6xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -1459,325 +1344,6 @@
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer id="contact" class="bg-slate-900 border-t border-slate-800 py-16">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          <div class="col-span-1 md:col-span-2">
-            <div class="flex items-center gap-3 mb-4">
-              <div
-                class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center"
-              >
-                <i class="fas fa-compass text-white"></i>
-              </div>
-              <span
-                class="text-white text-xl font-bold font-heading tracking-wide"
-                >TourDibo</span
-              >
-            </div>
-            <p class="text-slate-400 mb-6 max-w-md">
-              Creating unforgettable travel experiences since 2025. Explore the
-              country with confidence and discover your next adventure with
-              TourDibo.
-            </p>
-            <div class="flex gap-4">
-              <a
-                href="#"
-                class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition"
-              >
-                <i class="fab fa-facebook text-white"></i>
-              </a>
-              <a
-                href="#"
-                class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition"
-              >
-                <i class="fab fa-twitter text-white"></i>
-              </a>
-              <a
-                href="#"
-                class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition"
-              >
-                <i class="fab fa-instagram text-white"></i>
-              </a>
-              <a
-                href="#"
-                class="w-10 h-10 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition"
-              >
-                <i class="fab fa-youtube text-white"></i>
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <h3 class="text-white font-semibold mb-4">Quick Links</h3>
-            <ul class="space-y-2">
-              <li>
-                <a
-                  href="#home"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >Home</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#tours"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >Tours</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#about"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >About Us</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >Contact</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="text-white font-semibold mb-4">Support</h3>
-            <ul class="space-y-2">
-              <li>
-                <a
-                  href="#"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >Help Center</a
-                >
-              </li>
-              <li>
-                <a
-                  href="{% url "privacy-policy" %}"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >Privacy Policy</a
-                >
-              </li>
-              <li>
-                <a
-                  href="{% url "terms-of-service" %}"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >Terms of Service</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >Booking Policy</a
-                >
-              </li>
-              <li>
-                <a
-                  href="#"
-                  class="text-slate-400 hover:text-blue-400 transition"
-                  >Refunds</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div
-          class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center"
-        >
-          <p class="text-slate-400 text-sm">
-            © 2024 TourDibo. All rights reserved.
-          </p>
-          <p class="text-slate-400 text-sm mt-2 md:mt-0">
-            Made with <span class="text-red-500">♥</span> for adventurers
-            countrywide
-          </p>
-        </div>
-      </div>
-    </footer>
-
-    <!-- ============================================
-         LOGIN/SIGNUP MODAL POPUP
-         ============================================ -->
-    <!-- 
-        MODAL STRUCTURE:
-        - Overlay: Full screen with blur background
-        - Content: Centered modal with login/signup forms
-        - Toggle: Switch between login and signup forms
-        - Forms: Email/password inputs with validation ready
-        - Social: Google/Facebook login options
-        
-        FUNCTIONALITY:
-        - Triggered by clicking Login button in navbar
-        - Also triggered by disabled action buttons (Register Tour, Save, etc.)
-        - Managed by JavaScript initializeModal() function
-        - Includes close functionality (X button, ESC key, click outside)
-        - Page scroll is locked when modal is open
-        - Background content is blurred when modal is active
-    -->
-    <div id="loginModal" class="modal-overlay hidden">
-      <!-- Modal Content Container -->
-      <div
-        class="modal-content bg-slate-800 rounded-xl p-6 max-w-md w-full mx-4"
-      >
-        <!-- Modal Header with Title and Close Button -->
-        <div class="flex justify-between items-center mb-6">
-          <h3 class="text-xl font-bold text-white">Welcome to TourDibo</h3>
-          <!-- Close Modal Button -->
-          <button
-            id="closeModal"
-            class="text-slate-400 hover:text-white transition"
-          >
-            <i class="fas fa-times text-xl"></i>
-          </button>
-        </div>
-
-        <!-- Login/Signup Toggle Buttons -->
-        <div class="flex bg-slate-900 rounded-lg p-1 mb-6">
-          <!-- Login Tab (Active by default) -->
-          <button
-            id="loginTab"
-            class="flex-1 py-2 px-4 rounded-md bg-blue-600 text-white transition font-semibold"
-          >
-            Login
-          </button>
-          <!-- Signup Tab -->
-          <button
-            id="signupTab"
-            class="flex-1 py-2 px-4 rounded-md text-slate-400 hover:text-white transition font-semibold"
-          >
-            Sign Up
-          </button>
-        </div>
-
-        <!-- Login Form (Visible by default) -->
-        <form id="loginForm" class="space-y-4" method="post" action="{% url 'dashboard-login' %}">
-          {% csrf_token %}
-          <div>
-            <label class="block text-slate-300 mb-2 font-medium">Username</label>
-            <input
-              type="text"
-              name="username"
-              required
-              class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition"
-              placeholder="Enter your username"
-            />
-          </div>
-          <div>
-            <label class="block text-slate-300 mb-2 font-medium"
-              >Password</label
-            >
-            <input
-              type="password"
-              name="password"
-              required
-              class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition"
-              placeholder="Enter your password"
-            />
-          </div>
-          <div class="flex items-center justify-between text-sm">
-            <label class="flex items-center text-slate-400">
-              <input type="checkbox" class="mr-2 accent-blue-600" />
-              Remember me
-            </label>
-            <a href="#" class="text-blue-400 hover:text-blue-300 transition"
-              >Forgot password?</a
-            >
-          </div>
-          <button
-            type="submit"
-            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition hover-glow"
-          >
-            <i class="fas fa-sign-in-alt mr-2"></i>Sign In
-          </button>
-        </form>
-
-        <!-- Signup Form (Initially Hidden) -->
-        <form id="signupForm" class="space-y-4 hidden">
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <label class="block text-slate-300 mb-2 font-medium"
-                >First Name</label
-              >
-              <input
-                type="text"
-                class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition"
-                placeholder="John"
-              />
-            </div>
-            <div>
-              <label class="block text-slate-300 mb-2 font-medium"
-                >Last Name</label
-              >
-              <input
-                type="text"
-                class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition"
-                placeholder="Doe"
-              />
-            </div>
-          </div>
-          <div>
-            <label class="block text-slate-300 mb-2 font-medium">Email</label>
-            <input
-              type="email"
-              class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition"
-              placeholder="john@example.com"
-            />
-          </div>
-          <div>
-            <label class="block text-slate-300 mb-2 font-medium"
-              >Password</label
-            >
-            <input
-              type="password"
-              class="w-full bg-slate-900 text-white p-3 rounded-lg border border-slate-700 focus:border-blue-500 focus:outline-none transition"
-              placeholder="Create a password"
-            />
-          </div>
-          <div>
-            <label class="flex items-center text-slate-400 text-sm">
-              <input type="checkbox" class="mr-2 accent-blue-600" />
-              <p>I agree to the </p> 
-              <span class="m-[5px]">
-                <a href="{% url "terms-of-service" %}" class="text-blue-400 hover:text-blue-300 transition"
-                > Terms of Service </a
-              ></span>and 
-              <span class="m-[5px]"><a href="{% url "privacy-policy" %}" class="text-blue-400 hover:text-blue-300 transition"
-                > Privacy Policy </a
-              ></span>              
-            </label>
-          </div>
-          <button
-            type="submit"
-            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition hover-glow"
-          >
-            Create Account
-          </button>
-        </form>
-
-        <!-- Social Login -->
-        <div class="mt-6 pt-6 border-t border-slate-700">
-          <p class="text-center text-slate-400 mb-4">Or continue with</p>
-          <div class="grid grid-cols-2 gap-3">
-            <button
-              class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-700 text-white py-2 px-4 rounded-lg transition"
-            >
-              <i class="fab fa-google text-red-400"></i>
-              Google
-            </button>
-            <button
-              class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-700 text-white py-2 px-4 rounded-lg transition"
-            >
-              <i class="fab fa-facebook text-blue-400"></i>
-              Facebook
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- ============================================
          JAVASCRIPT FUNCTIONALITY
          ============================================ -->
@@ -1800,7 +1366,7 @@
 
         // Check for login parameter in URL and auto-open modal
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('login') === 'true') {
+        if (urlParams.get("login") === "true") {
           // Small delay to ensure modal is initialized
           setTimeout(() => {
             const loginModal = document.getElementById("loginModal");
@@ -1809,7 +1375,11 @@
               loginModal.classList.add("show");
               document.body.style.overflow = "hidden";
               // Clean up URL without page reload
-              window.history.replaceState({}, document.title, window.location.pathname);
+              window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+              );
             }
           }, 100);
         }
@@ -2157,7 +1727,7 @@
 
           // Form submissions - Login form now submits to Django
           // No preventDefault needed - let the form submit naturally to Django login endpoint
-          
+
           signupForm.addEventListener("submit", (e) => {
             e.preventDefault();
             alert("Signup functionality would be implemented here!");
@@ -2204,5 +1774,9 @@
         });
       }
     </script>
+    {% comment %}
   </body>
+  {% endcomment %}
 </html>
+
+{% endblock %}
