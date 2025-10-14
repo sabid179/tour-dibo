@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Account - TourDibo{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        min-height: calc(100vh - 4rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+    }
+    
+    .auth-card {
+        backdrop-filter: blur(16px);
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    
+    .input-glow:focus {
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 0 20px rgba(59, 130, 246, 0.2);
+    }
+    
+    .password-strength {
+        height: 4px;
+        background: rgba(148, 163, 184, 0.2);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 8px;
+    }
+    
+    .password-strength-bar {
+        height: 100%;
+        transition: all 0.3s ease;
+        width: 0%;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="w-full max-w-2xl">
+        <!-- Auth Card -->
+        <div class="auth-card rounded-2xl shadow-2xl p-8 animate-fade-in">
+            <!-- Logo & Title -->
+            <div class="text-center mb-8">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-compass text-white text-2xl"></i>
+                    </div>
+                    <span class="text-white text-3xl font-bold font-heading tracking-wide">TourDibo</span>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Create Your Account</h2>
+                <p class="text-slate-400">Join TourDibo and start your adventure today</p>
+            </div>
+
+            <!-- Error Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg {% if message.tags == 'error' %}bg-red-500/10 border border-red-500/20 text-red-400{% else %}bg-blue-500/10 border border-blue-500/20 text-blue-400{% endif %}">
+                    <i class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %} mr-2"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Sign Up Form -->
+            <form method="POST" class="space-y-5">
+                {% csrf_token %}
+                
+                <!-- Name Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-300 mb-2">
+                            <i class="fas fa-user mr-2 text-blue-400"></i>Full Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            required
+                            class="w-full bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 input-glow"
+                            placeholder="Enter your full name"
+                        />
+                    </div>
+                    
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-slate-300 mb-2">
+                            <i class="fas fa-at mr-2 text-blue-400"></i>Username
+                        </label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            required
+                            class="w-full bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 input-glow"
+                            placeholder="Choose a username"
+                        />
+                    </div>
+                </div>
+
+                <!-- Email & Phone -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-300 mb-2">
+                            <i class="fas fa-envelope mr-2 text-blue-400"></i>Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            class="w-full bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 input-glow"
+                            placeholder="your.email@example.com"
+                        />
+                    </div>
+                    
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">
+                            <i class="fas fa-phone mr-2 text-blue-400"></i>Phone
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            required
+                            class="w-full bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 input-glow"
+                            placeholder="+880 1XXX-XXXXXX"
+                        />
+                    </div>
+                </div>
+
+                <!-- Password Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-slate-300 mb-2">
+                            <i class="fas fa-lock mr-2 text-blue-400"></i>Password
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                required
+                                onkeyup="checkPasswordStrength()"
+                                class="w-full bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 input-glow"
+                                placeholder="Create a strong password"
+                            />
+                            <button 
+                                type="button"
+                                onclick="togglePassword('password', 'toggleIcon1')"
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors"
+                            >
+                                <i class="fas fa-eye" id="toggleIcon1"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="strengthBar"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1" id="strengthText">Password strength</p>
+                    </div>
+                    
+                    <div>
+                        <label for="confirm_password" class="block text-sm font-medium text-slate-300 mb-2">
+                            <i class="fas fa-lock mr-2 text-blue-400"></i>Confirm Password
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="confirm_password" 
+                                name="confirm_password" 
+                                required
+                                class="w-full bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 input-glow"
+                                placeholder="Confirm your password"
+                            />
+                            <button 
+                                type="button"
+                                onclick="togglePassword('confirm_password', 'toggleIcon2')"
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-blue-400 transition-colors"
+                            >
+                                <i class="fas fa-eye" id="toggleIcon2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="flex items-start">
+                    <input type="checkbox" name="terms" id="terms" required class="w-4 h-4 mt-1 text-blue-600 bg-slate-800 border-slate-700 rounded focus:ring-blue-500 focus:ring-2">
+                    <label for="terms" class="ml-2 text-sm text-slate-400">
+                        I agree to the 
+                        <a href="{% url 'terms-of-service' %}" class="text-blue-400 hover:text-blue-300">Terms of Service</a> 
+                        and 
+                        <a href="{% url 'privacy-policy' %}" class="text-blue-400 hover:text-blue-300">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <!-- Create Account Button -->
+                <button 
+                    type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-all duration-300 transform hover:scale-105 hover-glow"
+                >
+                    <i class="fas fa-user-plus mr-2"></i>Create Account
+                </button>
+
+                {% comment %} <!-- Divider -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-slate-700"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-slate-800 text-slate-400">Or sign up with</span>
+                    </div>
+                </div>
+
+                <!-- Social Signup Buttons -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button 
+                        type="button"
+                        class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-lg transition-all duration-300 border border-slate-700"
+                    >
+                        <i class="fab fa-google text-red-400"></i>
+                        <span>Google</span>
+                    </button>
+                    <button 
+                        type="button"
+                        class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-lg transition-all duration-300 border border-slate-700"
+                    >
+                        <i class="fab fa-facebook text-blue-400"></i>
+                        <span>Facebook</span>
+                    </button>
+                </div>
+            </form> {% endcomment %}
+
+            <!-- Sign In Link -->
+            <div class="mt-6 text-center">
+                <p class="text-slate-400">
+                    Already have an account? 
+                    <a href="{% url 'sign-in' %}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors">
+                        Sign In
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword(inputId, iconId) {
+        const passwordInput = document.getElementById(inputId);
+        const toggleIcon = document.getElementById(iconId);
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
+        }
+    }
+    
+    function checkPasswordStrength() {
+        const password = document.getElementById('password').value;
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        
+        let strength = 0;
+        if (password.length >= 8) strength++;
+        if (password.match(/[a-z]+/)) strength++;
+        if (password.match(/[A-Z]+/)) strength++;
+        if (password.match(/[0-9]+/)) strength++;
+        if (password.match(/[$@#&!]+/)) strength++;
+        
+        switch(strength) {
+            case 0:
+            case 1:
+                strengthBar.style.width = '20%';
+                strengthBar.style.background = '#ef4444';
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#ef4444';
+                break;
+            case 2:
+                strengthBar.style.width = '40%';
+                strengthBar.style.background = '#f59e0b';
+                strengthText.textContent = 'Fair password';
+                strengthText.style.color = '#f59e0b';
+                break;
+            case 3:
+                strengthBar.style.width = '60%';
+                strengthBar.style.background = '#eab308';
+                strengthText.textContent = 'Good password';
+                strengthText.style.color = '#eab308';
+                break;
+            case 4:
+                strengthBar.style.width = '80%';
+                strengthBar.style.background = '#22c55e';
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#22c55e';
+                break;
+            case 5:
+                strengthBar.style.width = '100%';
+                strengthBar.style.background = '#10b981';
+                strengthText.textContent = 'Very strong password';
+                strengthText.style.color = '#10b981';
+                break;
+        }
+    }
+</script>
+{% endblock %}

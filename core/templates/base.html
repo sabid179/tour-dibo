@@ -40,10 +40,22 @@
 					<span class="text-white text-xl font-bold font-heading tracking-wide">TourDibo</span>
 				</div>
 				<div class="hidden md:flex gap-8">
-					<a href="{% url 'homepage' %}" class="text-slate-200">Home</a>
-					<a href="{% url 'tours:tour-page' %}" class="text-slate-200">Tours</a>
-					<a href="{% url 'about-us' %}" class="text-slate-200">About Us</a>
-					<a href="{% url 'contact' %}" class="text-slate-200">Contact</a>
+					{% if request.is_authenticated %}
+						{% if request.user_data.role == 'admin' %}
+							<a href="{% url 'admin-dashboard' %}" class="text-slate-200">Admin Dashboard</a>
+						{% elif request.user_data.role == 'tourist' %}
+							<a href="{% url 'tourist-dashboard' %}" class="text-slate-200">Dashboard</a>
+						{% elif request.user_data.role == 'guide' %}
+							<a href="{% url 'guide-dashboard' %}" class="text-slate-200">Guide Dashboard</a>
+						{% else %}
+							<a href="{% url 'homepage' %}" class="text-slate-200">Home</a>
+						{% endif %}
+					{% else %}
+						<a href="{% url 'homepage' %}" class="text-slate-200">Home</a>
+					{% endif %}
+						<a href="{% url 'tours:tour-page' %}" class="text-slate-200">Tours</a>
+						<a href="{% url 'about-us' %}" class="text-slate-200">About Us</a>
+						<a href="{% url 'contact' %}" class="text-slate-200">Contact</a>
 				</div>
 				<div class="hidden lg:flex items-center">
 					<div class="relative">
@@ -57,9 +69,12 @@
 					<button id="mobileSearchBtn" class="lg:hidden text-slate-200">
 						<i class="fas fa-search text-xl"></i>
 					</button>
-					<button id="signUpBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300">Sign Up</button>
-					<button id="loginBtn" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300">Login</button>
-
+					{% if request.is_authenticated %}
+						<button id="logoutBtn" class="bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors duration-300">Logout</button>
+					{% else %}
+						<button id="signUpBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300">Sign Up</button>
+						<button id="loginBtn" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300">Login</button>
+					{% endif %}
 				</div>
 			</div>
 		</nav>

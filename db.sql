@@ -314,16 +314,6 @@ create table support_requests (
   constraint fk_support_requests_tours foreign key (tour_id) references tours(id)
 );
 
-create table login_sessions (
-  id int auto_increment,
-  user_id int not null,
-  login_time timestamp default current_timestamp,
-  logout_time timestamp null,
-  device_info varchar(255),
-  constraint pk_login_sessions primary key (id),
-  constraint fk_login_sessions_users foreign key (user_id) references users(id)
-);
-
 create table tokens (
   id int auto_increment,
   user_id int not null,

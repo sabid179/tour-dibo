@@ -8,7 +8,11 @@ urlpatterns = [
     path('profile/', views.ProfileView.as_view(), name='profile'),
     path('privacy-policy/', views.PrivacyPolicyView.as_view(), name='privacy-policy'),
     path('terms-of-service/', views.TermsOfServiceView.as_view(), name='terms-of-service'),
-    path('cookie-policy/', views.CookiePolicyView.as_view(), name='cookie-policy'),
     path('booking-policy/', views.BookingPolicyView.as_view(), name='booking-policy'),
     path('refunds/', views.RefundsView.as_view(), name='refunds'),
+    path('404/', views.Error404View.as_view(), name='404'),
+    
+    # Test URLs (for development only)
+    path('test-login/', views.TestLoginView.as_view(), name='test-login'),
+    path('test-logout/', views.TestLogoutView.as_view(), name='test-logout'),
 ]

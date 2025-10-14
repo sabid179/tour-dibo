@@ -2,5 +2,5 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # Tourist URLs will be added here
+    path('dashboard/', views.TouristDashboard.as_view(), name='tourist-dashboard'),
 ]

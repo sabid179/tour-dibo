@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Delete Account - TourDibo{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        min-height: calc(100vh - 4rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+    }
+    
+    .auth-card {
+        backdrop-filter: blur(16px);
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    
+    .input-glow:focus {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1), 0 0 20px rgba(239, 68, 68, 0.2);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="w-full max-w-md">
+        <!-- Auth Card -->
+        <div class="auth-card rounded-2xl shadow-2xl p-8 animate-fade-in border-red-500/20">
+            <!-- Warning Icon -->
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-red-600/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-400 text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Delete Account</h2>
+                <p class="text-slate-400">This action cannot be undone. Please be certain.</p>
+            </div>
+
+            <!-- Warning Message -->
+            <div class="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/20">
+                <p class="text-red-400 text-sm mb-3">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <strong>Warning:</strong> Deleting your account will:
+                </p>
+                <ul class="space-y-2 text-xs text-red-300 ml-6">
+                    <li><i class="fas fa-times-circle mr-2"></i>Permanently delete all your personal data</li>
+                    <li><i class="fas fa-times-circle mr-2"></i>Cancel all your tour bookings</li>
+                    <li><i class="fas fa-times-circle mr-2"></i>Remove your loyalty points{% if request.user_data %} ({{ request.user_data.loyalty_points }} points){% endif %}</li>
+                    <li><i class="fas fa-times-circle mr-2"></i>Delete all your messages and reviews</li>
+                    <li><i class="fas fa-times-circle mr-2"></i>This action is <strong>irreversible</strong></li>
+                </ul>
+            </div>
+
+            <!-- Error Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400">
+                    <i class="fas fa-exclamation-circle mr-2"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Delete Account Form -->
+            <form method="POST" class="space-y-5" onsubmit="return confirmDelete()">
+                {% csrf_token %}
+                
+                <!-- Password Confirmation -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-300 mb-2">
+                        <i class="fas fa-lock mr-2 text-red-400"></i>Confirm Your Password
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required
+                            class="w-full bg-slate-800/50 border border-red-700/50 text-white placeholder-slate-500 px-4 py-3 rounded-lg focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/20 transition-all duration-300 input-glow"
+                            placeholder="Enter your password to confirm"
+                        />
+                        <button 
+                            type="button"
+                            onclick="togglePassword()"
+                            class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-red-400 transition-colors"
+                        >
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Confirmation Checkbox -->
+                <div class="flex items-start">
+                    <input 
+                        type="checkbox" 
+                        name="confirm_delete" 
+                        id="confirm_delete" 
+                        required 
+                        class="w-4 h-4 mt-1 text-red-600 bg-slate-800 border-red-700 rounded focus:ring-red-500 focus:ring-2"
+                    >
+                    <label for="confirm_delete" class="ml-2 text-sm text-slate-400">
+                        I understand that this action is permanent and cannot be reversed. I want to delete my account and all associated data.
+                    </label>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col gap-4 pt-4">
+                    <button 
+                        type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded-lg transition-all duration-300 transform hover:scale-105"
+                    >
+                        <i class="fas fa-trash mr-2"></i>Yes, Delete My Account
+                    </button>
+                    <a 
+                        href="{% url 'profile' %}"
+                        class="text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-lg transition-all duration-300 border border-slate-700"
+                    >
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+
+            <!-- Additional Help -->
+            <div class="mt-6 text-center">
+                <p class="text-sm text-slate-400 mb-2">Need help or have concerns?</p>
+                <a href="{% url 'contact' %}" class="text-blue-400 hover:text-blue-300 transition-colors text-sm">
+                    <i class="fas fa-headset mr-1"></i>Contact Support
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('toggleIcon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
+        }
+    }
+    
+    function confirmDelete() {
+        return confirm('Are you absolutely sure you want to delete your account? This action cannot be undone!');
+    }
+</script>
+{% endblock %}

@@ -37,6 +37,10 @@ INSTALLED_APPS = [
     
 ]
 
+SESSION_ENGINE = 'django.contrib.sessions.backends.cache'  # Memory-based (no database needed)
+SESSION_COOKIE_AGE = 1209600  # 2 weeks
+SESSION_COOKIE_HTTPONLY = True
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -45,6 +49,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "core.middleware.AuthMiddleware",
 ]
 
 ROOT_URLCONF = "tourdibo.urls"
