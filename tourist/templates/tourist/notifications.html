@@ -1,440 +1,332 @@
-{% extends "base.html" %}
+{% extends 'tourist/tourist-dashboard-base.html' %}
 {% load static %}
 
-{% block title %}Notifications - Tourist Dashboard{% endblock %}
+{% block title %}Notifications - TourDibo{% endblock %}
 
-{% block content %}
-<div class="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50">
-    <!-- Sidebar -->
-    <div id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform -translate-x-full transition-transform duration-300 ease-in-out lg:translate-x-0">
-        <div class="flex items-center justify-between h-16 px-6 bg-gradient-to-r from-purple-600 to-blue-600">
-            <div class="text-white font-bold text-xl">Tourist Panel</div>
-            <button id="closeSidebar" class="text-white lg:hidden">
-                <i class="fas fa-times"></i>
+{% block tourist_content %}
+<div class="max-w-7xl mx-auto px-12">
+    <!-- Header Section -->
+    <div class="mb-2">
+        <div class="flex items-center justify-between mb-3">
+            <div>
+                <h1 class="text-3xl font-bold text-white font-heading">Notifications</h1>
+                <p class="text-slate-400 mt-1">Stay updated with your tours and activities</p>
+            </div>
+            <button id="markAllReadBtn" class="flex items-center gap-2 bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg px-4 py-2 hover:bg-slate-800/70 transition text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Mark All Read
             </button>
         </div>
-        
-        <nav class="mt-6">
-            <!-- Dashboard -->
-            <a href="{% url 'user_dashboard' %}" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-home mr-3"></i>
-                Dashboard
-            </a>
-            
-            <!-- Tour Access & Registration -->
-            <div class="px-6 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Tour Access</div>
-            <a href="{% url 'tourist_tours' %}" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-map-marked-alt mr-3"></i>
-                My Tours
-            </a>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-search mr-3"></i>
-                Browse Tours
-            </a>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-user-plus mr-3"></i>
-                Registration
-            </a>
-            
-            <!-- Communication -->
-            <div class="px-6 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide mt-4">Communication</div>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-comments mr-3"></i>
-                Messages
-            </a>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-users mr-3"></i>
-                Group Chat
-            </a>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 bg-purple-50 text-purple-600 border-r-2 border-purple-600">
-                <i class="fas fa-bell mr-3"></i>
-                Notifications
-            </a>
-            
-            <!-- Points & Loyalty -->
-            <div class="px-6 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide mt-4">Points & Loyalty</div>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-star mr-3"></i>
-                Loyalty Points
-            </a>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-gift mr-3"></i>
-                Rewards
-            </a>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-trophy mr-3"></i>
-                Achievements
-            </a>
-            
-            <!-- Tools -->
-            <div class="px-6 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide mt-4">Tools</div>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-exclamation-triangle mr-3"></i>
-                Emergency
-            </a>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-cloud-sun mr-3"></i>
-                Weather
-            </a>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-calendar mr-3"></i>
-                Calendar
-            </a>
-            
-            <!-- Account -->
-            <div class="px-6 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide mt-4">Account</div>
-            <a href="#" class="flex items-center px-6 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
-                <i class="fas fa-user mr-3"></i>
-                Profile
-            </a>
-            <a href="{% url 'logout' %}" class="flex items-center px-6 py-3 text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
-                <i class="fas fa-sign-out-alt mr-3"></i>
-                Logout
-            </a>
-        </nav>
     </div>
 
-    <!-- Main Content -->
-    <div class="lg:ml-64">
-        <!-- Header -->
-        <header class="bg-white shadow-sm border-b">
-            <div class="flex items-center justify-between h-16 px-6">
-                <div class="flex items-center">
-                    <button id="menuButton" class="text-gray-500 lg:hidden">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                    <h1 class="text-2xl font-bold text-gray-800 ml-4 lg:ml-0">Notifications</h1>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <button class="text-purple-600 hover:text-purple-700 font-medium">
-                        <i class="fas fa-check-double mr-2"></i>
-                        Mark All Read
-                    </button>
-                    <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
-                        <span class="text-white font-medium">{{ user.first_name.0|default:'U' }}</span>
-                    </div>
-                </div>
+    <!-- Filter Bar -->
+    <div class="flex items-center gap-3 mb-6">
+        <button class="filter-btn px-6 py-2 bg-purple-600/20 text-purple-400 rounded-lg font-medium transition-colors duration-200 hover:bg-purple-600/30">
+            All
+        </button>
+        <button class="filter-btn px-6 py-2 bg-transparent text-slate-400 rounded-lg font-medium hover:bg-slate-800/50 hover:text-slate-300 transition-colors duration-200">
+            Unread
+        </button>
+        <button class="filter-btn px-6 py-2 bg-transparent text-slate-400 rounded-lg font-medium hover:bg-slate-800/50 hover:text-slate-300 transition-colors duration-200">
+            Admin
+        </button>
+    </div>
+
+    <!-- Notifications List -->
+    <div class="space-y-4">
+        <!-- Unread Tour Update -->
+        <a href="#" class="notification-card unread block bg-slate-800/50 backdrop-blur-md border-l-4 border-l-blue-500 border border-slate-700/30 rounded-lg hover:bg-slate-800/70 transition relative cursor-pointer">
+            <div class="absolute top-4 right-4">
+                <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
             </div>
-        </header>
-
-        <!-- Main Content Area -->
-        <main class="p-6">
-            <!-- Filter Bar -->
-            <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-4">
-                        <button class="px-4 py-2 bg-purple-600 text-white rounded-lg font-medium">All</button>
-                        <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Unread</button>
-                        <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Tours</button>
-                        <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Messages</button>
-                        <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">System</button>
+            <div class="p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-map-marked-alt text-blue-400 text-xl"></i>
                     </div>
-                    <button class="text-gray-500 hover:text-red-600">
-                        <i class="fas fa-trash mr-2"></i>
-                        Clear All
-                    </button>
-                </div>
-            </div>
-
-            <!-- Notifications List -->
-            <div class="space-y-4">
-                <!-- Unread Tour Update -->
-                <div class="bg-white rounded-lg shadow-sm border-l-4 border-blue-500 hover:shadow-md transition-shadow">
-                    <div class="p-6">
-                        <div class="flex items-start justify-between">
-                            <div class="flex items-start space-x-4">
-                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
-                                    <i class="fas fa-map-marked-alt text-white"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center space-x-2 mb-1">
-                                        <h3 class="font-medium text-gray-900">Tour Update: Mountain Adventure Trek</h3>
-                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">New</span>
-                                    </div>
-                                    <p class="text-gray-600 mb-3">Meeting point has been changed to Base Camp Alpha. Please check your tour details for the updated location and time.</p>
-                                    <div class="flex items-center text-sm text-gray-500">
-                                        <i class="fas fa-clock mr-1"></i>
-                                        2 minutes ago
-                                        <span class="mx-2">•</span>
-                                        <i class="fas fa-user mr-1"></i>
-                                        John Smith (Guide)
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <button class="text-gray-400 hover:text-gray-600">
-                                    <i class="fas fa-eye"></i>
-                                </button>
-                                <button class="text-gray-400 hover:text-red-600">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="font-semibold text-white">Tour Update: Mountain Adventure Trek</h3>
+                            <span class="bg-blue-600/20 text-blue-400 text-xs px-2 py-1 rounded-full">New</span>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Message Notification -->
-                <div class="bg-white rounded-lg shadow-sm border-l-4 border-green-500 hover:shadow-md transition-shadow">
-                    <div class="p-6">
-                        <div class="flex items-start justify-between">
-                            <div class="flex items-start space-x-4">
-                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
-                                    <i class="fas fa-comments text-white"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center space-x-2 mb-1">
-                                        <h3 class="font-medium text-gray-900">New Message from John Smith</h3>
-                                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Message</span>
-                                    </div>
-                                    <p class="text-gray-600 mb-3">"We'll meet at the base camp at 6 AM tomorrow. The weather looks perfect for hiking! 🏔️"</p>
-                                    <div class="flex items-center text-sm text-gray-500">
-                                        <i class="fas fa-clock mr-1"></i>
-                                        15 minutes ago
-                                        <span class="mx-2">•</span>
-                                        <i class="fas fa-map-marked-alt mr-1"></i>
-                                        Mountain Adventure Trek
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <button class="bg-green-500 text-white px-3 py-1 rounded text-sm hover:bg-green-600">
-                                    Reply
-                                </button>
-                                <button class="text-gray-400 hover:text-red-600">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Points Earned -->
-                <div class="bg-white rounded-lg shadow-sm border-l-4 border-yellow-500 hover:shadow-md transition-shadow">
-                    <div class="p-6">
-                        <div class="flex items-start justify-between">
-                            <div class="flex items-start space-x-4">
-                                <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center">
-                                    <i class="fas fa-star text-white"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center space-x-2 mb-1">
-                                        <h3 class="font-medium text-gray-900">Loyalty Points Earned!</h3>
-                                        <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Reward</span>
-                                    </div>
-                                    <p class="text-gray-600 mb-3">Congratulations! You've earned 50 loyalty points for completing the Historic Paris Explorer tour. Total points: 350</p>
-                                    <div class="flex items-center text-sm text-gray-500">
-                                        <i class="fas fa-clock mr-1"></i>
-                                        1 hour ago
-                                        <span class="mx-2">•</span>
-                                        <i class="fas fa-gift mr-1"></i>
-                                        Loyalty Program
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <button class="bg-yellow-500 text-white px-3 py-1 rounded text-sm hover:bg-yellow-600">
-                                    View Points
-                                </button>
-                                <button class="text-gray-400 hover:text-red-600">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- System Notification -->
-                <div class="bg-white rounded-lg shadow-sm border-l-4 border-purple-500 hover:shadow-md transition-shadow opacity-75">
-                    <div class="p-6">
-                        <div class="flex items-start justify-between">
-                            <div class="flex items-start space-x-4">
-                                <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
-                                    <i class="fas fa-cog text-white"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center space-x-2 mb-1">
-                                        <h3 class="font-medium text-gray-900">Profile Updated Successfully</h3>
-                                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">System</span>
-                                    </div>
-                                    <p class="text-gray-600 mb-3">Your profile information has been updated successfully. All changes are now active.</p>
-                                    <div class="flex items-center text-sm text-gray-500">
-                                        <i class="fas fa-clock mr-1"></i>
-                                        3 hours ago
-                                        <span class="mx-2">•</span>
-                                        <i class="fas fa-shield-alt mr-1"></i>
-                                        Account Security
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <span class="text-green-600">
-                                    <i class="fas fa-check-circle"></i>
-                                </span>
-                                <button class="text-gray-400 hover:text-red-600">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Weather Alert -->
-                <div class="bg-white rounded-lg shadow-sm border-l-4 border-orange-500 hover:shadow-md transition-shadow opacity-75">
-                    <div class="p-6">
-                        <div class="flex items-start justify-between">
-                            <div class="flex items-start space-x-4">
-                                <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center">
-                                    <i class="fas fa-cloud-rain text-white"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center space-x-2 mb-1">
-                                        <h3 class="font-medium text-gray-900">Weather Alert: Tropical Beach Getaway</h3>
-                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full">Weather</span>
-                                    </div>
-                                    <p class="text-gray-600 mb-3">Light rain expected on January 12th. Your guide recommends bringing a light raincoat. The tour will continue as planned.</p>
-                                    <div class="flex items-center text-sm text-gray-500">
-                                        <i class="fas fa-clock mr-1"></i>
-                                        5 hours ago
-                                        <span class="mx-2">•</span>
-                                        <i class="fas fa-cloud-sun mr-1"></i>
-                                        Weather Service
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <span class="text-green-600">
-                                    <i class="fas fa-check-circle"></i>
-                                </span>
-                                <button class="text-gray-400 hover:text-red-600">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Achievement Unlocked -->
-                <div class="bg-white rounded-lg shadow-sm border-l-4 border-indigo-500 hover:shadow-md transition-shadow opacity-75">
-                    <div class="p-6">
-                        <div class="flex items-start justify-between">
-                            <div class="flex items-start space-x-4">
-                                <div class="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center">
-                                    <i class="fas fa-trophy text-white"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center space-x-2 mb-1">
-                                        <h3 class="font-medium text-gray-900">Achievement Unlocked: Explorer Badge</h3>
-                                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded-full">Achievement</span>
-                                    </div>
-                                    <p class="text-gray-600 mb-3">🎉 Congratulations! You've completed your 5th tour and earned the Explorer Badge. Keep exploring to unlock more achievements!</p>
-                                    <div class="flex items-center text-sm text-gray-500">
-                                        <i class="fas fa-clock mr-1"></i>
-                                        1 day ago
-                                        <span class="mx-2">•</span>
-                                        <i class="fas fa-medal mr-1"></i>
-                                        Achievement System
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <button class="bg-indigo-500 text-white px-3 py-1 rounded text-sm hover:bg-indigo-600">
-                                    View Badge
-                                </button>
-                                <button class="text-gray-400 hover:text-red-600">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
+                        <p class="text-slate-400 mb-3 text-sm">Meeting point has been changed to Base Camp Alpha. Please check your tour details for the updated location and time.</p>
+                        <div class="flex items-center text-xs text-slate-500">
+                            <i class="fas fa-clock mr-1.5"></i>
+                            2 minutes ago
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-user mr-1.5"></i>
+                            John Smith (Guide)
                         </div>
                     </div>
                 </div>
             </div>
+        </a>
 
-            <!-- Load More -->
-            <div class="text-center mt-8">
-                <button class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
-                    <i class="fas fa-chevron-down mr-2"></i>
-                    Load More Notifications
-                </button>
+        <!-- Message Notification (Unread) -->
+        <a href="#" class="notification-card unread block bg-slate-800/50 backdrop-blur-md border-l-4 border-l-green-500 border border-slate-700/30 rounded-lg hover:bg-slate-800/70 transition relative cursor-pointer">
+            <div class="absolute top-4 right-4">
+                <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
             </div>
-        </main>
+            <div class="p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-comments text-green-400 text-xl"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="font-semibold text-white">New Message from John Smith</h3>
+                            <span class="bg-green-600/20 text-green-400 text-xs px-2 py-1 rounded-full">New</span>
+                        </div>
+                        <p class="text-slate-400 mb-3 text-sm">"We'll meet at the base camp at 6 AM tomorrow. The weather looks perfect for hiking! 🏔️"</p>
+                        <div class="flex items-center text-xs text-slate-500">
+                            <i class="fas fa-clock mr-1.5"></i>
+                            15 minutes ago
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-map-marked-alt mr-1.5"></i>
+                            Mountain Adventure Trek
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Points Earned (Unread) -->
+        <a href="#" class="notification-card unread block bg-slate-800/50 backdrop-blur-md border-l-4 border-l-yellow-500 border border-slate-700/30 rounded-lg hover:bg-slate-800/70 transition relative cursor-pointer">
+            <div class="absolute top-4 right-4">
+                <div class="w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
+            </div>
+            <div class="p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-yellow-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-star text-yellow-400 text-xl"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="font-semibold text-white">Loyalty Points Earned!</h3>
+                            <span class="bg-yellow-600/20 text-yellow-400 text-xs px-2 py-1 rounded-full">New</span>
+                        </div>
+                        <p class="text-slate-400 mb-3 text-sm">Congratulations! You've earned 50 loyalty points for completing the Historic Paris Explorer tour. Total points: 350</p>
+                        <div class="flex items-center text-xs text-slate-500">
+                            <i class="fas fa-clock mr-1.5"></i>
+                            1 hour ago
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-gift mr-1.5"></i>
+                            Loyalty Program
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- System Notification (Read) -->
+        <a href="#" class="notification-card read block bg-slate-900/50 backdrop-blur-md border border-slate-800/30 rounded-lg hover:bg-slate-900/70 transition opacity-60 cursor-pointer">
+            <div class="p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-purple-600/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-cog text-purple-400/50 text-xl"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-medium text-slate-400 mb-2">Profile Updated Successfully</h3>
+                        <p class="text-slate-500 mb-3 text-sm">Your profile information has been updated successfully. All changes are now active.</p>
+                        <div class="flex items-center text-xs text-slate-600">
+                            <i class="fas fa-clock mr-1.5"></i>
+                            3 hours ago
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-shield-alt mr-1.5"></i>
+                            Account Security
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Weather Alert (Read) -->
+        <a href="#" class="notification-card read block bg-slate-900/50 backdrop-blur-md border border-slate-800/30 rounded-lg hover:bg-slate-900/70 transition opacity-60 cursor-pointer">
+            <div class="p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-orange-600/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-cloud-rain text-orange-400/50 text-xl"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-medium text-slate-400 mb-2">Weather Alert: Tropical Beach Getaway</h3>
+                        <p class="text-slate-500 mb-3 text-sm">Light rain expected on January 12th. Your guide recommends bringing a light raincoat. The tour will continue as planned.</p>
+                        <div class="flex items-center text-xs text-slate-600">
+                            <i class="fas fa-clock mr-1.5"></i>
+                            5 hours ago
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-cloud-sun mr-1.5"></i>
+                            Weather Service
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <!-- Achievement Unlocked (Read) -->
+        <a href="#" class="notification-card read block bg-slate-900/50 backdrop-blur-md border border-slate-800/30 rounded-lg hover:bg-slate-900/70 transition opacity-60 cursor-pointer">
+            <div class="p-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-indigo-600/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-trophy text-indigo-400/50 text-xl"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-medium text-slate-400 mb-2">Achievement Unlocked: Explorer Badge</h3>
+                        <p class="text-slate-500 mb-3 text-sm">🎉 Congratulations! You've completed your 5th tour and earned the Explorer Badge. Keep exploring to unlock more achievements!</p>
+                        <div class="flex items-center text-xs text-slate-600">
+                            <i class="fas fa-clock mr-1.5"></i>
+                            1 day ago
+                            <span class="mx-3">•</span>
+                            <i class="fas fa-medal mr-1.5"></i>
+                            Achievement System
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
     </div>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Sidebar functionality
-    const sidebar = document.getElementById('sidebar');
-    const menuButton = document.getElementById('menuButton');
-    const closeSidebarButton = document.getElementById('closeSidebar');
-
-    menuButton.addEventListener('click', function() {
-        sidebar.classList.remove('-translate-x-full');
-    });
-
-    closeSidebarButton.addEventListener('click', function() {
-        sidebar.classList.add('-translate-x-full');
-    });
-
-    // Close sidebar when clicking outside
-    document.addEventListener('click', function(event) {
-        if (!sidebar.contains(event.target) && !menuButton.contains(event.target)) {
-            sidebar.classList.add('-translate-x-full');
-        }
-    });
-
     // Filter buttons functionality
-    const filterButtons = document.querySelectorAll('.bg-white .flex .items-center button');
+    const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(button => {
         button.addEventListener('click', function() {
             // Remove active class from all buttons
             filterButtons.forEach(btn => {
-                btn.classList.remove('bg-purple-600', 'text-white');
-                btn.classList.add('text-gray-600');
+                btn.classList.remove('bg-purple-600/20', 'text-purple-400');
+                btn.classList.add('bg-transparent', 'text-slate-400');
             });
             
             // Add active class to clicked button
-            this.classList.add('bg-purple-600', 'text-white');
-            this.classList.remove('text-gray-600');
+            this.classList.add('bg-purple-600/20', 'text-purple-400');
+            this.classList.remove('bg-transparent', 'text-slate-400');
         });
     });
 
     // Mark all read functionality
-    const markAllReadBtn = document.querySelector('button:has(.fa-check-double)');
+    const markAllReadBtn = document.getElementById('markAllReadBtn');
     if (markAllReadBtn) {
         markAllReadBtn.addEventListener('click', function() {
-            const newBadges = document.querySelectorAll('.bg-blue-100');
-            newBadges.forEach(badge => {
-                badge.remove();
-            });
+            const unreadCards = document.querySelectorAll('.notification-card.unread');
             
-            const notifications = document.querySelectorAll('.border-l-4');
-            notifications.forEach(notification => {
-                notification.classList.add('opacity-75');
+            unreadCards.forEach(card => {
+                // Remove unread styling
+                card.classList.remove('unread', 'bg-slate-800/50', 'border-l-4', 'border-l-blue-500', 'border-l-green-500', 'border-l-yellow-500');
+                card.classList.add('read', 'bg-slate-900/50', 'border-slate-800/30', 'opacity-60');
+                
+                // Remove the pulsing dot
+                const pulseDot = card.querySelector('.absolute.top-4.right-4');
+                if (pulseDot) pulseDot.remove();
+                
+                // Remove "New" badge
+                const newBadge = card.querySelector('span.text-xs.px-2.py-1.rounded-full');
+                if (newBadge) newBadge.remove();
+                
+                // Update icon styling
+                const iconContainer = card.querySelector('.w-12.h-12');
+                if (iconContainer) {
+                    // Change from /20 to /10 background
+                    iconContainer.className = iconContainer.className.replace(/bg-\w+-600\/20/g, (match) => {
+                        return match.replace('/20', '/10');
+                    });
+                    
+                    // Update icon color
+                    const icon = iconContainer.querySelector('i');
+                    if (icon) {
+                        icon.className = icon.className.replace(/text-\w+-400/g, (match) => {
+                            return match.replace('400', '400/50');
+                        });
+                    }
+                }
+                
+                // Update title styling
+                const title = card.querySelector('h3');
+                if (title) {
+                    title.classList.remove('font-semibold', 'text-white');
+                    title.classList.add('font-medium', 'text-slate-400');
+                }
+                
+                // Update description text color
+                const description = card.querySelector('p.text-slate-400');
+                if (description) {
+                    description.classList.remove('text-slate-400');
+                    description.classList.add('text-slate-500');
+                }
+                
+                // Update metadata text color
+                const metadata = card.querySelector('.text-slate-500');
+                if (metadata) {
+                    metadata.classList.remove('text-slate-500');
+                    metadata.classList.add('text-slate-600');
+                }
+                
+                // Update button styling
+                const actionButtons = card.querySelectorAll('button:not([class*="hover:text-red"])');
+                actionButtons.forEach(btn => {
+                    if (btn.classList.contains('bg-green-600/20') || 
+                        btn.classList.contains('bg-yellow-600/20')) {
+                        btn.remove();
+                    }
+                });
             });
         });
     }
 
-    // Individual notification actions
-    document.querySelectorAll('.fa-eye').forEach(button => {
-        button.addEventListener('click', function() {
-            const notification = this.closest('.border-l-4');
-            notification.classList.add('opacity-75');
-            const newBadge = notification.querySelector('.bg-blue-100, .bg-green-100');
-            if (newBadge) {
-                newBadge.remove();
+    // Click on notification to mark as read
+    document.querySelectorAll('.notification-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (this.classList.contains('unread')) {
+                // Mark as read
+                this.classList.remove('unread', 'bg-slate-800/50', 'border-l-4', 'border-l-blue-500', 'border-l-green-500', 'border-l-yellow-500');
+                this.classList.add('read', 'bg-slate-900/50', 'border-slate-800/30', 'opacity-60');
+                
+                // Remove the pulsing dot
+                const pulseDot = this.querySelector('.absolute.top-4.right-4');
+                if (pulseDot) pulseDot.remove();
+                
+                // Remove "New" badge
+                const newBadge = this.querySelector('span.text-xs.px-2.py-1.rounded-full');
+                if (newBadge) newBadge.remove();
+                
+                // Update icon styling
+                const iconContainer = this.querySelector('.w-12.h-12');
+                if (iconContainer) {
+                    iconContainer.className = iconContainer.className.replace(/bg-\w+-600\/20/g, (match) => {
+                        return match.replace('/20', '/10');
+                    });
+                    
+                    const icon = iconContainer.querySelector('i');
+                    if (icon) {
+                        icon.className = icon.className.replace(/text-\w+-400/g, (match) => {
+                            return match.replace('400', '400/50');
+                        });
+                    }
+                }
+                
+                // Update title styling
+                const title = this.querySelector('h3');
+                if (title) {
+                    title.classList.remove('font-semibold', 'text-white');
+                    title.classList.add('font-medium', 'text-slate-400');
+                }
+                
+                // Update description text color
+                const description = this.querySelector('p.text-slate-400');
+                if (description) {
+                    description.classList.remove('text-slate-400');
+                    description.classList.add('text-slate-500');
+                }
+                
+                // Update metadata text color
+                const metadata = this.querySelector('.text-slate-500');
+                if (metadata) {
+                    metadata.classList.remove('text-slate-500');
+                    metadata.classList.add('text-slate-600');
+                }
             }
-        });
-    });
-
-    document.querySelectorAll('.fa-trash').forEach(button => {
-        button.addEventListener('click', function() {
-            const notification = this.closest('.border-l-4').parentElement;
-            notification.style.transition = 'all 0.3s ease';
-            notification.style.opacity = '0';
-            notification.style.transform = 'translateX(-100px)';
-            setTimeout(() => {
-                notification.remove();
-            }, 300);
         });
     });
 });
