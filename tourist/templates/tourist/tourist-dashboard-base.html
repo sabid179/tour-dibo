@@ -20,133 +20,146 @@
       style="width: 20%"
     >
       <div class="p-6">
-        <a href="#" class="flex items-center gap-3 mb-8 hover:bg-slate-800/50 rounded-lg p-3 -mx-3 transition cursor-pointer group">
+        <a
+          href="#"
+          class="flex items-center gap-3 mb-8 hover:bg-slate-800/50 rounded-lg p-3 -mx-3 transition cursor-pointer group"
+        >
           <div
             class="w-14 h-14 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full flex items-center justify-center"
           >
             <i class="fas fa-user-friends text-white text-xl"></i>
           </div>
           <div>
-            <h3 class="text-white font-bold text-lg group-hover:text-purple-400 transition">
+            <h3
+              class="text-white font-bold text-lg group-hover:text-purple-400 transition"
+            >
               John Doe
             </h3>
             <p class="text-slate-400 text-sm">@johndoe</p>
+            <span class="inline-block mt-1 px-2 py-0.5 bg-purple-700 text-white text-xs rounded-full">
+              Tourist
+            </span>
           </div>
         </a>
 
         <nav class="space-y-2 pb-32">
-          <a
-            href="#"
-            class="flex items-center gap-3 px-4 py-3 {% if request.resolver_match.url_name == 'dashboard' %}bg-purple-600/20 text-purple-400{% else %}text-slate-400 hover:text-white hover:bg-slate-800/50{% endif %} rounded-lg transition"
-          >
-            <i class="fas fa-chart-line"></i>
-            <span>Dashboard</span>
-          </a>
-
-          <!-- Tours -->
-          <div class="pt-4">
+          <!-- Tour Access & Registration -->
+          <div class="pt-2">
             <p
               class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4"
             >
-              Tours
+              Tour Access & Registration
             </p>
             <a
               href="#"
-              class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              class="flex items-center gap-3 px-4 py-3 {% if request.resolver_match.url_name == 'dashboard' %}bg-purple-600/20 text-purple-400{% else %}text-slate-400 hover:text-white hover:bg-slate-800/50{% endif %} rounded-lg transition"
+              ><i class="fas fa-chart-line"></i><span>Dashboard</span></a
             >
-              <i class="fas fa-search"></i>
-              <span>Browse Tours</span>
-            </a>
             <a
               href="#"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-search"></i><span>Browse Tours</span></a
             >
-              <i class="fas fa-map-marked-alt"></i>
-              <span>My Tours</span>
-            </a>
             <a
               href="#"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-map-marked-alt"></i><span>My Tours</span></a
             >
-              <i class="fas fa-heart"></i>
-              <span>Wishlist</span>
-              <span
+            <a
+              href="#"
+              class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-heart"></i><span>Wishlist</span
+              ><span
                 class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full"
                 >{{ total_tours|default:0 }}</span
-              >
-            </a>
+              ></a
+            >
           </div>
 
-          <!-- Bookings -->
+          <!-- Tour Interaction -->
           <div class="pt-4">
             <p
               class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4"
             >
-              Bookings
+              Tour Interaction
             </p>
             <a
               href="#"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-box"></i><span>Custom Packages</span></a
             >
-              <i class="fas fa-box"></i>
-              <span>Custom Packages</span>
-            </a>
-            
+            <a
+              href="#"
+              class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-exclamation-triangle"></i
+              ><span>Emergency Report</span></a
+            >
           </div>
 
-          <!-- Schedule -->
+          <!-- Tour Management (Self) -->
           <div class="pt-4">
             <p
               class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4"
             >
-              Schedule
+              Tour Management (Self)
             </p>
             <a
               href="#"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-route"></i><span>Running Tour Page</span></a
             >
-              <i class="fas fa-calendar"></i>
-              <span>My Calendar</span>
-            </a>
           </div>
 
-          <!-- Career -->
+          <!-- Points & Loyalty -->
           <div class="pt-4">
             <p
               class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4"
             >
-              Career
+              Points & Loyalty
             </p>
             <a
               href="#"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-tags"></i><span>Offers & Discounts</span></a
             >
-              <i class="fas fa-user-tie"></i>
-              <span>Become a Guide</span>
-            </a>
+            <a
+              href="#"
+              class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-gift"></i><span>Gift Loyalty Points</span></a
+            >
           </div>
 
-          <!-- Account -->
+          <!-- Calendar -->
           <div class="pt-4">
             <p
               class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4"
             >
-              Account
+              Calendar
             </p>
             <a
               href="#"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-calendar"></i><span>Busy Days</span></a
             >
-              <i class="fas fa-cog"></i>
-              <span>Settings</span>
-            </a>
+          </div>
+
+          <!-- Miscellaneous -->
+          <div class="pt-4">
+            <p
+              class="text-slate-500 text-xs uppercase tracking-wider mb-2 px-4"
+            >
+              Miscellaneous
+            </p>
+            <a
+              href="#"
+              class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
+              ><i class="fas fa-cog"></i><span>Settings</span></a
+            >
             <a
               href="#"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-red-900/20 rounded-lg transition"
+              ><i class="fas fa-sign-out-alt"></i><span>Logout</span></a
             >
-              <i class="fas fa-sign-out-alt"></i>
-              <span>Logout</span>
-            </a>
           </div>
         </nav>
       </div>

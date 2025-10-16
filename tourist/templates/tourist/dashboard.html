@@ -1,6 +1,8 @@
 {% extends 'tourist/tourist-dashboard-base.html' %} {% load static %}
 {% block title %}Tourist Dashboard - TourDibo{% endblock %} {% block tourist_content %}
 <div class="max-w-7xl mx-auto px-12">
+
+    
 <!-- Header Section -->
 <div class="mb-2">
     <div class="flex items-center justify-between mb-3">
@@ -23,10 +25,42 @@
     </div>
 </div>
 
+
+<!-- Stats Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6 flex items-center gap-4 w-full max-w-3xl mx-auto">
+        <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center">
+            <i class="fas fa-wallet text-blue-400 text-xl"></i>
+        </div>
+        <div>
+            <p class="text-slate-400 text-sm">Total Spendings</p>
+            <p class="text-2xl font-bold text-white">$5,997</p>
+        </div>
+    </div>
+    <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6 flex items-center gap-4 w-full max-w-3xl mx-auto">
+        <div class="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center">
+            <i class="fas fa-map-marked-alt text-green-400 text-xl"></i>
+        </div>
+        <div>
+            <p class="text-slate-400 text-sm">Total Tours</p>
+            <p class="text-2xl font-bold text-white">7</p>
+        </div>
+    </div>
+    <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6 flex items-center gap-4 w-full max-w-3xl mx-auto">
+        <div class="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center">
+            <i class="fas fa-gift text-purple-400 text-xl"></i>
+        </div>
+        <div>
+            <p class="text-slate-400 text-sm">Loyalty Points</p>
+            <p class="text-2xl font-bold text-white">320</p>
+        </div>
+    </div>
+</div>
+
 <!-- Quick Actions -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 w-full">
     <div
-        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 hover:bg-slate-800/70 transition cursor-pointer group col-span-2"
+        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 hover:bg-slate-800/70 transition cursor-pointer group col-span-2 w-full max-w-3xl mx-auto"
     >
         <div
             class="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-600/30 transition"
@@ -38,7 +72,7 @@
     </div>
 
     <div
-        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 hover:bg-red-800/30 transition cursor-pointer group col-span-2"
+        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 hover:bg-red-800/30 transition cursor-pointer group col-span-2 w-full max-w-3xl mx-auto"
     >
         <div
             class="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-600/30 transition"
@@ -51,10 +85,10 @@
 </div>
 
 <!-- Recent Activity & Upcoming Tours -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
     <!-- Recent Bookings -->
     <div
-        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg"
+        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg w-full max-w-3xl mx-auto"
     >
         <div class="p-6 border-b border-slate-700/30">
             <div class="flex items-center justify-between">
@@ -140,7 +174,7 @@
 
     <!-- Upcoming Tours -->
     <div
-        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg"
+        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg w-full max-w-3xl mx-auto"
     >
         <div class="p-6 border-b border-slate-700/30">
             <div class="flex items-center justify-between">

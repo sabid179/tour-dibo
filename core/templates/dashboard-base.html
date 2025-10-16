@@ -57,11 +57,13 @@
             <!-- User Menu -->
             <div class="flex items-center gap-4">
                 <!-- Loyalty Points -->
-                <div class="flex items-center gap-2 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 border border-yellow-600/30 rounded-lg px-4 py-2">
-                    <i class="fas fa-star text-yellow-400"></i>
-                    <span class="text-white font-semibold">{{ loyalty_points|default:1250 }}</span>
-                    <span class="text-slate-400 text-sm">Points</span>
-                </div>
+                {% if request.user.role == "tourist" or request.user.role == "guide" %}
+                    <div class="flex items-center gap-2 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 border border-yellow-600/30 rounded-lg px-4 py-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <span class="text-white font-semibold">{{ loyalty_points|default:1250 }}</span>
+                        <span class="text-slate-400 text-sm">Points</span>
+                    </div>
+                {% endif %}
                 
                 <!-- Notifications -->
                 <button class="relative p-2 text-slate-400 hover:text-white transition-colors">
@@ -74,6 +76,8 @@
                     <i class="fas fa-envelope text-xl"></i>
                     <span class="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center">2</span>
                 </button>
+
+                
             </div>
         </div>
     </nav>
