@@ -1,3 +1,19 @@
-from django.shortcuts import render
+from django.views.generic import TemplateView
 
-# Create your views here.
+class GuideDashboardView(TemplateView):
+    template_name = 'guide/dashboard.html'
+
+class GuideCalendarView(TemplateView):
+    template_name = 'guide/calendar.html'
+
+class GuideEmergenciesView(TemplateView):
+    template_name = 'guide/emergencies.html'
+
+class GuideMessagesView(TemplateView):
+    template_name = 'guide/messages.html'
+
+class GuideTourDetailView(TemplateView):
+    template_name = 'guide/tour_detail.html'
+
+class GuideToursView(TemplateView):
+    template_name = 'guide/tours.html'
