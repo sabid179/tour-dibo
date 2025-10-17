@@ -9,4 +9,6 @@ urlpatterns = [
     path('tour_detail/', views.GuideTourDetailView.as_view(), name='tour_detail'),
     path('tours/', views.GuideToursView.as_view(), name='tours'),
     path('applicants/', views.GuideApplicantsView.as_view(), name='guide-applicants'),
+    path('guide-list/', views.GuideListView.as_view(), name='guide-list'),
+    path('guide-location/', views.GuideLocationView.as_view(), name='guide-location'),
 ]

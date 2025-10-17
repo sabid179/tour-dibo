@@ -10,3 +10,6 @@ class UserRoleManagementView(TemplateView):
 
 class BanUsersView(TemplateView):
     template_name = 'admin/ban-users.html'
+    
+class ReportsAndComplaintsView(TemplateView):
+    template_name = 'admin/reports-and-complaints.html'

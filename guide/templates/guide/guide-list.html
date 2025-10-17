@@ -1,0 +1,256 @@
+{% extends 'admin/admin-dashboard-base.html' %}
+{% load static %}
+
+{% block title %}Guide List - TourDibo{% endblock %}
+
+{% block admin_content %}
+<div class="max-w-7xl mx-auto px-12 py-8">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-white font-heading">Find Your Guide</h1>
+            <p class="text-slate-400 mt-1">Browse and connect with professional tour guides for your next adventure.</p>
+        </div>
+        <form method="get" class="flex items-center gap-2">
+            <input type="text" name="q" value="" placeholder="Search guides by name, location, or experience"
+                class="rounded-lg px-4 py-2 bg-slate-800 border border-slate-700/40 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-72"
+            >
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                <i class="fas fa-search mr-1"></i> Search
+            </button>
+        </form>
+    </div>
+
+    <!-- Guides Table -->
+    <div class="overflow-x-auto bg-slate-800/60 rounded-lg border border-slate-700/40 shadow">
+        <table class="min-w-full divide-y divide-slate-700">
+            <thead>
+                <tr>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Photo</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Name</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Experience</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Contact</th>
+                    <th class="px-6 py-4"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-700">
+                <!-- Dummy Data Start -->
+                <tr class="hover:bg-slate-700/40 transition cursor-pointer" onclick="window.location.href='#'">
+                    <td class="px-6 py-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe" class="w-12 h-12 rounded-full object-cover border-2 border-blue-500 shadow">
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-semibold">John Doe</span>
+                        <div class="text-slate-400 text-xs">johndoe</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-block px-2 py-1 bg-green-600/20 text-green-400 rounded text-xs font-medium">
+                            5 years
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center px-2 py-1 bg-blue-600/20 text-blue-400 rounded text-xs font-medium">
+                            <i class="fas fa-check-circle mr-1"></i> Available
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-slate-300 text-sm"><i class="fas fa-envelope mr-1"></i> john@example.com</span>
+                            <span class="text-slate-400 text-xs"><i class="fas fa-phone mr-1"></i> +880123456789</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            View Profile
+                        </a>
+                    </td>
+                </tr>
+                <tr class="hover:bg-slate-700/40 transition cursor-pointer" onclick="window.location.href='#'">
+                    <td class="px-6 py-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Lee" class="w-12 h-12 rounded-full object-cover border-2 border-blue-500 shadow">
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-semibold">Sarah Lee</span>
+                        <div class="text-slate-400 text-xs">sarahlee</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-block px-2 py-1 bg-green-600/20 text-green-400 rounded text-xs font-medium">
+                            3 years
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center px-2 py-1 bg-blue-600/20 text-blue-400 rounded text-xs font-medium">
+                            <i class="fas fa-check-circle mr-1"></i> Available
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-slate-300 text-sm"><i class="fas fa-envelope mr-1"></i> sarah@example.com</span>
+                            <span class="text-slate-400 text-xs"><i class="fas fa-phone mr-1"></i> +880987654321</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            View Profile
+                        </a>
+                    </td>
+                </tr>
+                <tr class="hover:bg-slate-700/40 transition cursor-pointer" onclick="window.location.href='#'">
+                    <td class="px-6 py-4">
+                        <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Arif Hasan" class="w-12 h-12 rounded-full object-cover border-2 border-blue-500 shadow">
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-semibold">Arif Hasan</span>
+                        <div class="text-slate-400 text-xs">arifhasan</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-block px-2 py-1 bg-green-600/20 text-green-400 rounded text-xs font-medium">
+                            7 years
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center px-2 py-1 bg-red-600/20 text-red-400 rounded text-xs font-medium">
+                            <i class="fas fa-times-circle mr-1"></i> Unavailable
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-slate-300 text-sm"><i class="fas fa-envelope mr-1"></i> arif@example.com</span>
+                            <span class="text-slate-400 text-xs"><i class="fas fa-phone mr-1"></i> +8801122334455</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            View Profile
+                        </a>
+                    </td>
+                </tr>
+                <tr class="hover:bg-slate-700/40 transition cursor-pointer" onclick="window.location.href='#'">
+                    <td class="px-6 py-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Maya Rahman" class="w-12 h-12 rounded-full object-cover border-2 border-blue-500 shadow">
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-semibold">Maya Rahman</span>
+                        <div class="text-slate-400 text-xs">mayarahman</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-block px-2 py-1 bg-green-600/20 text-green-400 rounded text-xs font-medium">
+                            2 years
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center px-2 py-1 bg-blue-600/20 text-blue-400 rounded text-xs font-medium">
+                            <i class="fas fa-check-circle mr-1"></i> Available
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-slate-300 text-sm"><i class="fas fa-envelope mr-1"></i> maya@example.com</span>
+                            <span class="text-slate-400 text-xs"><i class="fas fa-phone mr-1"></i> +8809988776655</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            View Profile
+                        </a>
+                    </td>
+                </tr>
+                <tr class="hover:bg-slate-700/40 transition cursor-pointer" onclick="window.location.href='#'">
+                    <td class="px-6 py-4">
+                        <img src="https://randomuser.me/api/portraits/men/23.jpg" alt="David Kim" class="w-12 h-12 rounded-full object-cover border-2 border-blue-500 shadow">
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-semibold">David Kim</span>
+                        <div class="text-slate-400 text-xs">davidkim</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-block px-2 py-1 bg-green-600/20 text-green-400 rounded text-xs font-medium">
+                            4 years
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center px-2 py-1 bg-blue-600/20 text-blue-400 rounded text-xs font-medium">
+                            <i class="fas fa-check-circle mr-1"></i> Available
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-slate-300 text-sm"><i class="fas fa-envelope mr-1"></i> david@example.com</span>
+                            <span class="text-slate-400 text-xs"><i class="fas fa-phone mr-1"></i> +8805566778899</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            View Profile
+                        </a>
+                    </td>
+                </tr>
+                <tr class="hover:bg-slate-700/40 transition cursor-pointer" onclick="window.location.href='#'">
+                    <td class="px-6 py-4">
+                        <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Fatema Begum" class="w-12 h-12 rounded-full object-cover border-2 border-blue-500 shadow">
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-semibold">Fatema Begum</span>
+                        <div class="text-slate-400 text-xs">fatema</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-block px-2 py-1 bg-green-600/20 text-green-400 rounded text-xs font-medium">
+                            6 years
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center px-2 py-1 bg-red-600/20 text-red-400 rounded text-xs font-medium">
+                            <i class="fas fa-times-circle mr-1"></i> Unavailable
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-slate-300 text-sm"><i class="fas fa-envelope mr-1"></i> fatema@example.com</span>
+                            <span class="text-slate-400 text-xs"><i class="fas fa-phone mr-1"></i> +8803344556677</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            View Profile
+                        </a>
+                    </td>
+                </tr>
+                <tr class="hover:bg-slate-700/40 transition cursor-pointer" onclick="window.location.href='#'">
+                    <td class="px-6 py-4">
+                        <img src="https://randomuser.me/api/portraits/men/77.jpg" alt="Imran Hossain" class="w-12 h-12 rounded-full object-cover border-2 border-blue-500 shadow">
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-semibold">Imran Hossain</span>
+                        <div class="text-slate-400 text-xs">imran77</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-block px-2 py-1 bg-green-600/20 text-green-400 rounded text-xs font-medium">
+                            1 year
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center px-2 py-1 bg-blue-600/20 text-blue-400 rounded text-xs font-medium">
+                            <i class="fas fa-check-circle mr-1"></i> Available
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-slate-300 text-sm"><i class="fas fa-envelope mr-1"></i> imran@example.com</span>
+                            <span class="text-slate-400 text-xs"><i class="fas fa-phone mr-1"></i> +8802233445566</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <a href="#" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            View Profile
+                        </a>
+                    </td>
+                </tr>
+                <!-- Dummy Data End -->
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

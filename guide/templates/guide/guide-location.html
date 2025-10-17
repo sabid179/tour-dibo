@@ -1,0 +1,129 @@
+{% extends 'admin/admin-dashboard-base.html' %}
+{% load static %}
+{% block title %}Guide Location - TourDibo{% endblock %}
+
+{% block admin_content %}
+<div class="max-w-4xl mx-auto px-6 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-white font-heading mb-1">Find Guide Location</h1>
+        <p class="text-slate-400">Search for a guide by name and view their real-time location on the map.</p>
+    </div>
+
+    <!-- Search Form -->
+    <form id="guide-search-form" class="flex flex-col md:flex-row items-center gap-4 mb-8">
+        <input
+            type="text"
+            id="guide-name-input"
+            name="guide_name"
+            class="w-full md:w-2/3 px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Enter guide name (e.g. John Doe)"
+            autocomplete="off"
+            required
+        >
+        <button
+            type="submit"
+            class="px-6 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+        >
+            Search
+        </button>
+    </form>
+
+    <!-- Guide Info & Map -->
+    <div id="guide-info-section" class="hidden">
+        <div class="flex items-center gap-4 mb-4">
+            <img id="guide-photo" src="{% static 'img/default-profile.png' %}" alt="Guide Photo" class="w-14 h-14 rounded-full border border-slate-700 object-cover">
+            <div>
+                <h2 id="guide-name" class="text-xl font-semibold text-white"></h2>
+                <p id="guide-status" class="text-slate-400 text-sm"></p>
+            </div>
+        </div>
+        <div class="rounded-lg overflow-hidden border border-slate-700 shadow-lg bg-slate-900/60">
+            <div id="map" class="w-full h-80"></div>
+        </div>
+        <div id="location-updated" class="text-slate-400 text-xs mt-2"></div>
+    </div>
+
+    <!-- Not Found Message -->
+    <div id="not-found-message" class="hidden text-red-400 font-semibold mt-6">
+        Guide not found.
+    </div>
+</div>
+
+<!-- Leaflet CSS & JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const guideSearchForm = document.getElementById('guide-search-form');
+const guideNameInput = document.getElementById('guide-name-input');
+const guideInfoSection = document.getElementById('guide-info-section');
+const notFoundMessage = document.getElementById('not-found-message');
+const guideNameEl = document.getElementById('guide-name');
+const guideStatusEl = document.getElementById('guide-status');
+const guidePhotoEl = document.getElementById('guide-photo');
+const locationUpdatedEl = document.getElementById('location-updated');
+let map, marker, refreshInterval;
+
+guideSearchForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = guideNameInput.value.trim();
+    if (!name) return;
+    fetchGuideLocation(name);
+});
+
+function fetchGuideLocation(name) {
+    // Hide previous
+    guideInfoSection.classList.add('hidden');
+    notFoundMessage.classList.add('hidden');
+    clearInterval(refreshInterval);
+
+    // API endpoint: /api/guide-location/?name=...
+    fetch(`/api/guide-location/?name=${encodeURIComponent(name)}`)
+        .then(res => {
+            if (!res.ok) throw new Error('Not found');
+            return res.json();
+        })
+        .then(data => {
+            if (!data || !data.latitude || !data.longitude) throw new Error('Not found');
+            showGuideInfo(data);
+            // Poll every 10 seconds for live update
+            refreshInterval = setInterval(() => {
+                fetch(`/api/guide-location/?name=${encodeURIComponent(name)}`)
+                    .then(res => res.json())
+                    .then(updateGuideLocation)
+                    .catch(() => {});
+            }, 10000);
+        })
+        .catch(() => {
+            notFoundMessage.classList.remove('hidden');
+        });
+}
+
+function showGuideInfo(data) {
+    guideNameEl.textContent = data.name || '';
+    guideStatusEl.textContent = data.availability_status ? `Status: ${data.availability_status}` : '';
+    guidePhotoEl.src = data.photo_url || "{% static 'img/default-profile.png' %}";
+    locationUpdatedEl.textContent = data.updated_at ? `Last updated: ${new Date(data.updated_at).toLocaleString()}` : '';
+    guideInfoSection.classList.remove('hidden');
+    // Initialize map
+    if (!map) {
+        map = L.map('map').setView([data.latitude, data.longitude], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        marker = L.marker([data.latitude, data.longitude]).addTo(map);
+    } else {
+        map.setView([data.latitude, data.longitude], 14);
+        marker.setLatLng([data.latitude, data.longitude]);
+    }
+}
+
+function updateGuideLocation(data) {
+    if (!data || !data.latitude || !data.longitude) return;
+    marker.setLatLng([data.latitude, data.longitude]);
+    map.setView([data.latitude, data.longitude]);
+    locationUpdatedEl.textContent = data.updated_at ? `Last updated: ${new Date(data.updated_at).toLocaleString()}` : '';
+}
+</script>
+{% endblock %}

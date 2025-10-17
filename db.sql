@@ -192,7 +192,6 @@ create table reports (
   id int auto_increment,
   reporter_id int not null,
   reported_id int not null,
-  type enum('guide','tourist'),
   reason text,
   created_at timestamp default current_timestamp,
   constraint pk_reports primary key (id),
