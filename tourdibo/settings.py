@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     "guide",
     "tourist",
     "tours",
+    "payments",
+    "offerdiscounts",
     
 ]
 

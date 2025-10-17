@@ -1,0 +1,240 @@
+{% extends 'admin/admin-dashboard-base.html' %}
+{% load static %}
+{% block title %}Offer & Discounts - TourDibo{% endblock %}
+{% block admin_content %}
+<div class="max-w-7xl mx-auto px-12">
+
+    <!-- Page Header -->
+    <div class="mb-8 flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold text-white font-heading">Offers & Discounts</h1>
+            <p class="text-slate-400 mt-1">Manage and create exclusive offers and discounts for tourists.</p>
+        </div>
+        <div class="flex gap-4">
+            <button id="create-offer-btn" class="px-5 py-2 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition">
+                <i class="fas fa-gift mr-2"></i> New Offer
+            </button>
+            <button id="create-discount-btn" class="px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                <i class="fas fa-tags mr-2"></i> New Discount
+            </button>
+        </div>
+    </div>
+
+    <!-- Offers Table -->
+    <div class="mb-12">
+        <h2 class="text-xl font-semibold text-white mb-3">Current Offers</h2>
+        <div class="overflow-x-auto rounded-lg border border-slate-700/40 bg-slate-800/60">
+            <table class="min-w-full text-left">
+                <thead class="bg-slate-900/60 text-slate-300">
+                    <tr>
+                        <th class="px-4 py-3">Title</th>
+                        <th class="px-4 py-3">Description</th>
+                        <th class="px-4 py-3">Discount (%)</th>
+                        <th class="px-4 py-3">Points Required</th>
+                        <th class="px-4 py-3">Valid Till</th>
+                        <th class="px-4 py-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-white">
+                    {% if offers %}
+                        {% for offer in offers %}
+                        <tr class="border-t border-slate-700/30 hover:bg-slate-800/80 transition">
+                            <td class="px-4 py-3 font-semibold">{{ offer.title }}</td>
+                            <td class="px-4 py-3">{{ offer.description|truncatechars:60 }}</td>
+                            <td class="px-4 py-3">{{ offer.discount_percent }}%</td>
+                            <td class="px-4 py-3">{{ offer.points_required }}</td>
+                            <td class="px-4 py-3">{{ offer.valid_till }}</td>
+                            <td class="px-4 py-3">
+                                <button class="text-blue-400 hover:text-blue-300 mr-2"><i class="fas fa-edit"></i></button>
+                                <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Dummy Data -->
+                        <tr class="border-t border-slate-700/30 hover:bg-slate-800/80 transition">
+                            <td class="px-4 py-3 font-semibold">Summer Special</td>
+                            <td class="px-4 py-3">Get 20% off on all summer tours. Limited time offer!</td>
+                            <td class="px-4 py-3">20%</td>
+                            <td class="px-4 py-3">100</td>
+                            <td class="px-4 py-3">2024-08-31</td>
+                            <td class="px-4 py-3">
+                                <button class="text-blue-400 hover:text-blue-300 mr-2"><i class="fas fa-edit"></i></button>
+                                <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="border-t border-slate-700/30 hover:bg-slate-800/80 transition">
+                            <td class="px-4 py-3 font-semibold">Winter Wonderland</td>
+                            <td class="px-4 py-3">Exclusive 15% discount for winter packages.</td>
+                            <td class="px-4 py-3">15%</td>
+                            <td class="px-4 py-3">50</td>
+                            <td class="px-4 py-3">2024-12-31</td>
+                            <td class="px-4 py-3">
+                                <button class="text-blue-400 hover:text-blue-300 mr-2"><i class="fas fa-edit"></i></button>
+                                <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Discounts Table -->
+    <div class="mb-12">
+        <h2 class="text-xl font-semibold text-white mb-3">Tour Discounts</h2>
+        <div class="overflow-x-auto rounded-lg border border-slate-700/40 bg-slate-800/60">
+            <table class="min-w-full text-left">
+                <thead class="bg-slate-900/60 text-slate-300">
+                    <tr>
+                        <th class="px-4 py-3">Tour</th>
+                        <th class="px-4 py-3">Discount (%)</th>
+                        <th class="px-4 py-3">Valid Till</th>
+                        <th class="px-4 py-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-white">
+                    {% if discounts %}
+                        {% for discount in discounts %}
+                        <tr class="border-t border-slate-700/30 hover:bg-slate-800/80 transition">
+                            <td class="px-4 py-3 font-semibold">{{ discount.tour.title }}</td>
+                            <td class="px-4 py-3">{{ discount.discount_percent }}%</td>
+                            <td class="px-4 py-3">{{ discount.valid_till }}</td>
+                            <td class="px-4 py-3">
+                                <button class="text-blue-400 hover:text-blue-300 mr-2"><i class="fas fa-edit"></i></button>
+                                <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Dummy Data -->
+                        <tr class="border-t border-slate-700/30 hover:bg-slate-800/80 transition">
+                            <td class="px-4 py-3 font-semibold">Dhaka City Tour</td>
+                            <td class="px-4 py-3">10%</td>
+                            <td class="px-4 py-3">2024-07-15</td>
+                            <td class="px-4 py-3">
+                                <button class="text-blue-400 hover:text-blue-300 mr-2"><i class="fas fa-edit"></i></button>
+                                <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="border-t border-slate-700/30 hover:bg-slate-800/80 transition">
+                            <td class="px-4 py-3 font-semibold">Sundarbans Adventure</td>
+                            <td class="px-4 py-3">25%</td>
+                            <td class="px-4 py-3">2024-09-30</td>
+                            <td class="px-4 py-3">
+                                <button class="text-blue-400 hover:text-blue-300 mr-2"><i class="fas fa-edit"></i></button>
+                                <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Create Offer Modal -->
+    <div id="offer-modal" class="fixed inset-0 bg-black/40 z-50 hidden flex items-center justify-center">
+        <div class="bg-slate-900 rounded-lg shadow-lg w-full max-w-lg p-8 border border-slate-700/40">
+            <h3 class="text-xl font-semibold text-white mb-4">Create New Offer</h3>
+            <form method="post" action="#offer">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="block text-slate-300 mb-1">Title</label>
+                    <input type="text" name="title" required class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30" />
+                </div>
+                <div class="mb-4">
+                    <label class="block text-slate-300 mb-1">Description</label>
+                    <textarea name="description" rows="2" required class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30"></textarea>
+                </div>
+                <div class="mb-4 flex gap-4">
+                    <div class="flex-1">
+                        <label class="block text-slate-300 mb-1">Discount (%)</label>
+                        <input type="number" name="discount_percent" min="1" max="100" step="0.01" required class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30" />
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-slate-300 mb-1">Points Required</label>
+                        <input type="number" name="points_required" min="0" required class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30" />
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-slate-300 mb-1">Valid Till</label>
+                    <input type="date" name="valid_till" required class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30" />
+                </div>
+                <div class="flex justify-end gap-3 mt-6">
+                    <button type="button" id="offer-modal-close" class="px-5 py-2 bg-slate-700 text-white rounded-lg hover:bg-slate-800 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition">Create Offer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Discount Modal -->
+    <div id="discount-modal" class="fixed inset-0 bg-black/40 z-50 hidden flex items-center justify-center">
+        <div class="bg-slate-900 rounded-lg shadow-lg w-full max-w-lg p-8 border border-slate-700/40">
+            <h3 class="text-xl font-semibold text-white mb-4">Create New Discount</h3>
+            <form method="post" action="#discount">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="block text-slate-300 mb-1">Select Tour</label>
+                    <input type="text" id="tour-search" placeholder="Search tour..." class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30 mb-2" autocomplete="off" />
+                    <select name="tour_id" id="tour-select" required class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30">
+                        {% if tours %}
+                            {% for tour in tours %}
+                            <option value="{{ tour.id }}">{{ tour.title }}</option>
+                            {% endfor %}
+                        {% else %}
+                            <!-- Dummy Data -->
+                            <option value="1">Dhaka City Tour</option>
+                            <option value="2">Sundarbans Adventure</option>
+                            <option value="3">Cox's Bazar Beach</option>
+                        {% endif %}
+                    </select>
+                </div>
+                <div class="mb-4 flex gap-4">
+                    <div class="flex-1">
+                        <label class="block text-slate-300 mb-1">Discount (%)</label>
+                        <input type="number" name="discount_percent" min="1" max="100" step="0.01" required class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30" />
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-slate-300 mb-1">Valid Till</label>
+                        <input type="date" name="valid_till" required class="w-full px-4 py-2 rounded bg-slate-800 text-white border border-slate-700/30" />
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 mt-6">
+                    <button type="button" id="discount-modal-close" class="px-5 py-2 bg-slate-700 text-white rounded-lg hover:bg-slate-800 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">Create Discount</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal JS -->
+<script>
+    // Offer Modal
+    document.getElementById('create-offer-btn').onclick = function() {
+        document.getElementById('offer-modal').classList.remove('hidden');
+    };
+    document.getElementById('offer-modal-close').onclick = function() {
+        document.getElementById('offer-modal').classList.add('hidden');
+    };
+
+    // Discount Modal
+    document.getElementById('create-discount-btn').onclick = function() {
+        document.getElementById('discount-modal').classList.remove('hidden');
+    };
+    document.getElementById('discount-modal-close').onclick = function() {
+        document.getElementById('discount-modal').classList.add('hidden');
+    };
+
+    // Tour Search for Discount Modal
+    document.getElementById('tour-search').addEventListener('input', function() {
+        const search = this.value.toLowerCase();
+        const select = document.getElementById('tour-select');
+        for (let option of select.options) {
+            option.style.display = option.text.toLowerCase().includes(search) ? '' : 'none';
+        }
+    });
+</script>
+{% endblock %}

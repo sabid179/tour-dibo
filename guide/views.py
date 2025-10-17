@@ -17,3 +17,6 @@ class GuideTourDetailView(TemplateView):
 
 class GuideToursView(TemplateView):
     template_name = 'guide/tours.html'
+
+class GuideApplicantsView(TemplateView):
+    template_name = 'guide/guide-applicants.html'

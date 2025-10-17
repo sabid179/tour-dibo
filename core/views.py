@@ -33,6 +33,12 @@ class RefundsView(TemplateView):
 class Error404View(TemplateView):
     template_name = '404.html'
 
+class CalendarView(TemplateView):
+    template_name = 'calendar.html'
+    
+class WeatherInfoView(TemplateView):
+    template_name = 'weather-info.html'
+
 
 # Test Views for Login/Logout (for development only)
 class TestLoginView(View):

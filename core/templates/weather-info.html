@@ -1,0 +1,122 @@
+{% extends 'admin/admin-dashboard-base.html' %}
+{% load static %}
+{% block title %}Tourist Dashboard - TourDibo{% endblock %}
+{% block admin_content %}
+<div class="max-w-7xl mx-auto px-12">
+
+    <!-- Header Section -->
+    <div class="mb-2">
+        <div class="flex items-center justify-between mb-3">
+            <div>
+                <h1 class="text-3xl font-bold text-white font-heading">
+                    Weather Forecast
+                </h1>
+                <p class="text-slate-400 mt-1">
+                    Get the latest weather forecast for your next trip. Enter your destination and dates below!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Tour Weather Forecast -->
+    <div class="mb-10 mt-10">
+        <h2 class="text-xl font-semibold text-white mb-3">Weather Forecast</h2>
+        <form class="flex flex-col md:flex-row gap-4 mb-6" method="get">
+            <div>
+                <label for="location_str" class="text-slate-400 text-sm block mb-1">Location</label>
+                <input type="text" name="location_str" id="location_str" value="{{ location_str|default:"Cox's Bazar" }}" class="bg-slate-800 border border-slate-700/40 rounded-lg px-3 py-2 text-white w-full" placeholder="Enter location" />
+            </div>
+            <div>
+                <label for="start_date" class="text-slate-400 text-sm block mb-1">Start Date</label>
+                <input type="date" name="start_date" id="start_date" value="{{ start_date|default:'2025-10-17' }}" class="bg-slate-800 border border-slate-700/40 rounded-lg px-3 py-2 text-white w-full" />
+            </div>
+            <div>
+                <label for="end_date" class="text-slate-400 text-sm block mb-1">End Date</label>
+                <input type="date" name="end_date" id="end_date" value="{{ end_date|default:'2025-10-20' }}" class="bg-slate-800 border border-slate-700/40 rounded-lg px-3 py-2 text-white w-full" />
+            </div>
+            <div class="flex items-end">
+                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">Show Weather</button>
+            </div>
+        </form>
+        <div class="mb-6">
+            <h3 class="text-white font-semibold mb-2">
+                Weather Forecast ({{ location_str|default:"Cox's Bazar" }})
+            </h3>
+            <div id="weather-cards" class="flex flex-wrap gap-4"></div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', async function() {
+                const locationStr = "{{ location_str|default:"Cox's Bazar" }}";
+                const startDate = "{{ start_date|default:'2025-10-17' }}";
+                const endDate = "{{ end_date|default:'2025-10-20' }}";
+                const cardsDiv = document.getElementById('weather-cards');
+                cardsDiv.innerHTML = "Loading...";
+                try {
+                    const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(locationStr)}`);
+                    const geoData = await geoRes.json();
+                    if (!geoData.results || geoData.results.length === 0) {
+                        cardsDiv.innerText = "Weather data not available for this location.";
+                        return;
+                    }
+                    const { latitude, longitude, name, country } = geoData.results[0];
+                    const weatherRes = await fetch(
+                        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weathercode,temperature_2m_max,temperature_2m_min&start_date=${startDate}&end_date=${endDate}&timezone=auto`
+                    );
+                    const weatherData = await weatherRes.json();
+                    if (!weatherData.daily || !weatherData.daily.time) {
+                        cardsDiv.innerText = "Weather data not available for this date range.";
+                        return;
+                    }
+                    const days = weatherData.daily.time;
+                    const codes = weatherData.daily.weathercode;
+                    const tempMax = weatherData.daily.temperature_2m_max;
+                    const tempMin = weatherData.daily.temperature_2m_min;
+                    function getWeatherIconFA(code) {
+                        const icons = {
+                            0: '<i class="fas fa-sun text-yellow-400"></i>',
+                            1: '<i class="fas fa-cloud-sun text-yellow-300"></i>',
+                            2: '<i class="fas fa-cloud-sun text-yellow-300"></i>',
+                            3: '<i class="fas fa-cloud text-slate-300"></i>',
+                            45: '<i class="fas fa-smog text-slate-400"></i>',
+                            48: '<i class="fas fa-smog text-slate-400"></i>',
+                            51: '<i class="fas fa-cloud-rain text-blue-400"></i>',
+                            53: '<i class="fas fa-cloud-rain text-blue-400"></i>',
+                            55: '<i class="fas fa-cloud-rain text-blue-400"></i>',
+                            61: '<i class="fas fa-cloud-showers-heavy text-blue-400"></i>',
+                            63: '<i class="fas fa-cloud-showers-heavy text-blue-500"></i>',
+                            65: '<i class="fas fa-cloud-showers-heavy text-blue-600"></i>',
+                            71: '<i class="fas fa-snowflake text-blue-200"></i>',
+                            73: '<i class="fas fa-snowflake text-blue-300"></i>',
+                            75: '<i class="fas fa-snowflake text-blue-400"></i>',
+                            80: '<i class="fas fa-cloud-showers-heavy text-blue-400"></i>',
+                            81: '<i class="fas fa-cloud-showers-heavy text-blue-500"></i>',
+                            82: '<i class="fas fa-cloud-showers-heavy text-blue-600"></i>',
+                            95: '<i class="fas fa-bolt text-yellow-400"></i>',
+                            96: '<i class="fas fa-bolt text-yellow-400"></i>',
+                            99: '<i class="fas fa-bolt text-yellow-400"></i>',
+                        };
+                        return icons[code] || '<i class="fas fa-question text-slate-400"></i>';
+                    }
+                    let html = "";
+                    for (let i = 0; i < days.length; i++) {
+                        html += `
+                        <div class="bg-slate-800/60 border border-slate-700/40 rounded-lg p-4 flex flex-col items-center min-w-[120px] max-w-[150px]">
+                            <div class="text-lg font-semibold text-white mb-1">${new Date(days[i]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
+                            <div class="text-3xl mb-2">${getWeatherIconFA(codes[i])}</div>
+                            <div class="text-slate-300 text-sm">Max: <span class="font-bold text-white">${tempMax[i]}°C</span></div>
+                            <div class="text-slate-400 text-sm">Min: <span class="font-bold text-white">${tempMin[i]}°C</span></div>
+                        </div>
+                        `;
+                    }
+                    cardsDiv.innerHTML = html;
+                } catch (e) {
+                    cardsDiv.innerText = "Weather data not available for this location or date range.";
+                }
+            });
+        </script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    </div>
+</div>
+{% endblock %}

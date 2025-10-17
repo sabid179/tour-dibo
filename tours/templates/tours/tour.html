@@ -1,0 +1,407 @@
+{% extends 'admin/admin-dashboard-base.html' %}
+{% load static %}
+{% block title %}Tour Details - TourDibo{% endblock %}
+
+{% block admin_content %}
+<div class="max-w-7xl mx-auto px-12 py-10">
+
+    <!-- Tour Header -->
+    <div class="flex flex-col md:flex-row items-center justify-between mb-8 gap-6">
+        <div class="flex items-center gap-6">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Sample Tour" class="w-32 h-32 object-cover rounded-xl border-4 border-blue-600 shadow-lg">
+            <div>
+                <h1 class="text-3xl font-bold text-white font-heading mb-2">Sample Tour Title</h1>
+                <div class="flex flex-wrap gap-2 mb-2">
+                    <span class="px-3 py-1 bg-blue-700/80 text-white rounded-full text-xs font-semibold">Adventure</span>
+                    <span class="px-3 py-1 bg-blue-700/80 text-white rounded-full text-xs font-semibold">Nature</span>
+                </div>
+                <p class="text-slate-400 text-base">Cox's Bazar, Bangladesh</p>
+            </div>
+        </div>
+        <div class="flex flex-col items-end gap-2">
+            <div class="bg-slate-800/50 backdrop-blur-md rounded-lg px-4 py-2 border border-slate-700/30">
+                <span class="text-slate-400 text-sm">Tour Type:</span>
+                <span class="text-white font-medium ml-2 capitalize">Group</span>
+            </div>
+            <div class="bg-slate-800/50 backdrop-blur-md rounded-lg px-4 py-2 border border-slate-700/30">
+                <span class="text-slate-400 text-sm">Price:</span>
+                <span class="text-white font-medium ml-2">$120</span>
+            </div>
+            <div class="bg-slate-800/50 backdrop-blur-md rounded-lg px-4 py-2 border border-slate-700/30">
+                <span class="text-slate-400 text-sm">Slots:</span>
+                <span class="text-white font-medium ml-2">30</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overall Tour Rating (Dummy) -->
+    <div class="mb-8 flex items-center gap-4">
+        <div class="flex items-center gap-1 text-yellow-400 text-2xl">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+        </div>
+        <span class="text-white font-semibold text-lg">4.0/5</span>
+        <a href="#"><span class="text-slate-400 text-base ml-2">(<u>12 reviews</u>)</span></a>
+    </div>
+
+    <!-- Tour Description -->
+    <div class="mb-10">
+        <h2 class="text-xl font-semibold text-white mb-2">Description</h2>
+        <p class="text-slate-300 text-base">Explore the longest sea beach in the world with our guided adventure tour. Enjoy local cuisine, beach activities, and breathtaking sunsets.<br>Perfect for families and solo travelers.</p>
+    </div>
+
+    <!-- Tour Dates & Points -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6 flex items-center gap-4">
+            <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center">
+                <i class="fas fa-calendar-alt text-blue-400 text-xl"></i>
+            </div>
+            <div>
+                <p class="text-slate-400 text-sm">Start Date</p>
+                <p class="text-xl font-bold text-white">Jun 15, 2024</p>
+            </div>
+        </div>
+        <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6 flex items-center gap-4">
+            <div class="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center">
+                <i class="fas fa-calendar-check text-green-400 text-xl"></i>
+            </div>
+            <div>
+                <p class="text-slate-400 text-sm">End Date</p>
+                <p class="text-xl font-bold text-white">Jun 20, 2024</p>
+            </div>
+        </div>
+        <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6 flex items-center gap-4">
+            <div class="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center">
+                <i class="fas fa-gift text-purple-400 text-xl"></i>
+            </div>
+            <div>
+                <p class="text-slate-400 text-sm">Points Earned</p>
+                <p class="text-xl font-bold text-white">150</p>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Assigned Guide(s) -->
+    <div class="mb-10 mt-10">
+        <h2 class="text-xl font-semibold text-white mb-3">Assigned Guide(s)</h2>
+        <div class="flex flex-wrap gap-4">
+            <div class="flex items-center gap-3 bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-700/30">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Guide Name" class="w-10 h-10 rounded-full object-cover border-2 border-green-500">
+                <div>
+                    <span class="text-white font-semibold">Rahim Uddin</span>
+                    <span class="text-slate-400 text-xs ml-2">@rahim</span>
+                    <span class="text-xs text-green-400 ml-2">5 yrs exp</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-700/30">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Guide Name" class="w-10 h-10 rounded-full object-cover border-2 border-green-500">
+                <div>
+                    <span class="text-white font-semibold">Fatema Begum</span>
+                    <span class="text-slate-400 text-xs ml-2">@fatema</span>
+                    <span class="text-xs text-green-400 ml-2">3 yrs exp</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet Map for Location -->
+    <div class="mb-10">
+        <h2 class="text-xl font-semibold text-white mb-3">Location Map</h2>
+        <div id="map" style="width:100%;height:350px;border-radius:12px;overflow:hidden;"></div>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>
+            let map, marker;
+
+            async function showMap(locationStr) {
+            if (!locationStr) return;
+
+            const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(locationStr)}`;
+            const res = await fetch(url);
+            const data = await res.json();
+
+            if (data.length === 0) return;
+
+            const { lat, lon, display_name } = data[0];
+
+            if (!map) {
+                map = L.map('map', { scrollWheelZoom: false }).setView([lat, lon], 12);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+                marker = L.marker([lat, lon]).addTo(map)
+                .bindPopup(`<b>${display_name}</b>`).openPopup();
+                map.on('click', function() {
+                map.scrollWheelZoom.enable();
+                });
+                map.on('mouseout', function() {
+                map.scrollWheelZoom.disable();
+                });
+            } else {
+                map.setView([lat, lon], 12);
+                if (marker) {
+                marker.setLatLng([lat, lon]);
+                marker.setPopupContent(`<b>${display_name}</b>`).openPopup();
+                } else {
+                marker = L.marker([lat, lon]).addTo(map)
+                    .bindPopup(`<b>${display_name}</b>`).openPopup();
+                }
+            }
+            }
+
+            // Initial map load with location from context
+            document.addEventListener('DOMContentLoaded', function() {
+            const locationStr = "{{ location_str|default:'Dhaka' }}";
+            showMap(locationStr);
+            });
+        </script>
+
+    <!-- Tour Weather Forecast -->
+    <div class="mb-10 mt-10">
+        <h2 class="text-xl font-semibold text-white mb-3">Weather Forecast</h2>
+        <div id="weather-forecast" class="flex flex-wrap gap-4"></div>
+        <div class="mb-6">
+            <h3 class="text-white font-semibold mb-2">
+                Weather Forecast ({{ location_str|default:"Cox's Bazar" }})
+            </h3>
+            <div id="weather-cards" class="flex flex-wrap gap-4"></div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', async function() {
+                // Use location_str from Django context, fallback to Cox's Bazar
+                const locationStr = "{{ location_str|default:"Cox's Bazar" }}";
+                const startDate = "{{ start_date|default:'2025-10-17' }}";
+                const endDate = "{{ end_date|default:'2025-10-20' }}";
+                const cardsDiv = document.getElementById('weather-cards');
+                cardsDiv.innerHTML = "Loading...";
+                try {
+                    // Step 1: Get coordinates from Open-Meteo geocoding
+                    const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(locationStr)}`);
+                    const geoData = await geoRes.json();
+                    if (!geoData.results || geoData.results.length === 0) {
+                        cardsDiv.innerText = "Weather data not available for this location.";
+                        return;
+                    }
+                    const { latitude, longitude, name, country } = geoData.results[0];
+                    // Step 2: Get daily weather forecast for found location
+                    const weatherRes = await fetch(
+                        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weathercode,temperature_2m_max,temperature_2m_min&start_date=${startDate}&end_date=${endDate}&timezone=auto`
+                    );
+                    const weatherData = await weatherRes.json();
+                    if (!weatherData.daily || !weatherData.daily.time) {
+                        cardsDiv.innerText = "Weather data not available for this date range.";
+                        return;
+                    }
+                    const days = weatherData.daily.time;
+                    const codes = weatherData.daily.weathercode;
+                    const tempMax = weatherData.daily.temperature_2m_max;
+                    const tempMin = weatherData.daily.temperature_2m_min;
+                    // Weather code to FontAwesome icon mapping
+                    function getWeatherIconFA(code) {
+                        const icons = {
+                            0: '<i class="fas fa-sun text-yellow-400"></i>',
+                            1: '<i class="fas fa-cloud-sun text-yellow-300"></i>',
+                            2: '<i class="fas fa-cloud-sun text-yellow-300"></i>',
+                            3: '<i class="fas fa-cloud text-slate-300"></i>',
+                            45: '<i class="fas fa-smog text-slate-400"></i>',
+                            48: '<i class="fas fa-smog text-slate-400"></i>',
+                            51: '<i class="fas fa-cloud-rain text-blue-400"></i>',
+                            53: '<i class="fas fa-cloud-rain text-blue-400"></i>',
+                            55: '<i class="fas fa-cloud-rain text-blue-400"></i>',
+                            61: '<i class="fas fa-cloud-showers-heavy text-blue-400"></i>',
+                            63: '<i class="fas fa-cloud-showers-heavy text-blue-500"></i>',
+                            65: '<i class="fas fa-cloud-showers-heavy text-blue-600"></i>',
+                            71: '<i class="fas fa-snowflake text-blue-200"></i>',
+                            73: '<i class="fas fa-snowflake text-blue-300"></i>',
+                            75: '<i class="fas fa-snowflake text-blue-400"></i>',
+                            80: '<i class="fas fa-cloud-showers-heavy text-blue-400"></i>',
+                            81: '<i class="fas fa-cloud-showers-heavy text-blue-500"></i>',
+                            82: '<i class="fas fa-cloud-showers-heavy text-blue-600"></i>',
+                            95: '<i class="fas fa-bolt text-yellow-400"></i>',
+                            96: '<i class="fas fa-bolt text-yellow-400"></i>',
+                            99: '<i class="fas fa-bolt text-yellow-400"></i>',
+                        };
+                        return icons[code] || '<i class="fas fa-question text-slate-400"></i>';
+                    }
+                    let html = "";
+                    for (let i = 0; i < days.length; i++) {
+                        html += `
+                        <div class="bg-slate-800/60 border border-slate-700/40 rounded-lg p-4 flex flex-col items-center min-w-[120px] max-w-[150px]">
+                            <div class="text-lg font-semibold text-white mb-1">${new Date(days[i]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
+                            <div class="text-3xl mb-2">${getWeatherIconFA(codes[i])}</div>
+                            <div class="text-slate-300 text-sm">Max: <span class="font-bold text-white">${tempMax[i]}°C</span></div>
+                            <div class="text-slate-400 text-sm">Min: <span class="font-bold text-white">${tempMin[i]}°C</span></div>
+                        </div>
+                        `;
+                    }
+                    cardsDiv.innerHTML = html;
+                } catch (e) {
+                    cardsDiv.innerText = "Weather data not available for this location or date range.";
+                }
+            });
+        </script>
+        <!-- FontAwesome CDN (if not already included) -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    </div>
+
+    <!-- Tour Plan Roadmap -->
+    <div class="mb-12">
+        <h2 class="text-xl font-semibold text-white mb-3">Tour Plan</h2>
+        <div class="relative min-h-[400px] flex items-start">
+            <svg id="tour-plan-svg" class="absolute left-0 top-0 w-full h-full pointer-events-none" style="z-index:0;"></svg>
+            <div id="tour-plan-steps" class="flex flex-col w-full relative z-10">
+                <div class="flex flex-row items-center gap-6 mb-0 relative">
+                    <div class="tour-plan-dot w-7 h-7 rounded-full bg-white border-4 border-green-500 flex items-center justify-center text-green-700 font-bold text-lg shadow z-20">1</div>
+                    <div class="tour-plan-box bg-slate-800 rounded-lg px-6 py-4 shadow min-w-[220px] max-w-[340px] flex-1 relative">
+                        <div class="font-semibold text-white mb-1">Arrival & Check-in</div>
+                        <div class="text-slate-300 text-sm mb-1">Meet at hotel lobby, check-in, welcome drinks.</div>
+                        <div class="flex flex-wrap gap-4 text-xs text-slate-400 mt-2">
+                            <span><span class="font-semibold">Start:</span> 10:00</span>
+                            <span><span class="font-semibold">End:</span> 12:00</span>
+                            <span><span class="font-semibold">Status:</span> Scheduled</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-row items-center gap-6 mb-0 relative" style="margin-top:16px;">
+                    <div class="tour-plan-dot w-7 h-7 rounded-full bg-white border-4 border-green-500 flex items-center justify-center text-green-700 font-bold text-lg shadow z-20">2</div>
+                    <div class="tour-plan-box bg-slate-800 rounded-lg px-6 py-4 shadow min-w-[220px] max-w-[340px] flex-1 relative">
+                        <div class="font-semibold text-white mb-1">Beach Activities</div>
+                        <div class="text-slate-300 text-sm mb-1">Beach volleyball, swimming, sand art competition.</div>
+                        <div class="flex flex-wrap gap-4 text-xs text-slate-400 mt-2">
+                            <span><span class="font-semibold">Start:</span> 13:00</span>
+                            <span><span class="font-semibold">End:</span> 17:00</span>
+                            <span><span class="font-semibold">Status:</span> Scheduled</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-row items-center gap-6 mb-0 relative" style="margin-top:16px;">
+                    <div class="tour-plan-dot w-7 h-7 rounded-full bg-white border-4 border-green-500 flex items-center justify-center text-green-700 font-bold text-lg shadow z-20">3</div>
+                    <div class="tour-plan-box bg-slate-800 rounded-lg px-6 py-4 shadow min-w-[220px] max-w-[340px] flex-1 relative">
+                        <div class="font-semibold text-white mb-1">Local Dinner</div>
+                        <div class="text-slate-300 text-sm mb-1">Enjoy local seafood at a beachside restaurant.</div>
+                        <div class="flex flex-wrap gap-4 text-xs text-slate-400 mt-2">
+                            <span><span class="font-semibold">Start:</span> 19:00</span>
+                            <span><span class="font-semibold">End:</span> 21:00</span>
+                            <span><span class="font-semibold">Status:</span> Scheduled</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                function getDotCenters() {
+                    const stepsDiv = document.getElementById('tour-plan-steps');
+                    if (!stepsDiv) return [];
+                    const dots = stepsDiv.querySelectorAll('.tour-plan-dot');
+                    return Array.from(dots).map(dot => {
+                        const rect = dot.getBoundingClientRect();
+                        const parentRect = stepsDiv.getBoundingClientRect();
+                        return {
+                            x: rect.left - parentRect.left + rect.width / 2,
+                            y: rect.top - parentRect.top + rect.height / 2
+                        };
+                    });
+                }
+                function drawRoadmapPath() {
+                    const svg = document.getElementById('tour-plan-svg');
+                    if (!svg) return;
+                    svg.innerHTML = '';
+                    const centers = getDotCenters();
+                    if (centers.length < 2) return;
+                    let d = '';
+                    for (let i = 0; i < centers.length - 1; i++) {
+                        const from = centers[i];
+                        const to = centers[i + 1];
+                        d += `M${from.x},${from.y} L${to.x},${to.y} `;
+                    }
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', d);
+                    path.setAttribute('stroke', '#22c55e');
+                    path.setAttribute('stroke-width', '6');
+                    path.setAttribute('fill', 'none');
+                    path.setAttribute('stroke-linecap', 'round');
+                    path.setAttribute('stroke-linejoin', 'round');
+                    path.setAttribute('opacity', '0.8');
+                    svg.appendChild(path);
+                }
+                setTimeout(drawRoadmapPath, 80);
+                window.addEventListener('resize', () => setTimeout(drawRoadmapPath, 100));
+            });
+        </script>
+    </div>
+
+    <!-- Tour Images Gallery -->
+    <div class="mb-12">
+        <h2 class="text-xl font-semibold text-white mb-3">Gallery</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Tour Image" class="w-full h-40 object-cover rounded-lg border-2 border-slate-700 shadow">
+            <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=400&q=80" alt="Tour Image" class="w-full h-40 object-cover rounded-lg border-2 border-slate-700 shadow">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Tour Image" class="w-full h-40 object-cover rounded-lg border-2 border-slate-700 shadow">
+            <img src="https://images.unsplash.com/photo-1465101178521-c1a4c8a0f8f5?auto=format&fit=crop&w=400&q=80" alt="Tour Image" class="w-full h-40 object-cover rounded-lg border-2 border-slate-700 shadow">
+        </div>
+    </div>
+
+    <!-- Tour Members -->
+    <div class="mb-12">
+        <h2 class="text-xl font-semibold text-white mb-3">Tour Members</h2>
+        <div class="flex flex-wrap gap-4">
+            <div class="flex items-center gap-3 bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-700/30">
+                <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="Member Name" class="w-8 h-8 rounded-full object-cover border-2 border-blue-500">
+                <span class="text-white font-semibold">Jamal</span>
+                <span class="text-slate-400 text-xs ml-2">@jamal</span>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-700/30">
+                <img src="https://randomuser.me/api/portraits/women/21.jpg" alt="Member Name" class="w-8 h-8 rounded-full object-cover border-2 border-blue-500">
+                <span class="text-white font-semibold">Shila</span>
+                <span class="text-slate-400 text-xs ml-2">@shila</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Reviews -->
+    <div class="mb-12">
+        <h2 class="text-xl font-semibold text-white mb-3">Reviews</h2>
+        <div class="space-y-6">
+            <div class="bg-slate-800/60 rounded-lg p-6 border border-slate-700/40 flex flex-col gap-2">
+                <div class="flex items-center gap-3">
+                    <img src="https://randomuser.me/api/portraits/men/14.jpg" alt="Reviewer" class="w-8 h-8 rounded-full object-cover border-2 border-yellow-500">
+                    <span class="text-white font-semibold">Sabbir</span>
+                    <span class="text-slate-400 text-xs ml-2">@sabbir</span>
+                    <span class="ml-auto flex items-center gap-1 text-yellow-400 font-bold">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </span>
+                </div>
+                <div class="text-slate-300 text-sm mt-2">Amazing experience! The guides were friendly and the beach was beautiful.</div>
+                <div class="text-xs text-slate-500 mt-1">Jun 21, 2024 18:30</div>
+            </div>
+            <div class="bg-slate-800/60 rounded-lg p-6 border border-slate-700/40 flex flex-col gap-2">
+                <div class="flex items-center gap-3">
+                    <img src="https://randomuser.me/api/portraits/women/18.jpg" alt="Reviewer" class="w-8 h-8 rounded-full object-cover border-2 border-yellow-500">
+                    <span class="text-white font-semibold">Mitu</span>
+                    <span class="text-slate-400 text-xs ml-2">@mitu</span>
+                    <span class="ml-auto flex items-center gap-1 text-yellow-400 font-bold">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </span>
+                </div>
+                <div class="text-slate-300 text-sm mt-2">Loved the food and the activities. Highly recommended!</div>
+                <div class="text-xs text-slate-500 mt-1">Jun 22, 2024 10:15</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

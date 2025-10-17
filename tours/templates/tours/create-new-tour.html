@@ -1,0 +1,725 @@
+{% extends 'tourist/tourist-dashboard-base.html' %}
+{% load static %}
+{% block title %}Create New Tour - TourDibo{% endblock %}
+
+{% block tourist_content %}
+<div class="max-w-7xl mx-auto px-6 py-10">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-white font-heading mb-1">Create a New Tour</h1>
+        <p class="text-slate-400">Fill in the details below to publish your next adventure.</p>
+    </div>
+
+    <!-- Tour Creation Form (no card, just in main content pane, full width) -->
+    <form method="post" enctype="multipart/form-data" class="w-full flex flex-col md:flex-row gap-10" id="create-new-tour-form">
+        <!-- Left Side: Main Tour Info -->
+        <div class="flex-1 space-y-6">
+            <!-- Title -->
+            <div>
+                <label class="block text-slate-300 font-medium mb-2" for="title">Tour Title <span class="text-red-500">*</span></label>
+                <input type="text" name="title" id="title" required maxlength="150"
+                    class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g. Himalayan Adventure">
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label class="block text-slate-300 font-medium mb-2" for="description">Description <span class="text-red-500">*</span></label>
+                <textarea name="description" id="description" rows="4" required
+                    class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Describe your tour..."></textarea>
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label class="block text-slate-300 font-medium mb-2" for="location">Location <span class="text-red-500">*</span></label>
+                <input type="text" name="location" id="location" required maxlength="150"
+                    class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g. Kathmandu, Nepal">
+            </div>
+
+            <!-- Dates -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-slate-300 font-medium mb-2" for="start_date">Start Date <span class="text-red-500">*</span></label>
+                    <input type="date" name="start_date" id="start_date" required
+                        class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-medium mb-2" for="end_date">End Date <span class="text-red-500">*</span></label>
+                    <input type="date" name="end_date" id="end_date" required
+                        class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                </div>
+            </div>
+
+            <!-- Price & Slot Limit -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-slate-300 font-medium mb-2" for="price">Price (USD) <span class="text-red-500">*</span></label>
+                    <input type="number" name="price" id="price" min="0" step="0.01" required
+                        class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g. 499.99">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-medium mb-2" for="slot_limit">Slot Limit <span class="text-red-500">*</span></label>
+                    <input type="number" name="slot_limit" id="slot_limit" min="1" required
+                        class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g. 20">
+                </div>
+            </div>
+
+            <!-- Tour Type -->
+            <div>
+                <label class="block text-slate-300 font-medium mb-2" for="tour_type">Tour Type <span class="text-red-500">*</span></label>
+                <select name="tour_type" id="tour_type" required
+                    class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                    <option value="solo">Solo</option>
+                    <option value="couple">Couple</option>
+                    <option value="family">Family</option>
+                    <option value="group">Group</option>
+                    <option value="corporate">Corporate</option>
+                </select>
+            </div>
+
+            <!-- Tags (Search & Add) -->
+            <div>
+                <label class="block text-slate-300 font-medium mb-2">Tags</label>
+                <div class="relative">
+                    <input type="text" id="tag-search-input" class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Search or add tag and press Enter">
+                    <ul id="tag-suggestions" class="absolute z-10 left-0 right-0 bg-slate-800 border border-slate-700/40 rounded-lg mt-1 max-h-40 overflow-y-auto hidden"></ul>
+                </div>
+                <div id="selected-tags" class="flex flex-wrap gap-2 mt-3"></div>
+                <input type="hidden" name="tags" id="tags-hidden">
+                <p class="text-xs text-slate-500 mt-1">Search and add multiple tags or create your own.</p>
+            </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Predefined tags
+                    const availableTags = [
+                        "Adventure", "Nature", "Beach", "Culture", "Wildlife", "Hiking", "City", "Relaxation"
+                    ];
+                    const input = document.getElementById('tag-search-input');
+                    const suggestions = document.getElementById('tag-suggestions');
+                    const selectedTagsDiv = document.getElementById('selected-tags');
+                    const hiddenInput = document.getElementById('tags-hidden');
+                    let selectedTags = [];
+
+                    function updateHiddenInput() {
+                        hiddenInput.value = selectedTags.join(',');
+                    }
+
+                    function renderSelectedTags() {
+                        selectedTagsDiv.innerHTML = '';
+                        selectedTags.forEach(tag => {
+                            const tagEl = document.createElement('span');
+                            tagEl.className = "bg-blue-700/80 text-white px-3 py-1 rounded-full flex items-center gap-2 text-sm";
+                            tagEl.textContent = tag;
+                            const removeBtn = document.createElement('button');
+                            removeBtn.type = "button";
+                            removeBtn.className = "ml-1 text-white hover:text-red-400 focus:outline-none";
+                            removeBtn.innerHTML = "&times;";
+                            removeBtn.onclick = function() {
+                                selectedTags = selectedTags.filter(t => t !== tag);
+                                renderSelectedTags();
+                                updateHiddenInput();
+                            };
+                            tagEl.appendChild(removeBtn);
+                            selectedTagsDiv.appendChild(tagEl);
+                        });
+                    }
+
+                    function showSuggestions(filtered) {
+                        suggestions.innerHTML = '';
+                        if (filtered.length === 0) {
+                            suggestions.classList.add('hidden');
+                            return;
+                        }
+                        filtered.forEach(tag => {
+                            const li = document.createElement('li');
+                            li.className = "px-4 py-2 cursor-pointer hover:bg-blue-600/40 text-slate-200";
+                            li.textContent = tag;
+                            li.onclick = function() {
+                                if (!selectedTags.includes(tag)) {
+                                    selectedTags.push(tag);
+                                    renderSelectedTags();
+                                    updateHiddenInput();
+                                }
+                                suggestions.classList.add('hidden');
+                                input.value = '';
+                            };
+                            suggestions.appendChild(li);
+                        });
+                        suggestions.classList.remove('hidden');
+                    }
+
+                    input.addEventListener('input', function() {
+                        const val = input.value.trim().toLowerCase();
+                        if (val === '') {
+                            suggestions.classList.add('hidden');
+                            return;
+                        }
+                        const filtered = availableTags.filter(tag =>
+                            tag.toLowerCase().includes(val) && !selectedTags.includes(tag)
+                        );
+                        showSuggestions(filtered);
+                    });
+
+                    input.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' && input.value.trim() !== '') {
+                            e.preventDefault();
+                            const tag = input.value.trim();
+                            if (!selectedTags.includes(tag)) {
+                                selectedTags.push(tag);
+                                renderSelectedTags();
+                                updateHiddenInput();
+                            }
+                            input.value = '';
+                            suggestions.classList.add('hidden');
+                        }
+                    });
+
+                    document.addEventListener('click', function(e) {
+                        if (!suggestions.contains(e.target) && e.target !== input) {
+                            suggestions.classList.add('hidden');
+                        }
+                    });
+
+                    // Initial update
+                    renderSelectedTags();
+                    updateHiddenInput();
+                });
+            </script>
+
+            <!-- Photo Upload -->
+            <div>
+                <label class="block text-slate-300 font-medium mb-2" for="photo">Tour Cover Photo</label>
+                <input type="file" name="photo" id="photo" accept="image/*"
+                    class="block w-full text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-600/80 file:text-white hover:file:bg-blue-700/80 transition">
+            </div>
+        </div>
+
+        <!-- Right Side: Assign Guide & Tour Plan -->
+        <div class="w-full md:w-[400px] flex-shrink-0 space-y-8">
+            
+
+        
+                <!-- Registration Points Input -->
+                <div class="mb-4">
+                    <label class="block text-slate-300 font-medium mb-2" for="registration_points">
+                        Registration Points <span class="text-red-500">*</span>
+                    </label>
+                    <input type="number" name="registration_points" id="registration_points" min="0" required
+                        class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+                        placeholder="e.g. 50">
+                    <p class="text-xs text-slate-500 mt-1">How many points will a user earn for registering for this tour?</p>
+                </div>
+            
+            <!-- Assign Guide(s) -->
+            <div>
+            <label class="block text-slate-300 font-medium mb-2" for="guide-search-input">
+                Assign Guide(s) <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+                <input type="text" id="guide-search-input"
+                    class="w-full px-4 py-2 rounded-lg bg-slate-900/70 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+                    placeholder="Search and add guide by name or username" autocomplete="off">
+                <ul id="guide-suggestions"
+                    class="absolute z-10 left-0 right-0 bg-slate-800 border border-slate-700/40 rounded-lg mt-1 max-h-40 overflow-y-auto hidden"></ul>
+            </div>
+            <div id="selected-guides" class="flex flex-wrap gap-2 mt-3"></div>
+            <input type="hidden" name="guides" id="guides-hidden" required>
+            <p class="text-xs text-slate-500 mt-1">At least one guide must be assigned. Search and add multiple guides.</p>
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    // Prepare guide list from Django context
+                    const availableGuides = [
+                        {% for guide in guides %}
+                        {
+                            id: "{{ guide.id }}",
+                            name: "{{ guide.get_full_name|default:guide.username|escapejs }}",
+                            username: "{{ guide.username|escapejs }}"
+                        },
+                        {% endfor %}
+                    ];
+                    const input = document.getElementById('guide-search-input');
+                    const suggestions = document.getElementById('guide-suggestions');
+                    const selectedGuidesDiv = document.getElementById('selected-guides');
+                    const hiddenInput = document.getElementById('guides-hidden');
+                    let selectedGuides = [];
+
+                    function updateHiddenInput() {
+                        hiddenInput.value = selectedGuides.map(g => g.id).join(',');
+                        hiddenInput.setCustomValidity(selectedGuides.length === 0 ? "Please select at least one guide." : "");
+                    }
+
+                    function renderSelectedGuides() {
+                        selectedGuidesDiv.innerHTML = '';
+                        selectedGuides.forEach(guide => {
+                            const guideEl = document.createElement('span');
+                            guideEl.className = "bg-blue-700/80 text-white px-3 py-1 rounded-full flex items-center gap-2 text-sm";
+                            guideEl.textContent = guide.name + (guide.username ? ` (@${guide.username})` : '');
+                            const removeBtn = document.createElement('button');
+                            removeBtn.type = "button";
+                            removeBtn.className = "ml-1 text-white hover:text-red-400 focus:outline-none";
+                            removeBtn.innerHTML = "&times;";
+                            removeBtn.onclick = function () {
+                                selectedGuides = selectedGuides.filter(g => g.id !== guide.id);
+                                renderSelectedGuides();
+                                updateHiddenInput();
+                            };
+                            guideEl.appendChild(removeBtn);
+                            selectedGuidesDiv.appendChild(guideEl);
+                        });
+                    }
+
+                    function showSuggestions(filtered) {
+                        suggestions.innerHTML = '';
+                        if (filtered.length === 0) {
+                            suggestions.classList.add('hidden');
+                            return;
+                        }
+                        filtered.forEach(guide => {
+                            const li = document.createElement('li');
+                            li.className = "px-4 py-2 cursor-pointer hover:bg-blue-600/40 text-slate-200";
+                            li.textContent = guide.name + (guide.username ? ` (@${guide.username})` : '');
+                            li.onclick = function () {
+                                if (!selectedGuides.some(g => g.id === guide.id)) {
+                                    selectedGuides.push(guide);
+                                    renderSelectedGuides();
+                                    updateHiddenInput();
+                                }
+                                suggestions.classList.add('hidden');
+                                input.value = '';
+                            };
+                            suggestions.appendChild(li);
+                        });
+                        suggestions.classList.remove('hidden');
+                    }
+
+                    input.addEventListener('input', function () {
+                        const val = input.value.trim().toLowerCase();
+                        if (val === '') {
+                            suggestions.classList.add('hidden');
+                            return;
+                        }
+                        const filtered = availableGuides.filter(guide =>
+                            (guide.name && guide.name.toLowerCase().includes(val) ||
+                                guide.username && guide.username.toLowerCase().includes(val))
+                            && !selectedGuides.some(g => g.id === guide.id)
+                        );
+                        showSuggestions(filtered);
+                    });
+
+                    input.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' && suggestions.children.length > 0) {
+                            e.preventDefault();
+                            suggestions.children[0].click();
+                        }
+                    });
+
+                    document.addEventListener('click', function (e) {
+                        if (!suggestions.contains(e.target) && e.target !== input) {
+                            suggestions.classList.add('hidden');
+                        }
+                    });
+
+                    // Initial update
+                    renderSelectedGuides();
+                    updateHiddenInput();
+                });
+            </script>
+            </div>
+
+            <!-- Tour Plan Section -->
+            <div id="tour-plan-section">
+                <label class="block text-slate-300 font-medium mb-0">Tour Plan</label>
+                <!-- Custom Roadmap Visualization -->
+                <div class="relative min-h-[400px] flex items-start">
+                    <!-- SVG Path for Mapping -->
+                    <svg id="tour-plan-svg" class="absolute left-0 top-0 w-full h-full pointer-events-none" style="z-index:0;"></svg>
+                    <!-- Steps (dots and boxes) -->
+                    <div id="tour-plan-steps" class="flex flex-col w-full relative z-10"></div>
+                </div>
+                <input type="hidden" name="tour_plan" id="tour-plan-hidden">
+
+                <!-- Plan Details List (hidden, for accessibility/search) -->
+                <div id="tour-plan-details" class="mt-6 space-y-4 hidden"></div>
+                <!-- Create New Plan Button: Always below the plan roadmap -->
+                <div class="flex items-center gap-3 mt-6">
+                    <button type="button" id="add-plan-btn"
+                        class="py-2 px-5 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow transition text-base"
+                        style="margin-top:0;">
+                        + Create New Plan
+                    </button>
+            </div>
+                <!-- Note: Sorting Info -->
+                <div class="mt-2 text-xs text-slate-400 italic">
+                    Note: After saving, plans will always be shown sorted by date/time, even if you rearrange them.
+                </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // --- Custom Roadmap Drawing ---
+                    let tourPlans = [];
+                    let editingIndex = null;
+
+                    // Elements
+                    const stepsDiv = document.getElementById('tour-plan-steps');
+                    const svg = document.getElementById('tour-plan-svg');
+                    const planDetailsDiv = document.getElementById('tour-plan-details');
+                    const tourPlanHidden = document.getElementById('tour-plan-hidden');
+
+                    // Helper: Get dot positions after render
+                    function getDotCenters() {
+                        const dots = stepsDiv.querySelectorAll('.tour-plan-dot');
+                        return Array.from(dots).map(dot => {
+                            const rect = dot.getBoundingClientRect();
+                            const parentRect = stepsDiv.getBoundingClientRect();
+                            return {
+                                x: rect.left - parentRect.left + rect.width / 2,
+                                y: rect.top - parentRect.top + rect.height / 2
+                            };
+                        });
+                    }
+
+                    // Draw SVG path connecting the dots (numbering)
+                    function drawRoadmapPath() {
+                        svg.innerHTML = '';
+                        const centers = getDotCenters();
+                        if (centers.length < 2) return;
+
+                        let d = '';
+                        for (let i = 0; i < centers.length - 1; i++) {
+                            const from = centers[i];
+                            const to = centers[i + 1];
+                            d += `M${from.x},${from.y} L${to.x},${to.y} `;
+                        }
+                        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        path.setAttribute('d', d);
+                        path.setAttribute('stroke', '#22c55e'); // green-500
+                        path.setAttribute('stroke-width', '6');
+                        path.setAttribute('fill', 'none');
+                        path.setAttribute('stroke-linecap', 'round');
+                        path.setAttribute('stroke-linejoin', 'round');
+                        path.setAttribute('opacity', '0.8');
+                        svg.appendChild(path);
+                    }
+
+                    // Sort plans by date+time before rendering
+                    function sortPlans(plans) {
+                        return plans.slice().sort((a, b) => {
+                            // If both have date, sort by date, then time
+                            if (a.date && b.date) {
+                                if (a.date !== b.date) return a.date.localeCompare(b.date);
+                                if (a.time && b.time) return a.time.localeCompare(b.time);
+                                if (a.time) return -1;
+                                if (b.time) return 1;
+                                return 0;
+                            }
+                            // If only one has date, that comes first
+                            if (a.date && !b.date) return -1;
+                            if (!a.date && b.date) return 1;
+                            // Otherwise, keep original order
+                            return 0;
+                        });
+                    }
+
+                    // Render steps as dot+box vertically, spaced
+                    function renderSteps() {
+                        stepsDiv.innerHTML = '';
+                        const GAP = 16; // px, reduced gap between plans
+                        const sortedPlans = sortPlans(tourPlans);
+                        sortedPlans.forEach((plan, idx) => {
+                            // Step container
+                            const step = document.createElement('div');
+                            step.className = "flex flex-row items-center gap-6 mb-0 relative";
+                            // Add consistent margin-top except for first
+                            if (idx !== 0) {
+                                step.style.marginTop = GAP + 'px';
+                            }
+                            // Dot (numbering)
+                            const dot = document.createElement('div');
+                            dot.className = "tour-plan-dot w-7 h-7 rounded-full bg-white border-4 border-green-500 flex items-center justify-center text-green-700 font-bold text-lg shadow cursor-pointer z-20";
+                            dot.textContent = idx + 1;
+                            dot.title = plan.title;
+                            dot.onclick = () => openEditPlan(tourPlans.indexOf(plan));
+                            step.appendChild(dot);
+                            // Box
+                            const box = document.createElement('div');
+                            box.className = "tour-plan-box bg-slate-800 rounded-lg px-6 py-4 shadow min-w-[220px] max-w-[340px] flex-1 relative";
+                            // Title row with edit/delete
+                            const titleRow = document.createElement('div');
+                            titleRow.className = "flex items-center justify-between gap-2";
+                            const title = document.createElement('div');
+                            title.className = "font-semibold text-white";
+                            title.textContent = plan.title;
+                            titleRow.appendChild(title);
+
+                            const actions = document.createElement('div');
+                            // Edit button (pencil icon)
+                            const editBtn = document.createElement('button');
+                            editBtn.type = "button";
+                            editBtn.className = "text-blue-400 hover:text-blue-600 mr-2";
+                            editBtn.title = "Edit";
+                            editBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="inline w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5h2M12 7v10M5 12h14" /></svg>';
+                            editBtn.onclick = () => openEditPlan(tourPlans.indexOf(plan));
+                            actions.appendChild(editBtn);
+                            // Delete button
+                            const deleteBtn = document.createElement('button');
+                            deleteBtn.type = "button";
+                            deleteBtn.className = "text-red-400 hover:text-red-600";
+                            deleteBtn.title = "Delete";
+                            deleteBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="inline w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
+                            deleteBtn.onclick = () => deletePlan(tourPlans.indexOf(plan));
+                            actions.appendChild(deleteBtn);
+
+                            titleRow.appendChild(actions);
+                            box.appendChild(titleRow);
+
+                            // Description
+                            if (plan.description) {
+                                const desc = document.createElement('div');
+                                desc.className = "text-slate-300 text-sm mt-1";
+                                desc.textContent = plan.description;
+                                box.appendChild(desc);
+                            }
+                            // Location, Date, Time
+                            const meta = document.createElement('div');
+                            meta.className = "flex flex-wrap gap-4 text-xs text-slate-400 mt-2";
+                            if (plan.location) {
+                                const loc = document.createElement('span');
+                                loc.innerHTML = '<span class="font-semibold">Location:</span> ' + plan.location;
+                                meta.appendChild(loc);
+                            }
+                            if (plan.date) {
+                                const date = document.createElement('span');
+                                date.innerHTML = '<span class="font-semibold">Date:</span> ' + plan.date;
+                                meta.appendChild(date);
+                            }
+                            if (plan.time) {
+                                const time = document.createElement('span');
+                                time.innerHTML = '<span class="font-semibold">Time:</span> ' + plan.time;
+                                meta.appendChild(time);
+                            }
+                            if (meta.children.length > 0) box.appendChild(meta);
+
+                            step.appendChild(box);
+                            stepsDiv.appendChild(step);
+                        });
+                        // After DOM update, draw SVG path
+                        setTimeout(drawRoadmapPath, 50);
+                    }
+
+                    // Plan modal logic (reuse from your main script)
+                    function openPlanModal(editIdx = null) {
+                        editingIndex = editIdx;
+                        const planModal = document.getElementById('plan-modal');
+                        const planTitle = document.getElementById('plan-title');
+                        const planDescription = document.getElementById('plan-description');
+                        const planLocation = document.getElementById('plan-location');
+                        const planDate = document.getElementById('plan-date');
+                        const planTime = document.getElementById('plan-time');
+                        const planModalTitle = document.getElementById('plan-modal-title');
+                        if (editIdx !== null) {
+                            // Editing
+                            const plan = tourPlans[editIdx];
+                            planTitle.value = plan.title;
+                            planDescription.value = plan.description || '';
+                            planLocation.value = plan.location || '';
+                            planDate.value = plan.date || '';
+                            planTime.value = plan.time || '';
+                            planModalTitle.textContent = "Edit Tour Plan";
+                        } else {
+                            // Creating new
+                            planTitle.value = '';
+                            planDescription.value = '';
+                            planLocation.value = '';
+                            planDate.value = '';
+                            planTime.value = '';
+                            planModalTitle.textContent = "Create Tour Plan";
+                        }
+                        planModal.classList.remove('hidden');
+                    }
+                    function closeModal() {
+                        document.getElementById('plan-modal').classList.add('hidden');
+                    }
+                    function openEditPlan(idx) {
+                        openPlanModal(idx);
+                    }
+                    function savePlan() {
+                        const planTitle = document.getElementById('plan-title');
+                        const planDescription = document.getElementById('plan-description');
+                        const planLocation = document.getElementById('plan-location');
+                        const planDate = document.getElementById('plan-date');
+                        const planTime = document.getElementById('plan-time');
+                        const title = planTitle.value.trim();
+                        if (!title) {
+                            planTitle.focus();
+                            return;
+                        }
+                        const plan = {
+                            title: title,
+                            description: planDescription.value.trim(),
+                            location: planLocation.value.trim(),
+                            date: planDate.value,
+                            time: planTime.value
+                        };
+                        if (editingIndex !== null) {
+                            tourPlans[editingIndex] = plan;
+                        } else {
+                            tourPlans.push(plan);
+                        }
+                        updateHiddenInput();
+                        renderSteps();
+                        renderPlanDetails();
+                        closeModal();
+                    }
+                    function deletePlan(idx) {
+                        if (confirm('Are you sure you want to delete this plan?')) {
+                            tourPlans.splice(idx, 1);
+                            updateHiddenInput();
+                            renderSteps();
+                            renderPlanDetails();
+                        }
+                    }
+                    function updateHiddenInput() {
+                        tourPlanHidden.value = JSON.stringify(tourPlans);
+                    }
+                    // For accessibility/search: render details in hidden div
+                    function renderPlanDetails() {
+                        planDetailsDiv.innerHTML = '';
+                        if (tourPlans.length === 0) {
+                            planDetailsDiv.innerHTML = '<div class="text-slate-500 text-sm">No tour plans added yet.</div>';
+                            return;
+                        }
+                        const sortedPlans = sortPlans(tourPlans);
+                        sortedPlans.forEach((plan, idx) => {
+                            const planBox = document.createElement('div');
+                            planBox.className = "bg-slate-800 rounded-lg p-4 shadow flex flex-col gap-2 relative";
+                            // Title row with edit/delete
+                            const titleRow = document.createElement('div');
+                            titleRow.className = "flex items-center justify-between gap-2";
+                            const title = document.createElement('div');
+                            title.className = "font-semibold text-white";
+                            title.textContent = plan.title;
+                            titleRow.appendChild(title);
+
+                            const actions = document.createElement('div');
+                            // Edit button (pencil icon)
+                            const editBtn = document.createElement('button');
+                            editBtn.type = "button";
+                            editBtn.className = "text-blue-400 hover:text-blue-600 mr-2";
+                            editBtn.title = "Edit";
+                            editBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="inline w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536M9 13l6-6m2 2l-6 6m-2 2h6a2 2 0 002-2v-6a2 2 0 00-2-2h-6a2 2 0 00-2 2v6a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 3.487a2.25 2.25 0 113.182 3.182l-9.193 9.193a2 2 0 01-.878.513l-3.193.798a.5.5 0 01-.606-.606l.798-3.193a2 2 0 01.513-.878l9.193-9.193z"/></svg>';
+                            editBtn.onclick = () => openEditPlan(tourPlans.indexOf(plan));
+                            actions.appendChild(editBtn);
+                            // Delete button
+                            const deleteBtn = document.createElement('button');
+                            deleteBtn.type = "button";
+                            deleteBtn.className = "text-red-400 hover:text-red-600";
+                            deleteBtn.title = "Delete";
+                            deleteBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="inline w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
+                            deleteBtn.onclick = () => deletePlan(tourPlans.indexOf(plan));
+                            actions.appendChild(deleteBtn);
+
+                            titleRow.appendChild(actions);
+                            planBox.appendChild(titleRow);
+
+                            // Description
+                            if (plan.description) {
+                                const desc = document.createElement('div');
+                                desc.className = "text-slate-300 text-sm";
+                                desc.textContent = plan.description;
+                                planBox.appendChild(desc);
+                            }
+                            // Location, Date, Time
+                            const meta = document.createElement('div');
+                            meta.className = "flex flex-wrap gap-4 text-xs text-slate-400";
+                            if (plan.location) {
+                                const loc = document.createElement('span');
+                                loc.innerHTML = '<span class="font-semibold">Location:</span> ' + plan.location;
+                                meta.appendChild(loc);
+                            }
+                            if (plan.date) {
+                                const date = document.createElement('span');
+                                date.innerHTML = '<span class="font-semibold">Date:</span> ' + plan.date;
+                                meta.appendChild(date);
+                            }
+                            if (plan.time) {
+                                const time = document.createElement('span');
+                                time.innerHTML = '<span class="font-semibold">Time:</span> ' + plan.time;
+                                meta.appendChild(time);
+                            }
+                            if (meta.children.length > 0) planBox.appendChild(meta);
+
+                            planDetailsDiv.appendChild(planBox);
+                        });
+                    }
+
+                    // Modal events
+                    document.getElementById('add-plan-btn').addEventListener('click', () => openPlanModal());
+                    document.getElementById('close-plan-modal').addEventListener('click', closeModal);
+                    document.getElementById('save-plan-btn').addEventListener('click', savePlan);
+                    document.getElementById('plan-modal').addEventListener('click', function(e) {
+                        if (e.target === this) closeModal();
+                    });
+
+                    // Initial render
+                    renderSteps();
+                    renderPlanDetails();
+                    updateHiddenInput();
+
+                    // Redraw SVG on window resize (for responsive)
+                    window.addEventListener('resize', () => setTimeout(drawRoadmapPath, 100));
+                });
+            </script>
+    </form>
+
+    <!-- Modal for Creating/Editing Plan -->
+    <div id="plan-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden">
+        <div class="bg-slate-900 rounded-lg p-8 w-full max-w-lg relative">
+            <button type="button" id="close-plan-modal" class="absolute top-3 right-3 text-slate-400 hover:text-red-400 text-2xl">&times;</button>
+            <h3 class="text-xl font-bold text-white mb-4" id="plan-modal-title">Create Tour Plan</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-slate-300 font-medium mb-2" for="plan-title">Title <span class="text-red-500">*</span></label>
+                    <input type="text" id="plan-title" class="w-full px-4 py-2 rounded-lg bg-slate-800 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition" maxlength="100" required>
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-medium mb-2" for="plan-description">Description</label>
+                    <textarea id="plan-description" rows="3" class="w-full px-4 py-2 rounded-lg bg-slate-800 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"></textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-medium mb-2" for="plan-location">Location</label>
+                    <input type="text" id="plan-location" class="w-full px-4 py-2 rounded-lg bg-slate-800 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition" maxlength="150">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 font-medium mb-2" for="plan-date">Date</label>
+                        <input type="date" id="plan-date" class="w-full px-4 py-2 rounded-lg bg-slate-800 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-medium mb-2" for="plan-time">Time</label>
+                        <input type="time" id="plan-time" class="w-full px-4 py-2 rounded-lg bg-slate-800 border border-slate-700/40 text-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button type="button" id="save-plan-btn"
+                    class="py-2 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow transition text-base">
+                    Save
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    
+            {% csrf_token %}
+    </form>
+    <!-- Submit Buttons: Always at the bottom, full width -->
+    <div class="w-full flex flex-col md:flex-row gap-4 mt-10">
+        <button type="submit" form="create-new-tour-form" name="action" value="draft"
+            class="w-full md:w-auto py-3 px-6 bg-slate-600 hover:bg-slate-700 text-white font-semibold rounded-lg shadow transition text-lg">
+            Save as Draft
+        </button>
+        <button type="submit" form="create-new-tour-form" name="action" value="publish"
+            class="w-full md:w-auto py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow transition text-lg mt-0">
+            Create &amp; Publish
+        </button>
+    </div>
+</div>
+{% endblock %}

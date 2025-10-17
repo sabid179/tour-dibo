@@ -8,5 +8,7 @@ urlpatterns = [
     path('guide/', include('guide.urls')),
     path('tourist/', include('tourist.urls')),
     path('tours/', include('tours.urls')),
+    path('offerdiscounts/', include('offerdiscounts.urls')),
+    path('payments/', include('payments.urls')),
     path('', include('core.urls')),
 ]

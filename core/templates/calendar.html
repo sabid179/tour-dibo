@@ -1,4 +1,13 @@
-{% extends 'tourist/tourist-dashboard-base.html' %}
+{% if user.is_authenticated and user.is_tourist %}
+    {% extends 'tourist/tourist-dashboard-base.html' %}
+{% elif user.is_authenticated and user.is_guide %}
+    {% extends 'guide/guide-dashboard-base.html' %}
+{% elif request.user_data.role == 'admin' %}
+    {% extends 'admin/admin-dashboard-base.html' %}
+{% else %}
+    {% extends 'base.html' %}
+{% endif %}
+
 {% load static %}
 
 {% block title %}Calendar - TourDibo{% endblock %}

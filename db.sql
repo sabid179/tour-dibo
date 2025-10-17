@@ -23,14 +23,6 @@ create table users (
   constraint pk_users primary key (id)
 );
 
-create table guides (
-  id int,
-  availability_status enum('available','unavailable') default 'available',
-  experience_years int,
-  constraint pk_guides primary key (id),
-  constraint fk_guides_users foreign key (id) references users(id) on delete cascade
-);
-
 create table tours (
   id int auto_increment,
   title varchar(150) not null,
@@ -76,7 +68,7 @@ create table tour_guide_assignments (
   assignment_status enum('confirmed', 'pending') default 'confirmed',
   constraint pk_tour_guide_assignments primary key (id),
   constraint fk_tour_guide_assignments_tours foreign key (tour_id) references tours(id) on delete cascade,
-  constraint fk_tour_guide_assignments_users foreign key (guide_id) references guides(id) on delete cascade
+  constraint fk_tour_guide_assignments_users foreign key (guide_id) references users(id) on delete cascade
 );
 
 create table tags (
@@ -259,7 +251,7 @@ create table guide_applications (
   user_id int not null,
   experience text,
   bio text,
-  cv text,
+  cv longblob,
   status enum('pending','approved','rejected') default 'pending',
   applied_at timestamp default current_timestamp,
   constraint pk_guide_applications primary key (id),
@@ -273,7 +265,7 @@ create table guide_locations (
   longitude decimal(10,6),
   updated_at timestamp default current_timestamp,
   constraint pk_guide_locations primary key (id),
-  constraint fk_guide_locations_guides foreign key (guide_id) references guides(id) on delete cascade
+  constraint fk_guide_locations_users foreign key (guide_id) references users(id) on delete cascade
 );
 
 create table guide_reviews (
@@ -285,7 +277,7 @@ create table guide_reviews (
     comment text,
     created_at datetime default current_timestamp,
     constraint pk_guide_reviews primary key (id),
-    constraint fk_guide_reviews_guides foreign key (guide_id) references guides(id) on delete cascade,
+    constraint fk_guide_reviews_guides foreign key (guide_id) references users(id) on delete cascade,
     constraint fk_guide_reviews_users foreign key (user_id) references users(id) on delete cascade,
     constraint fk_guide_reviews_tours foreign key (tour_id) references tours(id) on delete cascade
 );
@@ -343,6 +335,9 @@ create table custom_packages (
   user_id int not null,
   package_name varchar(150),
   description text,
+  location varchar(150),
+  start_date date,
+  end_date date,
   status enum('pending','approved','rejected') default 'pending',
   created_at timestamp default current_timestamp,
   constraint pk_custom_packages primary key (id),

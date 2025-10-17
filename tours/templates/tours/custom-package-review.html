@@ -1,0 +1,106 @@
+{% extends 'admin/admin-dashboard-base.html' %}
+{% load static %}
+
+{% block admin_content %}
+{% comment %} Dummy data for development/demo {% endcomment %}
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-white font-heading">Custom Tour Request Review</h2>
+
+    <!-- Create New Tour Option -->
+    <div class="mb-8 flex justify-end">
+        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-lg shadow transition">
+            + Create New Tour
+        </a>
+    </div>
+
+    <!-- Pending Section -->
+    <div class="mb-8 bg-slate-800/60 border border-slate-700/40 rounded-lg shadow">
+        <div class="px-6 py-3 border-b border-slate-700/40 bg-yellow-500/10">
+            <span class="text-yellow-400 font-semibold text-lg">Pending Requests (2)</span>
+        </div>
+        <ul>
+            <!-- Alice Rahman (Pending) -->
+            <li class="px-6 py-4 border-b border-slate-700/40 last:border-b-0">
+                <div class="flex flex-wrap gap-8 items-center">
+                    <span class="text-white font-semibold min-w-[160px]">Alice Rahman</span>
+                    <span class="text-slate-400 min-w-[180px]">Sundarbans Adventure</span>
+                    <span class="text-slate-500 text-sm min-w-[180px]">Location: Khulna</span>
+                    <span class="text-slate-500 text-sm min-w-[140px]">Start: Jul 10, 2024</span>
+                    <span class="text-slate-500 text-sm min-w-[140px]">End: Jul 15, 2024</span>
+                    <span class="text-slate-400 text-xs">Requested: Jun 20, 2024 14:30</span>
+                </div>
+                <div class="flex gap-2 mt-6">
+                    <form method="post" action="#">
+                        {% csrf_token %}
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded transition text-sm">Approve</button>
+                    </form>
+                    <form method="post" action="#">
+                        {% csrf_token %}
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded transition text-sm">Reject</button>
+                    </form>
+                </div>
+            </li>
+            <!-- Alice Rahman (Pending) -->
+            <li class="px-6 py-4 border-b border-slate-700/40 last:border-b-0">
+                <div class="flex flex-wrap gap-8 items-center">
+                    <span class="text-white font-semibold min-w-[160px]">Alice Rahman</span>
+                    <span class="text-slate-400 min-w-[180px]">Sundarbans Adventure</span>
+                    <span class="text-slate-500 text-sm min-w-[180px]">Location: Khulna</span>
+                    <span class="text-slate-500 text-sm min-w-[140px]">Start: Jul 10, 2024</span>
+                    <span class="text-slate-500 text-sm min-w-[140px]">End: Jul 15, 2024</span>
+                    <span class="text-slate-400 text-xs">Requested: Jun 20, 2024 14:30</span>
+                </div>
+                <div class="flex gap-2 mt-6">
+                    <form method="post" action="#">
+                        {% csrf_token %}
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded transition text-sm">Approve</button>
+                    </form>
+                    <form method="post" action="#">
+                        {% csrf_token %}
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded transition text-sm">Reject</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Resolved Section -->
+    <div class="bg-slate-800/60 border border-slate-700/40 rounded-lg shadow">
+        <div class="px-6 py-3 border-b border-slate-700/40 bg-slate-700/30">
+            <span class="text-slate-200 font-semibold text-lg">Resolved Requests</span>
+        </div>
+        <ul> 
+            <!-- Babul Islam (Approved) -->
+            <li class="flex justify-between items-center px-6 py-4 border-b border-slate-700/40 last:border-b-0">
+                <div class="flex flex-wrap gap-8 items-center">
+                    <span class="text-white font-semibold min-w-[160px]">Babul Islam</span>
+                    <span class="text-slate-400 min-w-[180px]">Cox's Bazar Family Trip</span>
+                    <span class="text-slate-500 text-sm min-w-[180px]">Location: Cox's Bazar</span>
+                    <span class="text-slate-500 text-sm min-w-[140px]">Start: Aug 01, 2024</span>
+                    <span class="text-slate-500 text-sm min-w-[140px]">End: Aug 05, 2024</span>
+                    <span class="text-slate-400 text-xs">Requested: Jun 18, 2024 09:15</span>
+                    <span class="ml-2 px-2 py-1 rounded text-xs font-semibold bg-green-600/30 text-green-400">
+                        Approved
+                    </span>
+                </div>
+            </li>
+            <!-- Champa Akter (Rejected) -->
+            <li class="flex justify-between items-center px-6 py-4 border-b border-slate-700/40 last:border-b-0">
+                <div class="flex flex-wrap gap-8 items-center">
+                    <span class="text-white font-semibold min-w-[160px]">Champa Akter</span>
+                    <span class="text-slate-400 min-w-[180px]">Sylhet Tea Garden Tour</span>
+                    <span class="text-slate-500 text-sm min-w-[180px]">Location: Sylhet</span>
+                    <span class="text-slate-500 text-sm min-w-[140px]">Start: Sep 12, 2024</span>
+                    <span class="text-slate-500 text-sm min-w-[140px]">End: Sep 15, 2024</span>
+                    <span class="text-slate-400 text-xs">Requested: Jun 22, 2024 11:00</span>
+                    <span class="ml-2 px-2 py-1 rounded text-xs font-semibold bg-red-600/30 text-red-400">
+                        Rejected
+                    </span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}
