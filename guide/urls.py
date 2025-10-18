@@ -13,4 +13,5 @@ urlpatterns = [
     path('guide-location/', views.GuideLocationView.as_view(), name='guide-location'),
     path('support-request-review/', views.SupportRequestReviewView.as_view(), name='support-request-review'),
     path('guide-tours/', views.GuideToursView.as_view(), name='guide-tours'),
+    path('apply-for-guide/', views.ApplyForGuideView.as_view(), name='apply-for-guide'),
 ]

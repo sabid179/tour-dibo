@@ -35,3 +35,6 @@ class SupportRequestReviewView(TemplateView):
 
 class GuideToursView(TemplateView):
     template_name = 'guide/guide-tours.html'
+
+class ApplyForGuideView(TemplateView):
+    template_name = 'guide/apply-for-guide.html'

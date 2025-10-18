@@ -262,13 +262,15 @@ create table refunds (
 create table guide_applications (
   id int auto_increment,
   user_id int not null,
-  experience text,
+  experience_years int not null,
   bio text,
   cv longblob,
+  referred_by int,
   status enum('pending','approved','rejected') default 'pending',
   applied_at timestamp default current_timestamp,
   constraint pk_guide_applications primary key (id),
-  constraint fk_guide_applications_users foreign key (user_id) references users(id) on delete cascade
+  constraint fk_guide_applications_users foreign key (user_id) references users(id) on delete cascade,
+  constraint fk_guide_applications_guides foreign key (referred_by) references users(id) on delete cascade
 );
 
 create table guide_locations (

@@ -7,19 +7,15 @@
   <!-- Header -->
   <div class="mb-6 flex items-start justify-between">
     <div>
-      <h1 class="text-3xl font-bold text-white font-heading">{{ user.name|default:user.username }}</h1>
+      <h1 class="text-3xl font-bold text-white font-heading">John Doe</h1>
       <p class="text-slate-400 mt-1">Manage your account details and emergency contacts.</p>
       <div class="text-sm text-slate-400 mt-2">Member since <span class="text-white font-medium">{{ user.created_at|date:"M d, Y" }}</span></div>
     </div>
 
     <div class="flex items-center gap-4">
-      {% if user.is_active %}
         <span class="px-3 py-1 rounded-full bg-green-600 text-white text-sm font-semibold">Active</span>
-      {% else %}
-        <span class="px-3 py-1 rounded-full bg-green-700 text-white text-sm font-semibold">Active</span>
-      {% endif %}
       <span class="px-3 py-1 rounded-full bg-slate-800/50 text-slate-300 text-sm border border-slate-700/30">
-        Role: <span class="text-white font-medium ml-2">{{ user.role|capfirst }}</span>
+        Role: <span class="text-white font-medium ml-2">Tourist</span>
       </span>
     </div>
   </div>

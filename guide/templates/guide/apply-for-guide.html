@@ -1,0 +1,191 @@
+<!-- File: guide/templates/guide/apply-for-guide.html -->
+{% extends 'tourist/tourist-dashboard-base.html' %}
+{% load static %}
+{% block title %}Tourist Dashboard - TourDibo{% endblock %}
+{% block tourist_content %}
+<div class="max-w-7xl mx-auto px-12 mb-16">
+
+    <!-- Header Section -->
+    <div class="mb-2">
+        <div class="flex items-center justify-between mb-3">
+            <div>
+                <h1 class="text-3xl font-bold text-white font-heading">
+                    Apply to Become a Guide
+                </h1>
+                <p class="text-slate-400 mt-1">
+                    Welcome, john doe! Apply to become a guide today.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Grid: Form + Recommendations -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 w-full">
+
+        <!-- Apply for Guide Form (Left / Full width on small screens) -->
+        <div class="lg:col-span-2 bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg w-full max-w-4xl mx-auto">
+            <div class="p-6 border-b border-slate-700/30 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-user-tie text-indigo-400 text-xl"></i>
+                    <h3 class="text-lg font-semibold text-white">Apply to be a Guide</h3>
+                </div>
+                <a href="#" class="text-blue-400 hover:text-blue-300 text-sm">How it works</a>
+            </div>
+
+            <div class="p-6">
+                <!-- Messages (relies on messages framework, no custom context) -->
+                {% if messages %}
+                <div class="mb-4">
+                    {% for message in messages %}
+                    <div class="px-4 py-3 rounded-lg {{ message.tags }} bg-emerald-900/30 text-white">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form action="#" method="post" enctype="multipart/form-data" class="space-y-6">
+                    {% csrf_token %}
+                    <div>
+                        <label class="text-sm text-slate-300">Years of Professional Experience</label>
+                        <input name="experience" type="number" min="0" max="50" required step="1" value=""
+                               class="mt-2 w-full bg-slate-900/60 border border-slate-700/30 rounded-lg p-3 text-sm text-white placeholder-slate-400"
+                               placeholder="Enter years of experience (integer)" />
+                        <p class="text-slate-400 text-xs mt-1">Provide the number of years you've been guiding. Use the Short Bio for details like certifications and languages.</p>
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-slate-300">Short Bio</label>
+                        <textarea name="bio" rows="4" required
+                                  class="mt-2 w-full bg-slate-900/60 border border-slate-700/30 rounded-lg p-3 text-sm text-white placeholder-slate-400"
+                                  placeholder="A short introduction about yourself"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-slate-300">Upload CV (PDF)</label>
+                        <div class="mt-2 flex items-center gap-4">
+                            <input type="file" name="cv" accept=".pdf" required
+                                   class="block w-full text-sm text-slate-200 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:bg-blue-600/20 file:text-blue-300 cursor-pointer" />
+                        </div>
+                        <p class="text-slate-400 text-xs mt-1">PDF preferred. Max 5MB.</p>
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-slate-300">Reference a Guide (optional)</label>
+                        <div class="mt-2 flex items-center gap-4">
+                            <input
+                                list="guides-list"
+                                id="reference_search"
+                                name="reference_search"
+                                type="search"
+                                placeholder="Search guide by name"
+                                class="mt-0 w-full bg-slate-900/60 border border-slate-700/30 rounded-lg p-3 text-sm text-white placeholder-slate-400"
+                                autocomplete="off"
+                            />
+                            <input type="hidden" name="reference_id" id="reference_id" />
+                        </div>
+                        <datalist id="guides-list">
+                            {% if guides %}
+                                {% for g in guides %}
+                                    <option value="{{ g.get_full_name|default:g.username }}"></option>
+                                {% endfor %}
+                            {% endif %}
+                        </datalist>
+                        <p class="text-slate-400 text-xs mt-1">Start typing to find a guide. Selecting a result will attach them as a reference (optional).</p>
+                    </div>
+
+                    {% if guides %}
+                    <script>
+                    (function(){
+                        const guides = [
+                            {% for g in guides %}
+                                {"id": {{ g.id }}, "name": "{{ g.get_full_name|default:g.username|escapejs }}"}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ];
+                        const input = document.getElementById('reference_search');
+                        const hidden = document.getElementById('reference_id');
+                        if (!input || !hidden) return;
+
+                        // When user picks/enters an exact match, set reference_id
+                        input.addEventListener('input', function(){
+                            const val = this.value.trim();
+                            const found = guides.find(g => g.name === val);
+                            hidden.value = found ? found.id : '';
+                        });
+
+                        // Optional: clear hidden id if input cleared
+                        input.addEventListener('change', function(){
+                            if (this.value.trim() === '') hidden.value = '';
+                        });
+                    })();
+                    </script>
+                    {% endif %}
+
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" name="terms" id="terms" required class="h-4 w-4 text-blue-600 bg-slate-700 rounded" />
+                            <label for="terms" class="text-slate-400 text-sm">I confirm that the information provided is accurate.</label>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                                Submit Application
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Column: Short Tips / Status Card -->
+        <div class="bg-gradient-to-br from-slate-800/70 to-slate-900/60 backdrop-blur-md border border-slate-700/30 rounded-lg shadow-lg w-full max-w-3xl mx-auto">
+            <div class="p-6 border-b border-slate-700/30 flex items-center gap-2">
+                <i class="fas fa-info-circle text-yellow-400 text-xl"></i>
+                <h3 class="text-lg font-semibold text-white">Application Info</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-slate-400 text-sm mb-4">Your application will be reviewed within 5-7 business days. Keep an eye on your email for updates.</p>
+
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <span class="w-10 h-10 flex items-center justify-center bg-blue-600/20 rounded-full text-blue-400">
+                            <i class="fas fa-clock"></i>
+                        </span>
+                        <div>
+                            <p class="text-white font-semibold">Review Time</p>
+                            <p class="text-slate-400 text-sm">5-7 business days</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-10 h-10 flex items-center justify-center bg-green-600/20 rounded-full text-green-400">
+                            <i class="fas fa-check-circle"></i>
+                        </span>
+                        <div>
+                            <p class="text-white font-semibold">Accepted Documents</p>
+                            <p class="text-slate-400 text-sm">CV, references</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-10 h-10 flex items-center justify-center bg-purple-600/20 rounded-full text-purple-400">
+                            <i class="fas fa-phone-alt"></i>
+                        </span>
+                        <div>
+                            <p class="text-white font-semibold">Contact</p>
+                            <p class="text-slate-400 text-sm">support@tourdibo.example</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="mt-6">
+                    <a href="#" class="w-full block text-center px-4 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition">Read Guide Requirements</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+
+</div>
+{% endblock %}
