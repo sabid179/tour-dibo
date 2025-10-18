@@ -13,8 +13,6 @@ urlpatterns = [
     path('calendar/', views.CalendarView.as_view(), name='calendar'),
     path('weather-info/', views.WeatherInfoView.as_view(), name='weather-info'),
     path('report-emergency/', views.ReportEmergencyView.as_view(), name='report-emergency'),
-
-    # Test URLs (for development only)
-    path('test-login/', views.TestLoginView.as_view(), name='test-login'),
-    path('test-logout/', views.TestLogoutView.as_view(), name='test-logout'),
+    path('messages/', views.MessagesListView.as_view(), name='messages'),
+    path('notifications/', views.NotificationsListView.as_view(), name='notifications'),
 ]

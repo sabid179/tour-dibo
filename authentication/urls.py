@@ -2,7 +2,6 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('logout/', views.LogoutView.as_view(), name='logout'),
     path('account-activation-done/', views.AccountActivationDoneView.as_view(), name='account-activation-done'),
     path('account-deleted/', views.AccountDeletedView.as_view(), name='account-deleted'),
     path('activate-account/', views.ActivateAccountView.as_view(), name='activate-account'),

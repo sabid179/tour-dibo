@@ -6,5 +6,4 @@ urlpatterns = [
     path('expense-tracker/', views.ExpenseTrackerView.as_view(), name='expense-tracker'),
     path('request-money/', views.RequestMoneyView.as_view(), name='request-money'),
     path('refunds/', views.RefundsView.as_view(), name='refunds'),
-
 ]

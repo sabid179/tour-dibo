@@ -2,12 +2,6 @@ from django.shortcuts import render, redirect
 from django.views import View
 from django.views.generic import TemplateView
 
-class LogoutView(View):
-    def get(self, request):
-        request.session.flush()
-        return redirect('homepage')
-
-
 class AccountActivationDoneView(TemplateView):
     template_name = 'authentication/account-activation-done.html'
 

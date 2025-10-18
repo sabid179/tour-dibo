@@ -2,7 +2,6 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # Admin URLs will be added here
     path('dashboard/', views.AdminDashboardView.as_view(), name='admin-dashboard'),
     path('user-role-management/', views.UserRoleManagementView.as_view(), name='user-role-management'),
     path('ban-users/', views.BanUsersView.as_view(), name='ban-users'),
