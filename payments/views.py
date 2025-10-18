@@ -8,3 +8,9 @@ class RefundRequestReviewView(TemplateView):
 
 class ExpenseTrackerView(TemplateView):
     template_name = "payments/expense-tracker.html"
+    
+class RequestMoneyView(TemplateView):
+    template_name = "payments/request-money.html"
+
+class RefundsView(TemplateView):
+    template_name = 'refunds.html'

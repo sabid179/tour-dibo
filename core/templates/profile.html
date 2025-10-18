@@ -1,30 +1,287 @@
-{% extends "base.html" %}
-{% block title %}Edit Profile - TourDibo{% endblock %}
+{% extends 'tourist/tourist-dashboard-base.html' %}
+{% load static %}
+{% block title %}Tourist Dashboard - Profile - TourDibo{% endblock %}
+{% block tourist_content %}
+<div class="max-w-6xl mx-auto px-6 py-10">
 
-{% block content %}
-<section class="max-w-2xl mx-auto px-6 py-16">
-  <h1 class="text-3xl font-heading font-bold mb-6 text-blue-400">Edit Profile</h1>
+  <!-- Header -->
+  <div class="mb-6 flex items-start justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-white font-heading">{{ user.name|default:user.username }}</h1>
+      <p class="text-slate-400 mt-1">Manage your account details and emergency contacts.</p>
+      <div class="text-sm text-slate-400 mt-2">Member since <span class="text-white font-medium">{{ user.created_at|date:"M d, Y" }}</span></div>
+    </div>
 
-  <form method="post" class="space-y-5">
-    {% csrf_token %}
-    <div>
-      <label class="block text-slate-300 mb-2">First Name</label>
-      <input type="text" name="first_name" value="{{ user.first_name }}"
-        class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+    <div class="flex items-center gap-4">
+      {% if user.is_active %}
+        <span class="px-3 py-1 rounded-full bg-green-600 text-white text-sm font-semibold">Active</span>
+      {% else %}
+        <span class="px-3 py-1 rounded-full bg-green-700 text-white text-sm font-semibold">Active</span>
+      {% endif %}
+      <span class="px-3 py-1 rounded-full bg-slate-800/50 text-slate-300 text-sm border border-slate-700/30">
+        Role: <span class="text-white font-medium ml-2">{{ user.role|capfirst }}</span>
+      </span>
     </div>
-    <div>
-      <label class="block text-slate-300 mb-2">Last Name</label>
-      <input type="text" name="last_name" value="{{ user.last_name }}"
-        class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Profile Card -->
+    <div class="col-span-1 bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6">
+      <div class="flex items-center gap-4">
+        {% comment %} Photo handling: prefer a URL; otherwise allow a base64 blob provided as 'photo_base64' in context {% endcomment %}
+        {% if user.photo_url %}
+          <img src="{{ user.photo_url }}" alt="{{ user.name }} profile photo" class="w-20 h-20 rounded-lg object-cover border border-slate-700/40">
+        {% elif user.photo_base64 %}
+          <img src="data:image/jpeg;base64,{{ user.photo_base64 }}" alt="{{ user.name }} profile photo" class="w-20 h-20 rounded-lg object-cover border border-slate-700/40">
+        {% else %}
+          <img src="{% static 'images/avatar-placeholder.png' %}" alt="Profile photo" class="w-20 h-20 rounded-lg object-cover border border-slate-700/40">
+        {% endif %}
+
+        <div class="flex-1">
+          <h2 class="text-xl font-semibold text-white">{{ user.name }}</h2>
+          <p class="text-slate-400 text-sm">@{{ user.username }}</p>
+          <p class="text-slate-400 text-sm mt-1">{{ user.email }}</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-2 gap-4">
+        <div class="bg-slate-900/40 rounded-lg p-3 text-center">
+          <p class="text-slate-400 text-sm">Loyalty Points</p>
+          <p class="text-white font-bold text-lg">{{ user.loyalty_points|default:0 }}</p>
+        </div>
+        <div class="bg-slate-900/40 rounded-lg p-3 text-center">
+          <p class="text-slate-400 text-sm">Total Tours</p>
+          <p class="text-white font-bold text-lg">{{ user.total_tours|default:0 }}</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex gap-3">
+        <button id="editProfileBtn" class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-semibold">Edit Profile</button>
+      </div>
+
+      <div class="mt-6 text-sm text-slate-400">
+        <p class="mt-2"><span class="text-slate-400">Phone:</span> <span class="text-white font-medium">{{ user.dob|date:"Y-m-d"|default:"—" }}</span></p>
+        <p class="mt-2"><span class="text-slate-400">Email:</span> <span class="text-white font-medium">{{ user.blood_group|upper|default:"—" }}</span></p>
+      <p class="mt-2"><span class="text-slate-400">DOB:</span> <span class="text-white font-medium">{{ user.dob|date:"Y-m-d"|default:"—" }}</span></p>
+        <p class="mt-2"><span class="text-slate-400">Blood Group:</span> <span class="text-white font-medium">{{ user.blood_group|upper|default:"—" }}</span></p>
+      </div>
+
+      <div class="mt-6 text-xs text-slate-400">
+        <p class="mt-1">Identification No.: <span class="text-slate-300">{{ user.identification_no|default:"—" }}</span></p>
+      </div>
     </div>
-    <div>
-      <label class="block text-slate-300 mb-2">Email</label>
-      <input type="email" name="email" value="{{ user.email }}"
-        class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+
+    <!-- Profile View + Edit (spans two columns) -->
+    <div class="lg:col-span-2">
+      <div id="profileView" class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6">
+        <div class="flex items-center justify-between border-b border-slate-700/30 pb-4 mb-4">
+          <h3 class="text-lg font-semibold text-white">Profile Details</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div>
+            <label class="text-slate-400 text-xs">Full name</label>
+            <div class="text-white mt-1 font-medium">{{ user.name }}</div>
+          </div>
+          <div>
+            <label class="text-slate-400 text-xs">Phone</label>
+            <div class="text-white mt-1 font-medium">{{ user.phone|default:"—" }}</div>
+          </div>
+          <div>
+            <label class="text-slate-400 text-xs">T-shirt size</label>
+            <div class="text-white mt-1 font-medium">{{ user.tshirt_size|upper|default:"—" }}</div>
+          </div>
+          <div>
+            <label class="text-slate-400 text-xs">Gender</label>
+            <div class="text-white mt-1 font-medium">{{ user.gender|capfirst|default:"—" }}</div>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="text-slate-400 text-xs">Bio</label>
+            <div class="text-slate-300 mt-1">{{ user.bio|default:"No bio provided." }}</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Edit Form -->
+      <form id="profileEditForm" action="" method="post" class="hidden bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 mt-6" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="flex items-center justify-between border-b border-slate-700/30 pb-4 mb-4">
+          <h3 class="text-lg font-semibold text-white">Edit Profile</h3>
+          <div class="text-sm text-slate-400">Change your account information</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-slate-400 text-xs">Full name</label>
+            <input type="text" name="name" value="{{ user.name }}" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white focus:outline-none">
+          </div>
+
+          <div>
+            <label class="text-slate-400 text-xs">Email</label>
+            <input type="email" name="email" value="{{ user.email }}" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white" disabled>
+          </div>
+
+          <div>
+            <label class="text-slate-400 text-xs">Phone</label>
+            <input type="text" name="phone" value="{{ user.phone }}" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white">
+          </div>
+
+          <div>
+            <label class="text-slate-400 text-xs">Date of Birth</label>
+            <input type="date" name="dob" value="{{ user.dob }}" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white">
+          </div>
+
+          <div>
+            <label class="text-slate-400 text-xs">Blood Group</label>
+            <select name="blood_group" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white">
+              <option value="" {% if not user.blood_group %}selected{% endif %}>Select</option>
+              <option value="a+" {% if user.blood_group == 'a+' %}selected{% endif %}>A+</option>
+              <option value="a-" {% if user.blood_group == 'a-' %}selected{% endif %}>A-</option>
+              <option value="b+" {% if user.blood_group == 'b+' %}selected{% endif %}>B+</option>
+              <option value="b-" {% if user.blood_group == 'b-' %}selected{% endif %}>B-</option>
+              <option value="ab+" {% if user.blood_group == 'ab+' %}selected{% endif %}>AB+</option>
+              <option value="ab-" {% if user.blood_group == 'ab-' %}selected{% endif %}>AB-</option>
+              <option value="o+" {% if user.blood_group == 'o+' %}selected{% endif %}>O+</option>
+              <option value="o-" {% if user.blood_group == 'o-' %}selected{% endif %}>O-</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-slate-400 text-xs">Gender</label>
+            <select name="gender" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white">
+              <option value="" {% if not user.gender %}selected{% endif %}>Select</option>
+              <option value="male" {% if user.gender == 'male' %}selected{% endif %}>Male</option>
+              <option value="female" {% if user.gender == 'female' %}selected{% endif %}>Female</option>
+              <option value="other" {% if user.gender == 'other' %}selected{% endif %}>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-slate-400 text-xs">T-shirt Size</label>
+            <select name="tshirt_size" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white">
+              <option value="" {% if not user.tshirt_size %}selected{% endif %}>Select</option>
+              <option value="xs" {% if user.tshirt_size == 'xs' %}selected{% endif %}>XS</option>
+              <option value="s" {% if user.tshirt_size == 's' %}selected{% endif %}>S</option>
+              <option value="m" {% if user.tshirt_size == 'm' %}selected{% endif %}>M</option>
+              <option value="l" {% if user.tshirt_size == 'l' %}selected{% endif %}>L</option>
+              <option value="xl" {% if user.tshirt_size == 'xl' %}selected{% endif %}>XL</option>
+              <option value="xxl" {% if user.tshirt_size == 'xxl' %}selected{% endif %}>XXL</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="text-slate-400 text-xs">Identification No.</label>
+            <input type="text" name="identification_no" value="{{ user.identification_no }}" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white">
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="text-slate-400 text-xs">Bio</label>
+            <textarea name="bio" rows="4" class="mt-1 w-full bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white">{{ user.bio }}</textarea>
+          </div>
+
+          <div>
+            <label class="text-slate-400 text-xs">Profile Photo</label>
+            <input type="file" name="photo" class="mt-1 w-full text-slate-300">
+            <p class="text-xs text-slate-400 mt-1">Uploading a new photo will replace the current one.</p>
+          </div>
+
+          
+        </div>
+
+        <div class="mt-6 flex gap-3">
+          <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-700 rounded-lg text-white font-semibold">Save Changes</button>
+          <button type="button" id="cancelEditBtn" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-white">Cancel</button>
+        </div>
+      </form>
+
+      <!-- Emergency Contacts -->
+      <div class="mt-6 bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6">
+        <div class="flex items-center justify-between border-b border-slate-700/30 pb-4 mb-4">
+          <h3 class="text-lg font-semibold text-white">Emergency Contacts</h3>
+          <button id="addContactBtn" class="px-3 py-1 bg-red-600 hover:bg-red-700 rounded text-white text-sm">Add Contact</button>
+        </div>
+
+        {% if emergency_contacts %}
+          <ul class="space-y-4">
+            {% for c in emergency_contacts %}
+              <li class="flex items-center justify-between bg-slate-900/50 rounded-lg p-4">
+                <div>
+                  <div class="text-white font-medium">{{ c.name }}</div>
+                  <div class="text-slate-400 text-sm">{{ c.relationship }} · {{ c.phone }}</div>
+                </div>
+                <div class="flex gap-2">
+                  <a href="#" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 rounded text-sm text-white">Edit</a>
+                  <a href="#" class="px-3 py-1 bg-red-700 hover:bg-red-600 rounded text-sm text-white">Remove</a>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="text-slate-400">No emergency contacts added.</div>
+        {% endif %}
+
+        <!-- Add Contact Form (hidden) -->
+        <form id="addContactForm" action="" method="post" class="hidden mt-4" novalidate>
+          {% csrf_token %}
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input type="text" name="contact_name" placeholder="Full name" class="bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white" required>
+            <input type="text" name="relationship" placeholder="Relationship" class="bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white" required>
+            <input type="text" name="phone" placeholder="+1 (555) 000-0000" class="bg-slate-900/50 border border-slate-700/40 rounded-lg px-3 py-2 text-white" required>
+          </div>
+          <div class="mt-3 flex gap-3">
+            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded text-white">Save Contact</button>
+            <button type="button" id="cancelAddContact" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded text-white">Cancel</button>
+          </div>
+        </form>
+      </div>
     </div>
-    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition">
-      Save Changes
-    </button>
-  </form>
-</section>
+  </div>
+</div>
+
+<script>
+(function(){
+  const editBtn = document.getElementById('editProfileBtn');
+  const profileView = document.getElementById('profileView');
+  const profileEditForm = document.getElementById('profileEditForm');
+  const cancelEditBtn = document.getElementById('cancelEditBtn');
+  const openEditFromView = document.getElementById('openEditFromView');
+
+  const addContactBtn = document.getElementById('addContactBtn');
+  const addContactForm = document.getElementById('addContactForm');
+  const cancelAddContact = document.getElementById('cancelAddContact');
+
+  function showEdit() {
+    profileView.classList.add('hidden');
+    profileEditForm.classList.remove('hidden');
+    profileEditForm.scrollIntoView({behavior: 'smooth'});
+  }
+  function hideEdit() {
+    profileEditForm.classList.add('hidden');
+    profileView.classList.remove('hidden');
+  }
+
+  if (editBtn) editBtn.addEventListener('click', showEdit);
+  if (openEditFromView) openEditFromView.addEventListener('click', showEdit);
+  if (cancelEditBtn) cancelEditBtn.addEventListener('click', hideEdit);
+
+  if (addContactBtn) addContactBtn.addEventListener('click', function(){
+    addContactForm.classList.remove('hidden');
+    addContactForm.scrollIntoView({behavior: 'smooth'});
+  });
+  if (cancelAddContact) cancelAddContact.addEventListener('click', function(){
+    addContactForm.classList.add('hidden');
+  });
+
+  document.querySelectorAll('form').forEach(f => {
+    f.addEventListener('submit', function(e){
+      // remove this guard when you wire up actual backend endpoints
+      e.preventDefault();
+      alert('This demo prevents actual submission. Hook forms to your views to submit.');
+    });
+  });
+})();
+</script>
+
 {% endblock %}

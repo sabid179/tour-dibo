@@ -11,4 +11,6 @@ urlpatterns = [
     path('applicants/', views.GuideApplicantsView.as_view(), name='guide-applicants'),
     path('guide-list/', views.GuideListView.as_view(), name='guide-list'),
     path('guide-location/', views.GuideLocationView.as_view(), name='guide-location'),
+    path('support-request-review/', views.SupportRequestReviewView.as_view(), name='support-request-review'),
+    path('guide-tours/', views.GuideToursView.as_view(), name='guide-tours'),
 ]

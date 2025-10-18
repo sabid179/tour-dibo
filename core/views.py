@@ -27,9 +27,6 @@ class CookiePolicyView(TemplateView):
 class BookingPolicyView(TemplateView):
     template_name = 'booking-policy.html'
 
-class RefundsView(TemplateView):
-    template_name = 'refunds.html'
-
 class Error404View(TemplateView):
     template_name = '404.html'
 
@@ -38,6 +35,9 @@ class CalendarView(TemplateView):
     
 class WeatherInfoView(TemplateView):
     template_name = 'weather-info.html'
+
+class ReportEmergencyView(TemplateView):
+    template_name = 'report-emergency.html'
 
 
 # Test Views for Login/Logout (for development only)

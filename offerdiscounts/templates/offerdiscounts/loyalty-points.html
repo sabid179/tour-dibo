@@ -1,0 +1,264 @@
+{% extends 'tourist/tourist-dashboard-base.html' %}
+{% load static %}
+{% block title %}Tourist Dashboard - TourDibo{% endblock %}
+{% block tourist_content %}
+<div class="max-w-7xl mx-auto px-12">
+
+    <!-- Header -->
+    <div class="mb-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-white font-heading">Loyalty Points</h1>
+                <p class="text-slate-400 mt-1">You have <span class="text-white font-semibold">320</span> loyalty points available.</p>
+            </div>
+            <div class="flex items-center gap-4">
+            </div>
+        </div>
+    </div>
+
+    <!-- Big Loyalty Card -->
+    <div class="bg-gradient-to-r from-purple-700/40 to-blue-600/30 backdrop-blur-md border border-slate-700/30 rounded-xl p-8 mb-8">
+        <div class="flex items-center justify-between gap-6">
+            <div class="flex items-center gap-6">
+                <div class="w-28 h-28 bg-white/5 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-gift text-yellow-400 text-4xl"></i>
+                </div>
+                <div>
+                    <p class="text-slate-300">Loyalty Points</p>
+                    <p id="loyaltyPoints" class="text-6xl font-extrabold text-white leading-tight">320</p>
+                    <p class="text-slate-400 mt-2">Points can be used for discounts and offers</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button id="giftBtn" onclick="openGiftModal()" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg shadow">
+                    <i class="fas fa-hand-holding-heart mr-2"></i> Gift Points
+                </button>
+
+                <a href="#" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow flex items-center gap-2">
+                    <i class="fas fa-tags"></i> View Offers
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gift Modal (hidden by default) -->
+    <div id="giftModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 hidden">
+        <div class="bg-slate-900 rounded-xl w-full max-w-2xl p-6 border border-slate-700/30">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold text-white">Gift Loyalty Points</h2>
+                <button onclick="closeGiftModal()" class="text-slate-400 hover:text-white">✕</button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Recipient search -->
+                <label class="text-slate-300 text-sm">Recipient username</label>
+                <div class="relative">
+                    <input id="recipientSearch" oninput="filterUsers()" type="text" placeholder="Enter username..." class="w-full px-4 py-2 bg-slate-800/50 border border-slate-700/30 rounded-md text-white focus:outline-none" autocomplete="off">
+                    <ul id="suggestions" class="absolute left-0 right-0 mt-1 max-h-40 overflow-auto bg-slate-900 border border-slate-700/30 rounded-md hidden"></ul>
+                </div>
+
+                <!-- Points input -->
+                <div>
+                    <label class="text-slate-300 text-sm">Points to gift</label>
+                    <input id="pointsInput" oninput="validatePoints()" type="number" min="1" class="w-full px-4 py-2 bg-slate-800/50 border border-slate-700/30 rounded-md text-white focus:outline-none" placeholder="Enter points">
+                    <p id="pointsHelp" class="text-sm text-slate-400 mt-1">You cannot gift more than your available points.</p>
+                    <p id="pointsError" class="text-sm text-red-400 mt-1 hidden"></p>
+                </div>
+
+                <!-- Action -->
+                <div class="flex items-center justify-between pt-4">
+                    <div class="text-slate-400 text-sm">
+                        Your available points: <span id="availablePoints" class="text-white font-semibold">320</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="closeGiftModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-md">Cancel</button>
+                        <button id="doGiftBtn" onclick="submitGift()" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-md disabled:opacity-60" disabled>Gift Points</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-span-1 lg:col-span-2">
+        <!-- Full-width Neumorphic Tips & How to Earn -->
+        <div class="w-full rounded-2xl p-8 mb-16 border border-slate-700/30 bg-gradient-to-br from-slate-800/60 to-slate-900/50 shadow-2xl ring-1 ring-white/2"
+             style="box-shadow: 10px 10px 30px rgba(2,6,23,0.6), -8px -8px 24px rgba(255,255,255,0.02);">
+            <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+                <div class="flex-1">
+                    <h3 class="text-lg font-semibold text-white mb-4">How to Earn Points</h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4 items-start">
+                            <div class="w-12 h-12 bg-green-600/10 rounded-full flex items-center justify-center ring-1 ring-green-400/10">
+                                <i class="fas fa-ticket-alt text-green-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">Enroll in Tours</p>
+                                <p class="text-slate-400 text-sm">Completing or booking selected tours grants you loyalty points.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <div class="w-12 h-12 bg-yellow-600/10 rounded-full flex items-center justify-center ring-1 ring-yellow-400/10">
+                                <i class="fas fa-gift text-yellow-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">Receive Gifts</p>
+                                <p class="text-slate-400 text-sm">Friends or admins can gift points to your account.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Optional extra tips column (keeps card visually balanced) -->
+                <div class="w-full lg:w-1/3">
+                    <h4 class="text-sm font-semibold text-white/80 mb-3">Quick Tips</h4>
+                    <ul class="text-slate-400 text-sm space-y-3">
+                        <li>Use points at checkout for discounts.</li>
+                        <li>Keep an eye on seasonal offers for bonus points.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Dummy data + JS -->
+<script>
+    // Dummy current user points (no context data used)
+    let currentPoints = 320;
+    document.getElementById('loyaltyPoints').innerText = currentPoints;
+    document.getElementById('availablePoints').innerText = currentPoints;
+
+    // Dummy users for search
+    const dummyUsers = [
+        { username: 'alice', name: 'Alice Rahman' },
+        { username: 'bob', name: 'Bob Karim' },
+        { username: 'charlie', name: 'Charlie Hasan' },
+        { username: 'dina', name: 'Dina Sultana' },
+        { username: 'eric', name: 'Eric Rahman' }
+    ];
+
+    let selectedRecipient = null;
+
+    function openGiftModal() {
+        document.getElementById('giftModal').classList.remove('hidden');
+        document.getElementById('recipientSearch').value = '';
+        document.getElementById('pointsInput').value = '';
+        document.getElementById('pointsError').classList.add('hidden');
+        document.getElementById('doGiftBtn').disabled = true;
+        selectedRecipient = null;
+        hideSuggestions();
+    }
+
+    function closeGiftModal() {
+        document.getElementById('giftModal').classList.add('hidden');
+    }
+
+    function filterUsers() {
+        const q = document.getElementById('recipientSearch').value.trim().toLowerCase();
+        const list = document.getElementById('suggestions');
+        list.innerHTML = '';
+        if (!q) { hideSuggestions(); return; }
+        const matches = dummyUsers.filter(u => u.username.includes(q) || (u.name && u.name.toLowerCase().includes(q)));
+        if (matches.length === 0) {
+            list.innerHTML = '<li class="px-4 py-2 text-slate-400">No users found</li>';
+        } else {
+            for (const u of matches) {
+                const li = document.createElement('li');
+                li.className = 'px-4 py-2 cursor-pointer hover:bg-slate-800/60 text-white flex justify-between';
+                li.innerHTML = '<span>' + u.username + ' <span class="text-slate-400 text-sm ml-2">' + (u.name || '') + '</span></span>';
+                li.onclick = () => selectUser(u);
+                list.appendChild(li);
+            }
+        }
+        list.classList.remove('hidden');
+    }
+
+    function hideSuggestions() {
+        const list = document.getElementById('suggestions');
+        list.classList.add('hidden');
+        list.innerHTML = '';
+    }
+
+    function selectUser(user) {
+        selectedRecipient = user;
+        document.getElementById('recipientSearch').value = user.username;
+        hideSuggestions();
+        validateFormState();
+    }
+
+    // Points validation
+    function validatePoints() {
+        const v = parseInt(document.getElementById('pointsInput').value, 10) || 0;
+        const err = document.getElementById('pointsError');
+        if (v <= 0) {
+            err.classList.remove('hidden');
+            err.innerText = 'Enter a positive number of points.';
+            document.getElementById('doGiftBtn').disabled = true;
+            return;
+        }
+        if (v > currentPoints) {
+            err.classList.remove('hidden');
+            err.innerText = 'You cannot gift more points than you have.';
+            document.getElementById('doGiftBtn').disabled = true;
+            return;
+        }
+        err.classList.add('hidden');
+        validateFormState();
+    }
+
+    function validateFormState() {
+        const pointsVal = parseInt(document.getElementById('pointsInput').value, 10) || 0;
+        const recipientVal = document.getElementById('recipientSearch').value.trim();
+        const enough = pointsVal > 0 && pointsVal <= currentPoints;
+        const hasRecipient = recipientVal.length > 0 && selectedRecipient && selectedRecipient.username === recipientVal;
+        document.getElementById('doGiftBtn').disabled = !(enough && hasRecipient);
+    }
+
+    // Submit gift action (client-side simulation)
+    function submitGift() {
+        const pts = parseInt(document.getElementById('pointsInput').value, 10) || 0;
+        const recipient = document.getElementById('recipientSearch').value.trim();
+        if (!recipient || pts <= 0) return;
+        if (pts > currentPoints) {
+            alert('Cannot gift more than available points.');
+            return;
+        }
+
+        // Confirm
+        if (!confirm('Are you sure you want to gift ' + pts + ' points to ' + recipient + '?')) return;
+
+        // Simulate success: deduct and show message
+        currentPoints -= pts;
+        document.getElementById('loyaltyPoints').innerText = currentPoints;
+        document.getElementById('availablePoints').innerText = currentPoints;
+
+        alert('Successfully gifted ' + pts + ' points to ' + recipient + '.');
+
+        // Reset modal
+        closeGiftModal();
+    }
+
+    // Close suggestions when clicking outside
+    document.addEventListener('click', function(e) {
+        const modal = document.getElementById('giftModal');
+        const suggestions = document.getElementById('suggestions');
+        if (!modal.classList.contains('hidden')) {
+            if (!document.getElementById('recipientSearch').contains(e.target) && !suggestions.contains(e.target)) {
+                hideSuggestions();
+            }
+        }
+    });
+
+    // Keyboard handling
+    document.getElementById('recipientSearch').addEventListener('keydown', function(e) {
+        // Enter to select first suggestion if present
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const first = document.querySelector('#suggestions li');
+            if (first && first.innerText !== 'No users found') first.click();
+        }
+    });
+</script>
+{% endblock %}

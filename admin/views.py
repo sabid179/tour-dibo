@@ -13,3 +13,6 @@ class BanUsersView(TemplateView):
     
 class ReportsAndComplaintsView(TemplateView):
     template_name = 'admin/reports-and-complaints.html'
+    
+class EmergencyReportsReviewView(TemplateView):
+    template_name = 'admin/emergency-reports-review.html'

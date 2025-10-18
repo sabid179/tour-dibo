@@ -1,0 +1,143 @@
+{% extends 'tourist/tourist-dashboard-base.html' %}
+{% load static %}
+{% block title %}Report Emergency - TourDibo{% endblock %}
+{% block tourist_content %}
+<div class="max-w-7xl mx-auto px-12">
+
+    <!-- Page header -->
+    <div class="mb-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-white font-heading">Report an Emergency</h1>
+                <p class="text-slate-400 mt-1">Quickly notify the team about any urgent situation during your tour.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Form column -->
+        <section class="lg:col-span-2 bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-white">Emergency Report Form</h2>
+                <span class="text-sm text-slate-400">Fields marked <span class="text-red-400">*</span> are required</span>
+            </div>
+
+            <form method="post" action="#" enctype="multipart/form-data" class="space-y-6">
+                <!-- dummy reporter id -->
+                <input type="hidden" name="reporter_id" value="1">
+
+                
+
+                <!-- Location -->
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1" for="location">Location <span class="text-red-400">*</span></label>
+                    <div class="flex gap-2">
+                        <input id="location" name="location" type="text" required placeholder="e.g. Campsite A, Valley Rd"
+                                     class="flex-1 bg-slate-900/50 border border-slate-700/30 rounded-lg px-3 py-2 text-white focus:outline-none">
+                        <button type="button" id="geoBtn" class="px-4 py-2 bg-blue-600 rounded-lg text-white text-sm hover:bg-blue-700">Use my location</button>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Provide a clear location. You can click "Use my location" to autofill approximate coordinates.</p>
+                    <input type="hidden" name="latitude" id="latitude">
+                    <input type="hidden" name="longitude" id="longitude">
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1" for="description">Description <span class="text-red-400">*</span></label>
+                    <textarea id="description" name="description" rows="5" required
+                                        class="w-full bg-slate-900/50 border border-slate-700/30 rounded-lg px-3 py-2 text-white focus:outline-none"
+                                        placeholder="Describe the emergency in detail: number of people involved, injuries, immediate needs, any first aid given..."></textarea>
+                    <p class="text-xs text-slate-400 mt-1">Give accurate and concise details so responders can act quickly.</p>
+                </div>
+
+                
+                <!-- Submit -->
+                <div class="flex items-center justify-between">
+                    <div class="text-sm text-slate-400">
+                        Status: <span class="text-yellow-300">Open</span> — reports are initially logged as open and will be reviewed by our team.
+                    </div>
+                </div>
+                    <div class="flex items-center gap-3">
+                        <button type="submit" class="px-5 py-2 bg-red-600 hover:bg-red-700 rounded-lg text-white font-semibold">
+                            Report Emergency
+                        </button>
+                    </div>
+            </form>
+        </section>
+
+        <!-- Sidebar: Quick info & contacts -->
+        <aside class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 space-y-6">
+            
+
+            <div>
+                <h3 class="text-white font-semibold mb-2">Emergency contacts</h3>
+                <div class="space-y-3"><div class="flex items-center justify-between gap-3 p-3 bg-slate-900/50 rounded-lg">
+                        <div>
+                            <div class="text-sm text-slate-200 font-medium">Local Tour Coordinator</div>
+                            <div class="text-xs text-slate-400">Coordinator • +8801987654321</div>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <a href="tel:+8801987654321" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center" aria-label="Call local tour coordinator">
+                                <i class="fas fa-phone text-sm" aria-hidden="true"></i>
+                            </a>
+                            <a href="sms:+8801987654321" class="w-8 h-8 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center" aria-label="Message local tour coordinator">
+                                <i class="fas fa-comment-dots text-sm" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 p-3 bg-slate-900/50 rounded-lg">
+                        <div>
+                            <div class="text-sm text-slate-200 font-medium">Local Tour Coordinator</div>
+                            <div class="text-xs text-slate-400">Coordinator • +8801987654321</div>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <a href="tel:+8801987654321" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center" aria-label="Call local tour coordinator">
+                                <i class="fas fa-phone text-sm" aria-hidden="true"></i>
+                            </a>
+                            <a href="sms:+8801987654321" class="w-8 h-8 bg-slate-700 hover:bg-slate-600 text-white rounded-full flex items-center justify-center" aria-label="Message local tour coordinator">
+                                <i class="fas fa-comment-dots text-sm" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+        </aside>
+    </div>
+</div>
+
+<!-- Small inline script: geolocation helper -->
+<script>
+    (function(){
+        const geoBtn = document.getElementById('geoBtn');
+        const locationInput = document.getElementById('location');
+        const latInput = document.getElementById('latitude');
+        const lngInput = document.getElementById('longitude');
+
+        if (geoBtn && navigator.geolocation) {
+            geoBtn.addEventListener('click', function(){
+                geoBtn.disabled = true;
+                geoBtn.textContent = 'Locating...';
+                navigator.geolocation.getCurrentPosition(function(pos){
+                    const lat = pos.coords.latitude.toFixed(6);
+                    const lng = pos.coords.longitude.toFixed(6);
+                    latInput.value = lat;
+                    lngInput.value = lng;
+                    locationInput.value = `Lat: ${lat}, Lng: ${lng}`;
+                    geoBtn.textContent = 'Location set';
+                    setTimeout(()=> { geoBtn.textContent = 'Use my location'; geoBtn.disabled = false; }, 2000);
+                }, function(err){
+                    alert('Unable to get location. Please allow location access or enter manually.');
+                    geoBtn.textContent = 'Use my location';
+                    geoBtn.disabled = false;
+                }, { enableHighAccuracy: true, timeout: 10000 });
+            });
+        } else if (geoBtn) {
+            geoBtn.style.display = 'none';
+        }
+    })();
+</script>
+{% endblock %}

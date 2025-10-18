@@ -1,0 +1,153 @@
+{% extends 'guide/guide-dashboard-base.html' %}
+{% load static %}
+{% block title %}Tourist Dashboard - Support Requests Review{% endblock %}
+{% block guide_content %}
+<div class="max-w-7xl mx-auto px-12 py-6">
+
+    <!-- Page Header -->
+    <div class="mb-6 flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold text-white font-heading">Support Requests — Review</h1>
+            <p class="text-slate-400 mt-1">Requests raised by tourists during tours. Review, comment and resolve.</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="bg-slate-800/50 backdrop-blur-md rounded-lg px-4 py-2 border border-slate-700/30">
+                <span class="text-slate-400 text-sm">Guide Mode</span>
+                <span class="text-white font-medium ml-2">Review Requests</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Requests -->
+    <section class="mb-10">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold text-white">Pending Requests (3)</h2>
+            <span class="text-sm text-slate-400">Requests that require guide attention</span>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Card: Pending Request 1 (fields only from support_requests) -->
+            <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-4 flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="w-12 h-12 bg-yellow-600/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-life-ring text-yellow-400 text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-white font-medium">SR-1023 — Request: First Aid Kit</h3>
+                            <span class="text-xs px-2 py-1 rounded bg-amber-700/30 text-amber-300">pending</span>
+                        </div>
+                        <!-- Only using support_requests fields: tourist_id, tour_id -->
+                        <p class="text-slate-400 text-sm mt-1">Tourist ID: 11 • Tour ID: 34</p>
+                        <p class="text-slate-400 text-sm mt-2 line-clamp-3">Description: Small wound on ankle. Need first aid supplies (bandages, antiseptic). Happened after a short hike near glacier base.</p>
+                        <p class="text-slate-500 text-xs mt-2">Created: 2025-08-12 09:16</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg text-sm hover:bg-green-500 transition">Mark as Resolved</button>
+                </div>
+            </div>
+
+            <!-- Card: Pending Request 2 -->
+            <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-4 flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-utensils text-blue-400 text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-white font-medium">SR-1024 — Request: Dietary Meal</h3>
+                            <span class="text-xs px-2 py-1 rounded bg-amber-700/30 text-amber-300">pending</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Tourist ID: 22 • Tour ID: 12</p>
+                        <p class="text-slate-400 text-sm mt-2">Description: Requires vegetarian gluten-free meal for tonight's dinner stop. Allergic to seafood.</p>
+                        <p class="text-slate-500 text-xs mt-2">Created: 2025-08-12 11:02</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg text-sm hover:bg-green-500 transition">Mark as Resolved</button>
+                </div>
+            </div>
+
+            <!-- Card: Pending Request 3 -->
+            <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-4 flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-route text-red-400 text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-white font-medium">SR-1025 — Request: Alternate Route</h3>
+                            <span class="text-xs px-2 py-1 rounded bg-amber-700/30 text-amber-300">pending</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Tourist ID: 18 • Tour ID: 27</p>
+                        <p class="text-slate-400 text-sm mt-2">Description: Some participants want a less strenuous alternative for tomorrow's trail. Requesting guidance on alternate options.</p>
+                        <p class="text-slate-500 text-xs mt-2">Created: 2025-08-12 12:45</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg text-sm hover:bg-green-500 transition">Mark as Resolved</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resolved Requests -->
+    <section>
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold text-white">Resolved Requests</h2>
+            <span class="text-sm text-slate-400">Previously handled requests</span>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Resolved Card 1 -->
+            <div class="bg-slate-900/60 border border-slate-700/30 rounded-lg p-4 flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-check-circle text-green-400 text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-white font-medium">SR-0987 — Resolved: Extra Water Bottles</h3>
+                            <span class="text-xs px-2 py-1 rounded bg-green-800/30 text-green-300">resolved</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Tourist ID: 9 • Tour ID: 41</p>
+                        <p class="text-slate-400 text-sm mt-2">Description/Resolution: Guide supplied extra water and advised hydration schedule. No further action required.</p>
+                        <p class="text-slate-500 text-xs mt-2">Created: 2025-08-10 16:40 • Resolved at: 2025-08-10 18:22</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 bg-gray-700 text-slate-200 rounded-lg text-sm cursor-not-allowed" disabled>Resolved</button>
+                </div>
+            </div>
+
+            <!-- Resolved Card 2 -->
+            <div class="bg-slate-900/60 border border-slate-700/30 rounded-lg p-4 flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-check text-purple-400 text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-white font-medium">SR-0890 — Resolved: Lost Hat</h3>
+                            <span class="text-xs px-2 py-1 rounded bg-green-800/30 text-green-300">resolved</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Tourist ID: 7 • Tour ID: 12</p>
+                        <p class="text-slate-400 text-sm mt-2">Description/Resolution: Hat found at last stop and returned. Tourist confirmed receipt.</p>
+                        <p class="text-slate-500 text-xs mt-2">Created: 2025-08-09 19:30 • Resolved at: 2025-08-09 21:10</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 bg-gray-700 text-slate-200 rounded-lg text-sm cursor-not-allowed" disabled>Resolved</button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</div>
+{% endblock %}

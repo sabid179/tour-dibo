@@ -1,0 +1,257 @@
+{% extends 'guide/guide-dashboard-base.html' %}
+{% load static %}
+
+{% block title %}Tourist Dashboard - TourDibo{% endblock %}
+
+{% block guide_content %}
+<div class="max-w-7xl mx-auto px-12 mb-16">
+
+    <!-- Header Section -->
+    <div class="mb-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-white font-heading">Request Money</h1>
+                <p class="text-slate-400 mt-1">Send a money request to a guide or admin. View past requests and statuses below.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        
+
+        <!-- Main Summary: Totals -->
+        <div class="lg:col-span-2">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Total Received -->
+            <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6">
+                <p class="text-slate-400 text-sm">Total Received</p>
+                <p class="text-3xl font-bold text-white">${{ total_received|default:"0"|floatformat:2 }}</p>
+                <p class="text-slate-400 text-xs mt-2">Total amount you have received (approved payments only).</p>
+            </div>
+
+            <!-- Total Requests Sent -->
+            <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6">
+                <p class="text-slate-400 text-sm">Requests Sent</p>
+                <p class="text-3xl font-bold text-white">{{ total_sent|default:"0" }}</p>
+                <p class="text-slate-400 text-xs mt-2">Total number of money requests you have sent.</p>
+            </div>
+
+            <!-- Approved Requests -->
+            <div class="bg-slate-800/60 backdrop-blur-md border border-slate-700/40 rounded-lg p-6">
+                <p class="text-slate-400 text-sm">Approved Requests</p>
+                <p class="text-3xl font-bold text-white">{{ approved_count|default:"0" }}</p>
+                <p class="text-slate-400 text-xs mt-2">Number of your requests that were approved.</p>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Request Form -->
+        <div class="lg:col-span-1 bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 mt-10">
+            <h2 class="text-lg font-semibold text-white mb-4">New Money Request</h2>
+
+            <form method="post" action="#" novalidate>
+                <div class="space-y-4">
+
+                    <div>
+                        <label class="text-slate-300 text-sm mb-1 block">Amount (USD)</label>
+                        <input name="amount" type="number" step="0.01" min="0.01" required
+                               class="w-full bg-slate-900/50 border border-slate-700/30 rounded-lg px-3 py-2 text-white"
+                               placeholder="e.g. 150.00" value="">
+                    </div>
+
+                    <div>
+                        <label class="text-slate-300 text-sm mb-1 block">Reason</label>
+                        <textarea name="reason" rows="3" required
+                                  class="w-full bg-slate-900/50 border border-slate-700/30 rounded-lg px-3 py-2 text-white"
+                                  placeholder="Explain why you're requesting this amount (e.g. shared booking, refundable deposit)">Shared booking deposit</textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <button type="submit" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium">
+                            Send Request
+                        </button>
+                        <button type="reset" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <p class="text-slate-400 text-xs mt-4">All requests will be recorded. You will be notified when the receiver approves or rejects your request.</p>
+        </div>
+
+        <!-- Pending Requests (separate section) -->
+        <div class="mt-8 bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6">
+            <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-white">Pending Requests</h3>
+            <span class="text-slate-400 text-sm">Requests awaiting response • 2</span>
+            </div>
+
+            <div class="space-y-4">
+            <!-- Dummy pending #1 -->
+            <div class="flex items-center justify-between bg-slate-900/50 rounded-lg p-4">
+                <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-slate-800/60 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-hand-holding-usd text-yellow-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                    <span class="text-white font-medium">Guide: Arif H.</span>
+                    <span class="text-slate-400 text-sm">• Sep 10, 2025 14:30</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mt-1">Shared booking deposit</p>
+                </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <p class="text-white font-semibold">$45.00</p>
+                    <p class="text-slate-400 text-xs">Requested by you</p>
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-yellow-600/20 text-yellow-400 text-sm">Pending</span>
+                </div>
+            </div>
+
+            <!-- Dummy pending #2 -->
+            <div class="flex items-center justify-between bg-slate-900/50 rounded-lg p-4">
+                <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-slate-800/60 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-hand-holding-usd text-yellow-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                    <span class="text-white font-medium">Admin: TourDibo</span>
+                    <span class="text-slate-400 text-sm">• Sep 09, 2025 09:15</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mt-1">Refund for cancelled add-on</p>
+                </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <p class="text-white font-semibold">$30.50</p>
+                    <p class="text-slate-400 text-xs">Requested by you</p>
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-yellow-600/20 text-yellow-400 text-sm">Pending</span>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- Resolved Requests (separate section) -->
+        <div class="mt-6 bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6">
+            <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-white">Resolved Requests</h3>
+            <span class="text-slate-400 text-sm">Approved and rejected requests • 3</span>
+            </div>
+
+            <div class="space-y-4">
+            <!-- Dummy resolved #1 (approved) -->
+            <div class="flex items-center justify-between bg-slate-900/50 rounded-lg p-4">
+                <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-slate-800/60 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-hand-holding-usd text-green-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                    <span class="text-white font-medium">Guide: Mina S.</span>
+                    <span class="text-slate-400 text-sm">• Aug 28, 2025 18:05</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mt-1">Extra luggage fee</p>
+                </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <p class="text-white font-semibold">$12.00</p>
+                    <p class="text-slate-400 text-xs">Requested by you</p>
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-green-600/20 text-green-400 text-sm">Approved</span>
+                </div>
+            </div>
+
+            <!-- Dummy resolved #2 (rejected) -->
+            <div class="flex items-center justify-between bg-slate-900/50 rounded-lg p-4">
+                <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-slate-800/60 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-hand-holding-usd text-red-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                    <span class="text-white font-medium">Admin: TourDibo</span>
+                    <span class="text-slate-400 text-sm">• Jul 15, 2025 11:20</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mt-1">Request for promotional credit</p>
+                </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <p class="text-white font-semibold">$25.00</p>
+                    <p class="text-slate-400 text-xs">Requested by you</p>
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-red-600/20 text-red-400 text-sm">Rejected</span>
+                </div>
+            </div>
+
+            <!-- Dummy resolved #3 (approved) -->
+            <div class="flex items-center justify-between bg-slate-900/50 rounded-lg p-4">
+                <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-slate-800/60 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-hand-holding-usd text-green-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                    <span class="text-white font-medium">Guide: Rajib K.</span>
+                    <span class="text-slate-400 text-sm">• Jun 02, 2025 07:45</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mt-1">Fuel share for island tour</p>
+                </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <p class="text-white font-semibold">$60.00</p>
+                    <p class="text-slate-400 text-xs">Requested by you</p>
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-green-600/20 text-green-400 text-sm">Approved</span>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <script>
+        (function(){
+            const form = document.querySelector('form[action="#"]') || document.querySelector('form');
+            if (!form) return;
+            form.addEventListener('submit', function(e){
+            const amount = parseFloat((form.amount && form.amount.value) || 0);
+            // Only require receiver when the field exists in the form
+            if (form.receiver_id && !form.receiver_id.value) {
+                e.preventDefault();
+                alert('Please select a receiver (guide or admin).');
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                e.preventDefault();
+                alert('Please enter a valid amount greater than 0.');
+                return;
+            }
+            // Demo: prevent real submission and show summary
+            e.preventDefault();
+            const receiver = form.receiver_id ? form.receiver_id.value : '(not specified)';
+            const reason = (form.reason && form.reason.value) || '';
+            alert('Demo: request would be sent\nReceiver ID: ' + receiver + '\nAmount: $' + amount.toFixed(2) + '\nReason: ' + reason);
+            form.reset();
+            });
+        })();
+        </script>
+        {% endblock %}

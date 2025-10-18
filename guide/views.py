@@ -26,3 +26,12 @@ class GuideListView(TemplateView):
 
 class GuideLocationView(TemplateView):
     template_name = 'guide/guide-location.html'
+    
+class SupportRequestsView(TemplateView):
+    template_name = 'guide/support-requests.html'
+
+class SupportRequestReviewView(TemplateView):
+    template_name = 'guide/support-request-review.html'
+
+class GuideToursView(TemplateView):
+    template_name = 'guide/guide-tours.html'

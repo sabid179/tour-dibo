@@ -203,11 +203,25 @@ create table offers (
   id int auto_increment,
   title varchar(150),
   description text,
-  discount_percent decimal(5,2),
+  tour_id int not null,
+  offer_amount decimal(5,2),
   points_required int,
   valid_till date,
   created_on timestamp default current_timestamp,
-  constraint pk_offers primary key (id)
+  constraint pk_offers primary key (id),
+  constraint fk_offers_tours foreign key (tour_id) references tours(id) on delete cascade
+);
+
+create table offer_claims (
+  id int auto_increment,
+  user_id int not null,
+  offer_id int not null,
+  tour_id int not null,
+  constraint pk_offer_claims primary key (id),
+  constraint fk_offer_claims_users foreign key (user_id) references users(id) on delete cascade,
+  constraint fk_offer_claims_offers foreign key (offer_id) references offers(id) on delete cascade,
+  constraint fk_offer_claims_tours foreign key (tour_id) references tours(id) on delete cascade,
+  unique(user_id, offer_id, tour_id)
 );
 
 create table discounts (
@@ -297,7 +311,7 @@ create table support_requests (
   tourist_id int not null,
   tour_id int not null,
   request_type varchar(100),
-  description text,
+  description text,	
   status enum('pending','resolved') default 'pending',
   created_at timestamp default current_timestamp,
   constraint pk_support_requests primary key (id),
