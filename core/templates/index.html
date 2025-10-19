@@ -668,18 +668,21 @@
         <div
           class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in stagger-2"
         >
-          <button
-            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift hover-glow"
-          >
+            <a href="{% url 'tours:tours' %}" 
+            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift hover-glow inline-block text-center"
+            >
             <i class="fas fa-route mr-2"></i>
             Explore Tours
-          </button>
-          <button
-            class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift"
-          >
+            </a>
+            <a
+            href="https://youtu.be/jNQXAC9IVRw?si=W3Gvv7J2GjrhtEF9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift inline-block text-center"
+            >
             <i class="fas fa-play mr-2"></i>
             Watch Video
-          </button>
+            </a>
         </div>
 
         <div
@@ -832,26 +835,25 @@
 
               <!-- Buttons -->
               <div class="space-y-2">
-                <button
-                  class="w-full bg-blue-600 hover:bg-blue-700 hover:shadow-md text-white py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+                <a
+                  href="{% url 'tours:tour' %}"
+                  class="w-full bg-blue-600 hover:bg-blue-700 hover:shadow-md text-white py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 block text-center"
                 >
                   Explore Details
-                </button>
+                </a>
                 <div class="flex gap-2">
-                  <button
-                    class="flex-1 bg-slate-700 text-slate-400 py-1.5 rounded-lg font-semibold cursor-not-allowed opacity-50 disabled-action text-sm"
-                    disabled
+                    <button
+                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-1.5 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 text-sm"
                     data-action="register"
-                  >
+                    >
                     Register Tour
-                  </button>
-                  <button
-                    class="w-10 h-8 bg-slate-700 text-slate-400 rounded-lg flex items-center justify-center cursor-not-allowed opacity-50 disabled-action"
-                    disabled
+                    </button>
+                    <button
+                    class="w-10 h-8 bg-slate-700 hover:bg-slate-600 text-white rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
                     data-action="save"
-                  >
-                    <i class="fas fa-bookmark"></i>
-                  </button>
+                    >
+                    <i class="far fa-bookmark text-slate-400"></i>
+                    </button>
                 </div>
               </div>
             </div>
@@ -1165,11 +1167,12 @@
         </div>
 
         <div class="text-center">
-          <button
-            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow"
-          >
-            View All Tours
-          </button>
+            <a
+            href="{% url 'tours:tours' %}"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow inline-block"
+            >
+            View All Trending Tours
+            </a>
         </div>
       </div>
     </section>
@@ -1225,9 +1228,12 @@
     </div>
     
     <div class="text-center mt-12">
-      <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow">
+      <a
+        href="{% url 'tours:tours' %}"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow inline-block"
+      >
         View All Tags
-      </button>
+      </a>
     </div>
   </div>
 </section>
@@ -1292,9 +1298,12 @@
     </div>
     
     <div class="text-center mt-12">
-      <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow">
+      <a
+        href="{% url 'tours:tours' %}"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition hover-glow inline-block"
+      >
         View All Types
-      </button>
+      </a>
     </div>
   </div>
 </section>    <!-- About Section -->
@@ -1393,16 +1402,18 @@
         <div
           class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in stagger-2"
         >
-          <button
-            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift hover-glow"
-          >
+            <a
+            href="{% url 'sign-in' %}"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift hover-glow inline-block text-center"
+            >
             Start Your Journey
-          </button>
-          <button
-            class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift"
-          >
+            </a>
+            <a
+            href="#booking-policy"
+            class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition hover-lift inline-block text-center"
+            >
             Learn More
-          </button>
+            </a>
         </div>
       </div>
     </section>

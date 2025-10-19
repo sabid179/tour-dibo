@@ -21,7 +21,7 @@
     >
       <div class="p-6">
         <a
-          href="#"
+          href="{% url "profile" %}"
           class="flex items-center gap-3 mb-8 hover:bg-slate-800/50 rounded-lg p-3 -mx-3 transition cursor-pointer group"
         >
           <div
@@ -56,17 +56,17 @@
               ><i class="fas fa-chart-line"></i><span>Dashboard</span></a
             >
             <a
-              href="#"
+              href="{% url "tours:tours" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-search"></i><span>Browse Tours</span></a
             >
             <a
-              href="#"
+              href="{% url "tourist-my-tours" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-map-marked-alt"></i><span>My Tours</span></a
             >
             <a
-              href="#"
+              href="{% url "tourist-wishlist" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-heart"></i><span>Wishlist</span
               ><span
@@ -84,17 +84,17 @@
               Tour Interaction
             </p>
             <a
-              href="#"
+              href="{% url "tours:custom-package-request" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-box"></i><span>Custom Packages</span></a
             >
             <a
-              href="#"
+              href="{% url "report-emergency" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-exclamation-triangle"></i
               ><span>Emergency Report</span></a
             ><a
-              href="#"
+              href="{% url "weather-info" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-cloud-sun"></i><span>Weather Info</span></a
             >
@@ -110,12 +110,12 @@
               Offers & Discounts
             </p>
             <a
-              href="#"
+              href="{% url "offers" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-tags"></i><span>View Offers</span></a
             >
             <a
-              href="#"
+              href="{% url "loyalty-points" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-gift"></i><span>Gift Loyalty Points</span></a
             >
@@ -129,7 +129,7 @@
               Calendar
             </p>
             <a
-              href="#"
+              href="{% url "calendar" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-calendar"></i><span>Busy Days</span></a
             >
@@ -143,7 +143,7 @@
               Career
             </p>
             <a
-              href="#"
+              href="{% url "apply-for-guide" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-calendar"></i><span>Apply to Become a Guide</span></a
             >
@@ -157,7 +157,7 @@
               Miscellaneous
             </p>
             <a
-              href="#"
+              href="{% url "logout" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-red-900/20 rounded-lg transition"
               ><i class="fas fa-sign-out-alt"></i><span>Logout</span></a
             >

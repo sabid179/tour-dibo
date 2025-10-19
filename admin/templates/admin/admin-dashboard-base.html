@@ -21,7 +21,7 @@
     >
       <div class="p-6">
         <a
-          href="#"
+          href="{% url "profile" %}"
           class="flex items-center gap-3 mb-8 hover:bg-slate-800/50 rounded-lg p-3 -mx-3 transition cursor-pointer group"
           title="Admin Profile"
         >
@@ -54,7 +54,7 @@
               Dashboard & Analytics
             </p>
             <a
-              href="#"
+              href="{% url "admin-dashboard" %}"
               class="flex items-center gap-3 px-4 py-3 {% if request.resolver_match.url_name == 'dashboard' %}bg-purple-600/20 text-purple-400{% else %}text-slate-400 hover:text-white hover:bg-slate-800/50{% endif %} rounded-lg transition"
               ><i class="fas fa-chart-line"></i><span>Dashboard</span></a
             >
@@ -78,27 +78,27 @@
               Tour Management
             </p>
             <a
-              href="#"
+              href="{% url "tours:tours" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-map-marked-alt"></i><span>Browse Tours</span></a
             >
             
             <a
-              href="#"
+              href="{% url "tours:create-new-tour" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-plus"></i><span>Create New Tour</span></a
             ><a
-              href="#"
+              href="{% url "weather-info" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-cloud-sun"></i><span>Weather Info</span></a
             >
             <a
-              href="#"
+              href="{% url "tours:custom-package-review" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-box"></i><span>Custom Packages</span></a
             >
             <a
-              href="#"
+              href="{% url "create-offer-discounts" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-tags"></i><span>Offers & Discounts</span></a
             >
@@ -112,22 +112,22 @@
               User & Role Management
             </p>
             <a
-              href="#"
+              href="{% url "user-role-management" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-user"></i><span>Users & Roles</span></a
             >
             <a
-              href="#"
+              href="{% url "guide-applicants" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-user-check"></i><span>Guide Applications</span></a
             >
             <a
-              href="#"
+              href="{% url "ban-users" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-user-slash"></i><span>Ban Users</span></a
             >
             <a
-              href="#"
+              href="{% url "refund-request-review" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-undo"></i><span>Refund Requests</span></a
             >
@@ -141,13 +141,13 @@
               Plan & Progress
             </p>
             <a
-              href="#"
+              href="{% url "expense-tracker" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-money-bill-wave"></i
               ><span>Expense Tracker</span></a
             >
             <a
-              href="#"
+              href="{% url "reports-and-complaints" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-flag"></i><span>Reports & Complaints</span></a
             >
@@ -161,12 +161,12 @@
               Guide Management
             </p>
             <a
-              href="#"
+              href="{% url "guide-list" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-users"></i><span>Guide List</span></a
             >
             <a
-              href="#"
+              href="{% url "guide-location" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-map-marker-alt"></i
               ><span>Guide Location</span></a
@@ -181,7 +181,7 @@
               Emergency Overview
             </p>
             <a
-              href="#"
+              href="{% url "emergency-reports-review" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-exclamation-triangle"></i
               ><span>Emergency Reports</span></a
@@ -196,12 +196,12 @@
               Calendar
             </p>
             <a
-              href="#"
+              href="{% url "calendar" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-calendar-alt"></i><span>Guide Calendar</span></a
             >
             <a
-              href="#"
+              href="{% url "calendar" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition"
               ><i class="fas fa-calendar"></i><span>Tour Schedules</span></a
             >
@@ -215,7 +215,7 @@
               Miscellaneous
             </p>
             <a
-              href="#"
+              href="{% url "logout" %}"
               class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-red-400 hover:bg-red-900/20 rounded-lg transition"
               ><i class="fas fa-sign-out-alt"></i><span>Logout</span></a
             >
@@ -233,3 +233,13 @@
   </div>
 </div>
 {% endblock %}
+
+<script>
+  // Add smooth scrolling behavior
+  document.addEventListener('DOMContentLoaded', function() {
+    const sidebar = document.querySelector('.hide-scrollbar');
+    if (sidebar) {
+      sidebar.style.scrollBehavior = 'smooth';
+    }
+  });
+</script>

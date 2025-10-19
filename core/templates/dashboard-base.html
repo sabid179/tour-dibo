@@ -66,16 +66,16 @@
                 {% endif %}
                 
                 <!-- Notifications -->
-                <button class="relative p-2 text-slate-400 hover:text-white transition-colors">
+                <a href="{% url 'notifications' %}" class="relative p-2 text-slate-400 hover:text-white transition-colors">
                     <i class="fas fa-bell text-xl"></i>
                     <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
-                </button>
+                </a>
                 
                 <!-- Messages -->
-                <button class="relative p-2 text-slate-400 hover:text-white transition-colors">
+                <a href="{% url 'messages' %}" class="relative p-2 text-slate-400 hover:text-white transition-colors">
                     <i class="fas fa-envelope text-xl"></i>
                     <span class="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center">2</span>
-                </button>
+                </a>
 
                 
             </div>

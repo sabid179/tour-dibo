@@ -59,8 +59,8 @@
 
 <!-- Quick Actions -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 w-full">
-    <div
-        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 hover:bg-slate-800/70 transition cursor-pointer group col-span-2 w-full max-w-3xl mx-auto"
+    <a href="{% url 'offers' %}" 
+        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 hover:bg-slate-800/70 transition cursor-pointer group col-span-2 w-full max-w-3xl mx-auto block"
     >
         <div
             class="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-600/30 transition"
@@ -69,10 +69,10 @@
         </div>
         <h3 class="text-white font-semibold mb-2">View Offers</h3>
         <p class="text-slate-400 text-sm">Check special deals</p>
-    </div>
+    </a>
 
-    <div
-        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 hover:bg-red-800/30 transition cursor-pointer group col-span-2 w-full max-w-3xl mx-auto"
+    <a href="{% url 'report-emergency' %}"
+        class="bg-slate-800/50 backdrop-blur-md border border-slate-700/30 rounded-lg p-6 hover:bg-red-800/30 transition cursor-pointer group col-span-2 w-full max-w-3xl mx-auto block"
     >
         <div
             class="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-600/30 transition"
@@ -81,7 +81,7 @@
         </div>
         <h3 class="text-white font-semibold mb-2">Emergency</h3>
         <p class="text-slate-400 text-sm">Report an emergency</p>
-    </div>
+    </a>
 </div>
 
 <!-- Personalized Recommendations & Travel Tips -->
@@ -93,8 +93,8 @@
         <div class="p-6 border-b border-slate-700/30">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-semibold text-white">Recommended For You</h3>
-                <a href="#" class="text-blue-400 hover:text-blue-300 text-sm"
-                    >See All</a
+                <a href="{% url "tours:tours" %}" class="text-blue-400 hover:text-blue-300 text-sm"
+                    >See All Tours</a
                 >
             </div>
         </div>
@@ -184,12 +184,6 @@
                         </button>
                     </div>
                 </div>
-            </div>
-            <!-- See All Tours Button -->
-            <div class="mt-6 flex justify-center">
-                <a href="#" class="px-6 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
-                    See All Tours
-                </a>
             </div>
         </div>
     </div>
