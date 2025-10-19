@@ -216,18 +216,14 @@ class ChangePasswordView(TemplateView):
             
         if role == 'admin':
             base = 'admin/admin-dashboard-base.html'
-            content = 'admin_content'
         elif role == 'guide':
             base = 'guide/guide-dashboard-base.html'
-            content = 'guide_content'
         elif role == 'tourist':
             base = 'tourist/tourist-dashboard-base.html'
-            content = 'tourist_content'
         else:
             base = 'base.html'
-            content = 'content'
             
-        return render(request, 'authentication/change-password.html', {'base_template': base, 'content': content})
+        return render(request, 'authentication/change-password.html', {'base_template': base})
     
     def post(self, request, *_, **__):
         # allow both Django-authenticated users and session-based users
@@ -465,8 +461,92 @@ class DeleteAccountView(View):
             return render(request, self.template_name)
 
 
-class ForgotPasswordView(TemplateView):
+class ForgotPasswordView(View):
     template_name = 'authentication/forgot-password.html'
+
+    def get(self, request, *_, **__):
+        return render(request, self.template_name)
+
+    def post(self, request, *_, **__):
+        email = request.POST.get('email', '').strip().lower()
+
+        if not email:
+            messages.error(request, "Please provide your email address.")
+            return render(request, self.template_name)
+
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+            messages.error(request, "Please provide a valid email address.")
+            return render(request, self.template_name)
+
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT id, is_active FROM users WHERE email = %s LIMIT 1",
+                    [email],
+                )
+                user_row = cursor.fetchone()
+
+            if not user_row:
+                # Don't reveal if email exists or not (security best practice)
+                messages.success(request, "If an account exists with that email, a password reset link has been sent.")
+                return redirect('reset-pass-mail-sent')
+
+            user_id, is_active = user_row
+
+            if not is_active:
+                messages.error(request, "This account is not active. Please activate your account first.")
+                return render(request, self.template_name)
+
+            # Generate password reset token
+            token_val = uuid.uuid4().hex
+            expiry = timezone.now() + datetime.timedelta(hours=1)  # 1 hour expiry for password reset
+
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "INSERT INTO tokens (token_id, user_id, expiry, is_used) VALUES (%s, %s, %s, %s)",
+                    [token_val, user_id, expiry, False],
+                )
+
+            # Send password reset email
+            reset_page = request.build_absolute_uri('/authentication/reset-password/')
+            reset_link = f"{reset_page}?token={token_val}"
+            from_email = getattr(settings, "DEFAULT_FROM_EMAIL", getattr(settings, "EMAIL_HOST_USER", None) or "noreply@example.com")
+            
+            subject = "Reset Your TourDibo Password"
+            text_body = f"""Hello,
+
+                You requested to reset your password for your TourDibo account.
+
+                Click the link below to reset your password:
+                {reset_link}
+
+                Or use this token: {token_val}
+
+                This link will expire in 1 hour.
+
+                If you didn't request this, please ignore this email.
+
+                Best regards,
+                TourDibo Team"""
+
+            try:
+                send_mail(
+                    subject=subject,
+                    message=text_body,
+                    from_email=from_email,
+                    recipient_list=[email],
+                    fail_silently=False,
+                )
+            except Exception:
+                messages.error(request, "Failed to send password reset email. Please try again.")
+                return render(request, self.template_name)
+
+            messages.success(request, "If an account exists with that email, a password reset link has been sent.")
+            return redirect('reset-pass-mail-sent')
+
+        except Exception:
+            messages.error(request, "An error occurred. Please try again.")
+            return render(request, self.template_name)
 
 
 class PasswordResetDoneView(TemplateView):
@@ -477,8 +557,145 @@ class ResetPassMailSentView(TemplateView):
     template_name = 'authentication/reset-pass-mail-sent.html'
 
 
-class ResetPasswordView(TemplateView):
+class ResetPasswordView(View):
     template_name = 'authentication/reset-password.html'
+
+    def get(self, request, *_, **__):
+        token = request.GET.get('token', '').strip()
+        
+        if token:
+            # Verify token is valid and not expired
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        "SELECT id, user_id, expiry, is_used FROM tokens WHERE token_id = %s LIMIT 1",
+                        [token],
+                    )
+                    row = cursor.fetchone()
+
+                if not row:
+                    messages.error(request, "Invalid or expired password reset token.")
+                    return redirect('forgot-password')
+
+                token_id, user_id, expiry, is_used = row
+
+                if is_used:
+                    messages.error(request, "This password reset token has already been used.")
+                    return redirect('forgot-password')
+
+                # Check if token is expired
+                now = timezone.now()
+                if expiry is not None:
+                    try:
+                        expiry_dt = expiry
+                        if isinstance(expiry_dt, str):
+                            try:
+                                expiry_dt = datetime.datetime.fromisoformat(expiry_dt)
+                            except Exception:
+                                expiry_dt = datetime.datetime.strptime(expiry_dt, "%Y-%m-%d %H:%M:%S")
+                        
+                        if timezone.is_naive(expiry_dt):
+                            expiry_dt = timezone.make_aware(expiry_dt, timezone.get_current_timezone())
+                        
+                        if expiry_dt < now:
+                            messages.error(request, "Password reset token has expired. Please request a new one.")
+                            return redirect('forgot-password')
+                    except Exception:
+                        messages.error(request, "Invalid password reset token.")
+                        return redirect('forgot-password')
+
+                return render(request, self.template_name, {'token': token})
+
+            except Exception:
+                messages.error(request, "An error occurred. Please try again.")
+                return redirect('forgot-password')
+        
+        # No token provided
+        messages.error(request, "Password reset token is required.")
+        return redirect('forgot-password')
+
+    def post(self, request, *_, **__):
+        token = request.POST.get('token') or request.GET.get('token', '').strip()
+        password = request.POST.get('password', '').strip()
+        confirm_password = request.POST.get('confirm_password', '').strip()
+
+        if not token:
+            messages.error(request, "Password reset token is required.")
+            return redirect('forgot-password')
+
+        if not password or not confirm_password:
+            messages.error(request, "All password fields are required.")
+            return render(request, self.template_name, {'token': token})
+
+        if password != confirm_password:
+            messages.error(request, "Password and confirmation do not match.")
+            return render(request, self.template_name, {'token': token})
+
+        if len(password) < 8 or not re.search(r'[A-Z]', password) or not re.search(r'\d', password) or not re.search(r'[^A-Za-z0-9]', password):
+            messages.error(request, "Password must be at least 8 characters and include an uppercase letter, a number and a special character.")
+            return render(request, self.template_name, {'token': token})
+
+        try:
+            # Verify token and get user
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT id, user_id, expiry, is_used FROM tokens WHERE token_id = %s LIMIT 1",
+                    [token],
+                )
+                row = cursor.fetchone()
+
+            if not row:
+                messages.error(request, "Invalid or expired password reset token.")
+                return redirect('forgot-password')
+
+            token_id, user_id, expiry, is_used = row
+
+            if is_used:
+                messages.error(request, "This password reset token has already been used.")
+                return redirect('forgot-password')
+
+            # Check if token is expired
+            now = timezone.now()
+            if expiry is not None:
+                try:
+                    expiry_dt = expiry
+                    if isinstance(expiry_dt, str):
+                        try:
+                            expiry_dt = datetime.datetime.fromisoformat(expiry_dt)
+                        except Exception:
+                            expiry_dt = datetime.datetime.strptime(expiry_dt, "%Y-%m-%d %H:%M:%S")
+                    
+                    if timezone.is_naive(expiry_dt):
+                        expiry_dt = timezone.make_aware(expiry_dt, timezone.get_current_timezone())
+                    
+                    if expiry_dt < now:
+                        messages.error(request, "Password reset token has expired. Please request a new one.")
+                        return redirect('forgot-password')
+                except Exception:
+                    messages.error(request, "Invalid password reset token.")
+                    return redirect('forgot-password')
+
+            # Hash new password
+            password_hash = make_password(password)
+
+            # Update password and mark token as used
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        "UPDATE users SET password_hash = %s WHERE id = %s",
+                        [password_hash, user_id],
+                    )
+                    cursor.execute(
+                        "UPDATE tokens SET is_used = true WHERE id = %s",
+                        [token_id],
+                    )
+
+            messages.success(request, "Your password has been reset successfully.")
+            return redirect('password-reset-done')
+
+        except Exception:
+            messages.error(request, "An error occurred while resetting your password. Please try again.")
+            return render(request, self.template_name, {'token': token})
 
 
 class SignInView(View):
