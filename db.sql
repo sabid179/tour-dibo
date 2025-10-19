@@ -13,7 +13,7 @@ create table users (
   bio text,
   dob date,
   blood_group enum('a+','a-','b+','b-','ab+','ab-','o+','o-'),
-  role enum('admin', 'tourist', 'guide') not null,
+  role enum('tourist', 'admin', 'guide') not null,
   gender enum('male','female','other'),
   tshirt_size enum('xs','s','m','l','xl','xxl'),
   identification_no varchar(100),

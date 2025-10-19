@@ -13,4 +13,7 @@ urlpatterns = [
     path('reset-pass-mail-sent/', views.ResetPassMailSentView.as_view(), name='reset-pass-mail-sent'),
     path('reset-password/', views.ResetPasswordView.as_view(), name='reset-password'),
     path('sign-in/', views.SignInView.as_view(), name='sign-in'),
+
+    # non template logics
+    path('logout/', views.LogoutView.as_view(), name='logout'),
 ]

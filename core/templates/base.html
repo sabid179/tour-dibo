@@ -85,10 +85,10 @@
 						<i class="fas fa-search text-xl"></i>
 					</button>
 					{% if request.is_authenticated %}
-						<button id="logoutBtn" class="bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors duration-300">Logout</button>
+						<a href="{% url 'logout' %}" class="bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors duration-300">Logout</a>
 					{% else %}
-						<button id="signUpBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300">Sign Up</button>
-						<button id="loginBtn" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300">Login</button>
+					<a href="{% url 'create-new-account' %}" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300">Sign Up</a>
+					<a href="{% url 'sign-in' %}" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700 transition-colors duration-300">Login</a>
 					{% endif %}
 				</div>
 			</div>
@@ -106,7 +106,7 @@
 		</div>
 		
 		<!-- Main Content -->
-		{% block content %}
+		{% block template_content %}
 		{% endblock %}
 		
 		{% block footer %}
